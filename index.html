@@ -2041,6 +2041,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   window.__selectEv = (id) => {
     state.selectedEvId = id;
     if (window.innerWidth < 860) {
+      const clickedEl = document.querySelector(`[data-evid="${id}"]`);
+      const beforeTop = clickedEl ? clickedEl.getBoundingClientRect().top : null;
       const wasOpen = state.openCards.has(id);
       state.openCards.clear();
       if (!wasOpen) state.openCards.add(id);
@@ -2053,6 +2055,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         el.classList.toggle("is-open", openNow);
         el.classList.toggle("is-active", openNow);
       });
+      if (clickedEl && beforeTop !== null) {
+        const afterTop = clickedEl.getBoundingClientRect().top;
+        const delta = afterTop - beforeTop;
+        if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+        if (!wasOpen) {
+          const curTop = clickedEl.getBoundingClientRect().top;
+          if (curTop < 68) window.scrollBy(0, curTop - 76);
+        }
+      }
       return;
     }
     $$("[data-evid]").forEach((el) => el.classList.toggle("is-active", el.dataset.evid === id));
@@ -2060,6 +2071,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   };
 
   window.__toggleCard = (id) => {
+    const clickedEl = document.querySelector(`[data-cid="${id}"]`);
+    const beforeTop = clickedEl ? clickedEl.getBoundingClientRect().top : null;
     const wasOpen = state.openCards.has(id);
     state.openCards.clear();
     if (!wasOpen) state.openCards.add(id);
@@ -2072,6 +2085,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       }
       el.classList.toggle("is-open", openNow);
     });
+    if (clickedEl && beforeTop !== null) {
+      const afterTop = clickedEl.getBoundingClientRect().top;
+      const delta = afterTop - beforeTop;
+      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+      if (!wasOpen) {
+        const curTop = clickedEl.getBoundingClientRect().top;
+        if (curTop < 68) window.scrollBy(0, curTop - 76);
+      }
+    }
   };
 
   window.__openPass = (passId, ev) => {
