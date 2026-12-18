@@ -64,7 +64,7 @@ html[data-tab="map"] body::before{background:linear-gradient(180deg,#d8e8f6 0%,#
 html[data-tab="passes"] body::before{background:linear-gradient(180deg,#dbe7f5 0%,#e7eff8 52%,#f3f6fa 100%)}
 html[data-tab="explore"] body::before{background:linear-gradient(180deg,#f3e5d8 0%,#f7efe6 46%,#faf6f0 100%)}
 
-#jpPattern{position:fixed;inset:-48px 0 -48px 0;z-index:-5;pointer-events:none;opacity:.24;transition:opacity .6s ease,filter .6s ease;will-change:transform;background:url(img/bg-wave-desk.jpg?v=20) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%)}
+#jpPattern{position:fixed;inset:-48px 0 -48px 0;z-index:-5;pointer-events:none;opacity:.24;transition:opacity .6s ease,filter .6s ease;background:url(img/bg-wave-desk.jpg?v=20) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%)}
 @media(max-width:859px){
   #jpPattern{background-image:url(img/bg-wave-mob.jpg?v=20);background-position:center bottom;background-size:cover;opacity:.28}
 }
@@ -88,7 +88,7 @@ body.calm #jpPattern{opacity:.12}
 .hero .wrap{position:relative;z-index:8;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:15px}
 .hero-left{display:flex;flex-direction:column;gap:4px}
 h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.trip-pill{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:11.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:2.5px 10px;border-radius:999px}
+.trip-pill{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:11.5px;font-weight:700;color:#fff;background:rgba(16,32,58,.46);border:1px solid rgba(255,255,255,.35);padding:2.5px 10px;border-radius:999px}
 .hero-acts{display:flex;align-items:center;gap:6px}
 .sky-btn{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.94);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .1s}
 .sky-btn:active{transform:scale(.95)}
@@ -96,7 +96,7 @@ h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2p
 
 /* Top Weather Banner */
 .wx-strip{margin:8px 0 6px}
-.wx-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:15px;background:linear-gradient(135deg,rgba(255,253,250,.92) 0%,rgba(236,246,255,.88) 100%);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);color:var(--ink);box-shadow:0 4px 14px rgba(24,48,84,.10);border:1px solid rgba(255,255,255,.92)}
+.wx-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:15px;background:linear-gradient(135deg,rgba(255,253,250,.96) 0%,rgba(238,247,255,.94) 100%);color:var(--ink);box-shadow:0 4px 14px rgba(24,48,84,.10);border:1px solid rgba(255,255,255,.92)}
 .wx-main{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
 .wx-ico{width:34px;height:34px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
 .wx-ico.snow{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff}
@@ -111,7 +111,7 @@ h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2p
 .wx-drawer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.22,1.08,.36,1),opacity .22s ease,margin .28s ease}
 .wx-drawer.open{grid-template-rows:1fr;opacity:1;margin-top:6px}
 .wx-drawer-in{overflow:hidden}
-.wx-drawer-box{background:linear-gradient(155deg,rgba(255,253,250,.96),rgba(242,248,255,.94));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.92);border-radius:15px;padding:12px 13px;box-shadow:0 8px 22px rgba(24,48,84,.12)}
+.wx-drawer-box{background:linear-gradient(155deg,rgba(255,253,250,.98),rgba(242,248,255,.96));border:1px solid rgba(255,255,255,.92);border-radius:15px;padding:12px 13px;box-shadow:0 8px 22px rgba(24,48,84,.12)}
 .wx-add-bar{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong)}
 .wx-add-row{display:flex;gap:6px;margin-top:6px}
 .wx-add-row input{flex:1;min-width:0;font:inherit;font-size:13px;padding:6px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink)}
@@ -162,7 +162,7 @@ body.calm .day-block,body.calm .exp-folder{animation:none !important}
 @media(max-width:859px){
   .wrap{padding:0 7px}
   .day-block{display:block;margin-bottom:7px;position:relative}
-  .day-gutter{position:sticky;top:52px;z-index:8;display:inline-flex;flex-direction:row;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;margin:0 0 -10px 6px;background:rgba(255,253,250,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 3px 10px rgba(22,44,78,.16)}
+  .day-gutter{position:sticky;top:52px;z-index:8;display:inline-flex;flex-direction:row;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;margin:0 0 -10px 6px;background:rgba(255,253,250,.97);box-shadow:0 3px 10px rgba(22,44,78,.16)}
   .dg-md{font-size:13px}
   .dg-wk{margin-top:0;font-size:11px}
   .dg-tag{margin:0 0 0 2px}
@@ -179,7 +179,7 @@ body.calm .day-block,body.calm .exp-folder{animation:none !important}
 }
 
 .puzzle-stack{border-radius:18px;overflow:visible;display:flex;flex-direction:column;gap:0;padding-top:2px}
-.p-node{--gdir:135deg;position:relative;max-width:100%;min-height:54px;border-radius:16px 16px 6px 6px;padding-bottom:6px;background:linear-gradient(var(--gdir),rgba(255,255,255,.98) 0%,rgba(246,250,255,.94) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(135,165,198,.46);border-left:5px solid var(--blue);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 14px -4px rgba(14,34,68,.16),0 2px 6px rgba(14,34,68,.06);cursor:pointer;transition:transform .34s cubic-bezier(.18,1.15,.32,1),margin .34s cubic-bezier(.18,1.15,.32,1),box-shadow .3s ease,border-radius .26s ease,border-color .2s ease,opacity .26s ease;overflow:hidden;will-change:transform}
+.p-node{--gdir:135deg;position:relative;max-width:100%;min-height:54px;border-radius:16px 16px 6px 6px;padding-bottom:6px;background:linear-gradient(var(--gdir),rgba(255,255,255,.98) 0%,rgba(246,250,255,.95) 100%);border:1px solid rgba(135,165,198,.46);border-left:5px solid var(--blue);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 14px -4px rgba(14,34,68,.16),0 2px 6px rgba(14,34,68,.06);cursor:pointer;transition:transform .34s cubic-bezier(.18,1.15,.32,1),margin .34s cubic-bezier(.18,1.15,.32,1),box-shadow .3s ease,border-radius .26s ease,border-color .2s ease,opacity .26s ease;overflow:hidden}
 .p-node:nth-child(even){--gdir:315deg}
 .p-node + .p-node{margin-top:-8px}
 .p-node:last-child{border-radius:16px;padding-bottom:0;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 14px -4px rgba(14,34,68,.16),0 8px 20px -6px rgba(14,34,68,.16)}
@@ -221,13 +221,13 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 .insp-photo.is-van-photo img,.mob-photo.is-van-photo img{object-fit:contain;padding:10px 16px;mix-blend-mode:multiply}
 .insp-photo.is-blend-photo img,.mob-photo.is-blend-photo img{object-fit:contain;padding:18px 24px;mix-blend-mode:multiply}
 .p-bg-img.is-blend-banner{top:-8%;height:116%;right:6px;mix-blend-mode:multiply;-webkit-mask-image:none;mask-image:none}
-.insp-photo .insp-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(12,24,44,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:800}
+.insp-photo .insp-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(12,24,44,.78);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:800}
 .insp-tl-row{position:absolute;left:11px;top:11px;z-index:4;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 62px);flex-wrap:wrap}
-.edit-time-pill{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.92);color:#0e4c7a;font:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(12,24,44,.16);transition:transform .14s ease,background .14s ease}
+.edit-time-pill{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.96);color:#0e4c7a;font:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(12,24,44,.16);transition:transform .14s ease,background .14s ease}
 .edit-time-pill:hover{background:#fff;transform:translateY(-1px)}
 .edit-time-pill:active{transform:scale(.95)}
 .edit-time-pill.inline{padding:2px 8px;background:var(--blue-soft);border-color:rgba(14,76,122,.22);box-shadow:none}
-.insp-photo .insp-logo{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:11px;background:rgba(12,24,44,.58);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;backdrop-filter:blur(6px)}
+.insp-photo .insp-logo{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:11px;background:rgba(12,24,44,.72);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .insp-photo .insp-logo img{width:100%;height:100%;object-fit:cover}
 .insp-body-clean{position:relative;padding:13px 15px 15px}
 .mob-photo{position:relative;width:100%;aspect-ratio:16/9;border-radius:11px;overflow:hidden;margin:6px 0 8px;background:#dce7f2}
@@ -264,7 +264,7 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 }
 
 /* 3D Crystal Card */
-.card{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.93) 0%,rgba(250,252,255,.88) 100%);backdrop-filter:blur(8px) saturate(1.25);-webkit-backdrop-filter:blur(8px) saturate(1.25);border:1.5px solid rgba(255,255,255,.95);border-right-color:rgba(165,188,216,.58);border-bottom-color:rgba(142,170,204,.70);border-radius:18px;overflow:hidden;box-shadow:inset 0 2px 1px rgba(255,255,255,.96),0 4px 0 rgba(176,198,224,.78),0 12px 24px -4px rgba(22,44,78,.18);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease}
+.card{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.96) 0%,rgba(250,252,255,.94) 100%);border:1.5px solid rgba(255,255,255,.95);border-right-color:rgba(165,188,216,.58);border-bottom-color:rgba(142,170,204,.70);border-radius:18px;overflow:hidden;box-shadow:inset 0 2px 1px rgba(255,255,255,.96),0 4px 0 rgba(176,198,224,.78),0 12px 24px -4px rgba(22,44,78,.18);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease}
 .det-loc{font-size:12.5px;color:var(--ink-2);margin-top:8px;display:flex;align-items:flex-start;gap:5px}
 .det-tips{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--blue-soft);color:var(--ink-2);font-size:12.5px;display:flex;flex-direction:column;gap:3px}
 .det-tips.warn{background:var(--amber-soft)}
@@ -327,7 +327,7 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
 .exp-folder-body{display:flex;flex-direction:column;margin-top:-6px;padding-top:0}
 .exp-folder.is-collapsed .exp-folder-body{display:none}
 .exp-folder.is-collapsed .exp-fchev{transform:rotate(-90deg)}
-.exp-item{position:relative;border-radius:16px 16px 6px 6px;padding:10px 13px 14px;margin-top:-8px;cursor:pointer;border:1px solid rgba(135,165,198,.44);border-left:5px solid var(--blue);background:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(246,250,255,.94) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 14px -4px rgba(14,34,68,.16);transition:transform .34s cubic-bezier(.18,1.15,.32,1),margin .34s cubic-bezier(.18,1.15,.32,1),box-shadow .3s ease,border-radius .26s ease,opacity .26s ease;overflow:hidden;will-change:transform}
+.exp-item{position:relative;border-radius:16px 16px 6px 6px;padding:10px 13px 14px;margin-top:-8px;cursor:pointer;border:1px solid rgba(135,165,198,.44);border-left:5px solid var(--blue);background:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(246,250,255,.94) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 14px -4px rgba(14,34,68,.16);transition:transform .34s cubic-bezier(.18,1.15,.32,1),margin .34s cubic-bezier(.18,1.15,.32,1),box-shadow .3s ease,border-radius .26s ease,opacity .26s ease;overflow:hidden}
 .exp-item[data-cat="yakiniku"]{border-left-color:#b91c1c}
 .exp-item[data-cat="sushi"]{border-left-color:#1e4e79}
 .exp-item[data-cat="teamlab"]{border-left-color:#6d28d9}
@@ -464,7 +464,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
 
 /* Next-Day Preview Strip */
 .nd-strip{margin:8px auto 0}
-.nd-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 13px;border-radius:15px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border:1px solid rgba(14,76,122,.16);box-shadow:0 4px 14px rgba(15,35,66,.08);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .16s ease,box-shadow .16s ease}
+.nd-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 13px;border-radius:15px;background:rgba(255,255,255,.94);border:1px solid rgba(14,76,122,.16);box-shadow:0 4px 14px rgba(15,35,66,.08);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .16s ease,box-shadow .16s ease}
 .nd-banner:hover{box-shadow:0 6px 18px rgba(15,35,66,.12)}
 .nd-head{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .nd-badge{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#0e4c7a,#0284c7);color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap}
@@ -486,14 +486,13 @@ html[data-sky="night"] .nd-v{color:#e2f0ff}
 
 /* Share Modal Styling & 3D Ceramic Tactile Share Arrow FAB */
 .share-fab{
-  --sh-top:rgba(216,236,252,.84); --sh-bot:rgba(166,204,238,.86); --sh-rim:rgba(255,255,255,.78); --sh-sh:rgba(18,48,84,.18);
+  --sh-top:rgba(220,238,252,.94); --sh-bot:rgba(174,210,242,.94); --sh-rim:rgba(255,255,255,.84); --sh-sh:rgba(18,48,84,.18);
   position:absolute;top:10px;right:10px;z-index:5;
   width:36px;height:36px;padding:0;border-radius:11px;border:1px solid var(--sh-rim);
   background:linear-gradient(155deg,var(--sh-top) 0%,var(--sh-bot) 100%);
-  backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
-  box-shadow:inset 0 2px 2px rgba(255,255,255,.78),inset 0 -2px 4px rgba(18,44,78,.14),0 4px 12px -2px var(--sh-sh),0 1px 3px rgba(18,44,78,.10);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.80),inset 0 -2px 4px rgba(18,44,78,.14),0 4px 12px -2px var(--sh-sh),0 1px 3px rgba(18,44,78,.10);
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:transform .18s cubic-bezier(.22,1.2,.36,1),box-shadow .18s ease,filter .18s ease;
+  transition:transform .18s cubic-bezier(.22,1.2,.36,1),box-shadow .18s ease;
 }
 .share-fab::before{
   content:"";position:absolute;inset:2px 3px auto 3px;height:42%;border-radius:9px 9px 14px 14px;
@@ -590,18 +589,6 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 <body>
 
 <div id="jpPattern"></div>
-<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
-  <defs>
-    <linearGradient id="shArrowGrad" x1="0%" y1="0%" x2="10%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="68%" stop-color="#f3f7fb"/>
-      <stop offset="100%" stop-color="#dce6f0"/>
-    </linearGradient>
-    <filter id="shArrowShadow" x="-25%" y="-25%" width="150%" height="155%">
-      <feDropShadow dx="0" dy="1.2" stdDeviation="1.0" flood-color="#1b3a5c" flood-opacity="0.24"/>
-    </filter>
-  </defs>
-</svg>
 <canvas id="starCanvas"></canvas>
 <canvas id="ambientCanvas"></canvas>
 
@@ -765,7 +752,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     map: icoS(`<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>`, 15, 2),
     ticket: icoS(`<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>`, 15, 2),
     diningSm: icoS(`<path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3M18 3v18M18 3c-2.2 0-3.5 2-3.5 5v4h3.5"/>`, 15, 2),
-    share3d: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.6 5.6c0-.85 1-.12 1.4.25l5.4 4.85c.56.5.56 1.38 0 1.88l-5.4 4.85c-.4.37-1.4 1.1-1.4.25v-2.55c-3.8.1-6.75 1.35-8.95 3.65-.42.44-1.18.08-1.08-.52.95-5.65 4.45-9.45 10.03-10.12V5.6Z" fill="url(#shArrowGrad)" stroke="rgba(255,255,255,.72)" stroke-width=".55" stroke-linejoin="round" filter="url(#shArrowShadow)"/></svg>`
+    share3d: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.6 6.8c0-.85 1-.12 1.4.25l5.4 4.85c.56.5.56 1.38 0 1.88l-5.4 4.85c-.4.37-1.4 1.1-1.4.25v-2.55c-3.8.1-6.75 1.35-8.95 3.65-.42.44-1.18.08-1.08-.52.95-5.65 4.45-9.45 10.03-10.12V6.8Z" fill="rgba(22,52,88,.22)"/><path d="M13.6 5.6c0-.85 1-.12 1.4.25l5.4 4.85c.56.5.56 1.38 0 1.88l-5.4 4.85c-.4.37-1.4 1.1-1.4.25v-2.55c-3.8.1-6.75 1.35-8.95 3.65-.42.44-1.18.08-1.08-.52.95-5.65 4.45-9.45 10.03-10.12V5.6Z" fill="#f9fcff" stroke="rgba(255,255,255,.85)" stroke-width=".6" stroke-linejoin="round"/></svg>`
   };
 
   const TYPE_COLOR = {
@@ -861,8 +848,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       const r = await fetch(SYNC_URL);
       const j = await r.json();
       if (j && j.ok) {
+        const prevStr = JSON.stringify(state.cloud);
         saveCloudCache(j);
-        render();
+        if (!silent || JSON.stringify(state.cloud) !== prevStr) render();
         if (!silent) showToast("☁️ 已同步最新雲端資料");
       }
     } catch (_) { if (!silent) showToast("離線中，顯示本機快取資料"); }
@@ -1586,10 +1574,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
   /* 4-Mode Sky Engine */
   function drawStars() {
-    [["starCanvas", 75], ["heroStars", 36]].forEach(([id, cnt]) => {
+    const isMob = window.innerWidth < 860;
+    [["starCanvas", isMob ? 42 : 75], ["heroStars", isMob ? 24 : 36]].forEach(([id, cnt]) => {
       const c = document.getElementById(id);
       if (!c) return;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = isMob ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       c.width = c.clientWidth * dpr;
       c.height = c.clientHeight * dpr;
       const ctx = c.getContext("2d");
@@ -1763,7 +1752,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     ctx.save();
     ctx.translate(f.x, f.y);
     ctx.rotate(f.rot);
-    if (pal.glow) { ctx.shadowColor = pal.glow; ctx.shadowBlur = f.detailed ? pal.glowBlur : pal.glowBlur * 0.65; }
+    if (pal.glow && amb.w >= 860) { ctx.shadowColor = pal.glow; ctx.shadowBlur = f.detailed ? pal.glowBlur : pal.glowBlur * 0.65; }
     ctx.strokeStyle = `rgba(${rgb},${alpha.toFixed(2)})`;
     ctx.lineCap = "round";
     ctx.lineWidth = f.detailed ? 1.25 : 1.0;
@@ -1792,11 +1781,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const c = $("#ambientCanvas");
     if (!c) return;
     amb.w = window.innerWidth; amb.h = window.innerHeight;
-    amb.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    amb.dpr = amb.w < 860 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     c.width = amb.w * amb.dpr; c.height = amb.h * amb.dpr;
     amb.ctx = c.getContext("2d");
     amb.ctx.setTransform(amb.dpr, 0, 0, amb.dpr, 0, 0);
-    const count = Math.min(54, Math.max(30, Math.floor(amb.w / 14)));
+    const count = amb.w < 860 ? 22 : Math.min(48, Math.max(30, Math.floor(amb.w / 16)));
     amb.flakes = Array.from({ length: count }, () => makeFlake(true));
   }
   function tickAmbient() {
@@ -2055,10 +2044,14 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       const wasOpen = state.openCards.has(id);
       state.openCards.clear();
       if (!wasOpen) state.openCards.add(id);
+      const evObj = !wasOpen ? getActiveTimeline().find((x) => x.id === id) : null;
       $$("[data-evid]").forEach((el) => {
         const match = el.dataset.evid === id;
-        el.classList.toggle("is-open", match && !wasOpen);
-        el.classList.toggle("is-active", match && !wasOpen);
+        const openNow = match && !wasOpen;
+        const inner = el.querySelector(".p-det-inner");
+        if (inner) inner.innerHTML = (openNow && evObj) ? buildMobileEvDetHtml(evObj) : "";
+        el.classList.toggle("is-open", openNow);
+        el.classList.toggle("is-active", openNow);
       });
       return;
     }
@@ -2070,7 +2063,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const wasOpen = state.openCards.has(id);
     state.openCards.clear();
     if (!wasOpen) state.openCards.add(id);
-    $$("[data-cid]").forEach((el) => el.classList.toggle("is-open", state.openCards.has(el.dataset.cid)));
+    const expObj = (!wasOpen && id.startsWith("x_")) ? getAllExplore().find((p) => p.id === id.slice(2)) : null;
+    $$("[data-cid]").forEach((el) => {
+      const openNow = state.openCards.has(el.dataset.cid);
+      if (el.dataset.cid.startsWith("x_")) {
+        const inner = el.querySelector(".exp-det-inner");
+        if (inner) inner.innerHTML = (openNow && expObj) ? buildExploreDetHtml(expObj) : "";
+      }
+      el.classList.toggle("is-open", openNow);
+    });
   };
 
   window.__openPass = (passId, ev) => {
@@ -2371,6 +2372,38 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     bindDeskFx();
   }
 
+  function buildMobileEvDetHtml(ev) {
+    const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
+    const scenicImg = (pass && pass.bgImg) || ev.sceneImg || "";
+    const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
+    const isVan = rStyle === "van";
+    const isBlend = ev.sceneBlend === "multiply" && !isVan;
+    const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
+    const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
+    return `<div class="${scenicImg ? "p-det-glass" : ""}">
+      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async"><div class="insp-tl-row"><span class="insp-badge">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;padding-right:40px"><span style="font-size:12px;font-weight:800;color:var(--blue)">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
+      ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
+      ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
+      ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
+      ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR" decoding="async">` : ""}
+      ${renderNearbyCouponsHtml(nearbyCouponsForEv(ev))}
+      ${renderNoteBlock(ev.id, ev.date, ev.title, ev.calEventId)}
+      <div class="btn-row">
+        ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
+        ${ev.entryUrl ? `<a class="btn amber" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
+        ${pass && pass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${pass.id}', event)">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
+        ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
+        ${ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>地圖</span></a>` : ""}
+        ${ev.phone ? `<a class="btn" href="tel:${ev.phone}">${UI.phone}<span>${ev.phone}</span></a>` : ""}
+        ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener">${ev.appLink.label} ↗</a>` : ""}
+        ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
+        ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
+        ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+      </div>
+      <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${ev.id}', event)">🗑️ 移除此行程</button></div>
+    </div>`;
+  }
+
   /* 1. Unified One-Page Visual Trip Map (with Seamless Scenic Passes Merged In!) */
   function renderMap() {
     const today = getTodayStr();
@@ -2423,7 +2456,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         const isOpt = ev.status === "optional";
         const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
         const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
-        const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt=""${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""}>` : "";
+        const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt="" decoding="async"${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""}>` : "";
 
         leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}')">${bgDiv}
           <div class="p-hd">
@@ -2445,30 +2478,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             <span class="chev">${UI.chev}</span>
           </div>
           <div class="p-det" onclick="event.stopPropagation()">
-            <div class="p-det-inner">
-            <div class="${scenicImg ? "p-det-glass" : ""}">
-              ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" loading="lazy"><div class="insp-tl-row"><span class="insp-badge">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;padding-right:40px"><span style="font-size:12px;font-weight:800;color:var(--blue)">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
-              ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
-              ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
-              ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
-              ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR">` : ""}
-              ${renderNearbyCouponsHtml(nearbyCouponsForEv(ev))}
-              ${renderNoteBlock(ev.id, ev.date, ev.title, ev.calEventId)}
-              <div class="btn-row">
-                ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
-                ${ev.entryUrl ? `<a class="btn amber" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
-                ${pass && pass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${pass.id}', event)">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
-                ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
-                ${ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>地圖</span></a>` : ""}
-                ${ev.phone ? `<a class="btn" href="tel:${ev.phone}">${UI.phone}<span>${ev.phone}</span></a>` : ""}
-                ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener">${ev.appLink.label} ↗</a>` : ""}
-                ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
-                ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-                ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
-              </div>
-              <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${ev.id}', event)">🗑️ 移除此行程</button></div>
-            </div>
-            </div>
+            <div class="p-det-inner">${isOpen ? buildMobileEvDetHtml(ev) : ""}</div>
           </div>
         </div>`;
       });
@@ -2502,7 +2512,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const pb = $("#togglePastBtn");
     if (pb) pb.onclick = () => { state.showPast = !state.showPast; render(); };
     bindDeskFx();
-    initTripRouteMap();
+    const mapEl = $("#tripRouteMap");
+    if (mapEl) {
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((ents) => {
+          if (ents.some((e) => e.isIntersecting)) { io.disconnect(); initTripRouteMap(); }
+        }, { rootMargin: "240px" });
+        io.observe(mapEl);
+      } else { initTripRouteMap(); }
+    }
   }
 
   let rMap = null;
@@ -2641,6 +2659,23 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     if (!mini && tMap) setTimeout(() => tMap.invalidateSize(), 120);
   };
 
+  function buildExploreDetHtml(x) {
+    return `<button class="share-fab is-sm" data-tone="${x.cat}" type="button" title="分享餐廳與資訊" aria-label="分享餐廳與資訊" onclick="window.__shareExplore('${x.id}', event)">${UI.share3d}</button>
+      <div style="font-size:13.5px;line-height:1.5;padding-right:40px">${x.desc}</div>
+      ${x.route ? `<div class="det-tips" style="margin-top:7px"><div><b>🚇 從 MIMARU 出發：</b>${x.route}</div></div>` : ""}
+      ${x.advice ? `<div class="det-tips warn" style="margin-top:6px"><div><b>💡 用餐／參觀建議：</b>${x.advice}</div></div>` : ""}
+      <div class="det-loc">${UI.pin}<span>${x.address}</span></div>
+      ${renderNearbyCouponsHtml(nearbyCouponsForExplore(x))}
+      ${renderNoteBlock("exp_" + x.id, "", "", "")}
+      <div class="btn-row">
+        <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>
+        <button class="btn ice" type="button" onclick="window.__addFromExplore('${x.id}', event)">📅 加入行程</button>
+        ${x.phone ? `<a class="btn" href="tel:${x.phone}">${UI.phone}<span>${x.phone}</span></a>` : ""}
+        ${x.url ? `<a class="btn" href="${x.url}" target="_blank" rel="noopener">官網 ↗</a>` : ""}
+      </div>
+      ${x.isCustom ? `<div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteCustomExplore('${x.id}', event)">🗑️ 移除此探索卡片</button></div>` : ""}`;
+  }
+
   function renderExplore() {
     const items = getFilteredExplore();
     const groups = [
@@ -2680,22 +2715,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             <span class="mpill ${x.smoking.includes("全面禁菸") ? "green" : "red"}">${x.smoking.includes("全面禁菸") ? "🚭 禁菸" : x.smoking}</span>
           </div>
           <div class="exp-det" onclick="event.stopPropagation()">
-            <div class="exp-det-inner">
-            <button class="share-fab is-sm" data-tone="${x.cat}" type="button" title="分享餐廳與資訊" aria-label="分享餐廳與資訊" onclick="window.__shareExplore('${x.id}', event)">${UI.share3d}</button>
-            <div style="font-size:13.5px;line-height:1.5;padding-right:40px">${x.desc}</div>
-            ${x.route ? `<div class="det-tips" style="margin-top:7px"><div><b>🚇 從 MIMARU 出發：</b>${x.route}</div></div>` : ""}
-            ${x.advice ? `<div class="det-tips warn" style="margin-top:6px"><div><b>💡 用餐／參觀建議：</b>${x.advice}</div></div>` : ""}
-            <div class="det-loc">${UI.pin}<span>${x.address}</span></div>
-            ${renderNearbyCouponsHtml(nearbyCouponsForExplore(x))}
-            ${renderNoteBlock("exp_" + x.id, "", "", "")}
-            <div class="btn-row">
-              <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>
-              <button class="btn ice" type="button" onclick="window.__addFromExplore('${x.id}', event)">📅 加入行程</button>
-              ${x.phone ? `<a class="btn" href="tel:${x.phone}">${UI.phone}<span>${x.phone}</span></a>` : ""}
-              ${x.url ? `<a class="btn" href="${x.url}" target="_blank" rel="noopener">官網 ↗</a>` : ""}
-            </div>
-            ${x.isCustom ? `<div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteCustomExplore('${x.id}', event)">🗑️ 移除此探索卡片</button></div>` : ""}
-            </div>
+            <div class="exp-det-inner">${isOpen ? buildExploreDetHtml(x) : ""}</div>
           </div>
         </div>`;
       });
