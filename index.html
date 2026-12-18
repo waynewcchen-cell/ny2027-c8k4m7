@@ -9,8 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2027新年假期">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=20">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20">
+<link rel="apple-touch-icon" href="icon-192.png?v=20">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <title>2027新年假期</title>
 <style>
@@ -60,22 +61,13 @@ html[data-tab="map"] body::before{background:linear-gradient(180deg,#d8e8f6 0%,#
 html[data-tab="passes"] body::before{background:linear-gradient(180deg,#dbe7f5 0%,#e7eff8 52%,#f3f6fa 100%)}
 html[data-tab="explore"] body::before{background:linear-gradient(180deg,#f3e5d8 0%,#f7efe6 46%,#faf6f0 100%)}
 
-#jpPattern{position:fixed;inset:0;z-index:-5;pointer-events:none;opacity:.34;transition:opacity .6s ease}
-html[data-tab="map"] #jpPattern{
-  background:radial-gradient(ellipse 90% 42% at 50% 100%,rgba(190,214,238,.45) 0%,transparent 70%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='220' viewBox='0 0 640 220'%3E%3Cpath d='M0 220 L130 110 L215 168 L345 62 L465 155 L560 105 L640 220 Z' fill='%231e4e79' opacity='.07'/%3E%3Cpath d='M345 62 L306 96 L328 91 L345 104 L362 91 L384 96 Z' fill='%23ffffff' opacity='.55'/%3E%3C/svg%3E") center bottom/100% auto no-repeat;
-}
-html[data-tab="passes"] #jpPattern{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 40a40 40 0 0 1 80 0M10 40a30 30 0 0 1 60 0M20 40a20 20 0 0 1 40 0M-40 20a40 40 0 0 1 80 0M40 20a40 40 0 0 1 80 0' fill='none' stroke='%231e4e79' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-size:80px 40px;
-}
-html[data-tab="explore"] #jpPattern{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z M30 0V60 M0 30H60' fill='none' stroke='%23b84514' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
-  background-size:60px 60px;
+#jpPattern{position:fixed;inset:0;z-index:-5;pointer-events:none;opacity:.24;transition:opacity .6s ease,filter .6s ease;background:url(img/bg-wave-desk.jpg?v=20) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%)}
+@media(max-width:859px){
+  #jpPattern{background-image:url(img/bg-wave-mob.jpg?v=20);background-position:center bottom;background-size:cover;opacity:.28}
 }
 #starCanvas,#ambientCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease}
 #starCanvas{z-index:-4;opacity:0;mix-blend-mode:screen}
-#ambientCanvas{z-index:-3;opacity:.85}
+#ambientCanvas{z-index:15;opacity:.92}
 body.calm #ambientCanvas,body.calm #starCanvas,body.calm #heroStars{display:none}
 body.calm #jpPattern{opacity:.12}
 
@@ -385,7 +377,7 @@ html[data-sky="night"]{
 }
 html[data-sky="night"] body::before{background:linear-gradient(180deg,#030714 0%,#08142c 34%,#102042 68%,#182d56 100%) !important}
 html[data-sky="night"] #starCanvas,html[data-sky="night"] #heroStars{opacity:1}
-html[data-sky="night"] #jpPattern{opacity:.22;filter:invert(1)}
+html[data-sky="night"] #jpPattern{opacity:.24;filter:brightness(.62) saturate(1.15) contrast(1.1)}
 html[data-sky="night"] .hero{background:#050b1c}
 html[data-sky="night"] .hero-sky-base{background:linear-gradient(180deg,#030714 0%,#081430 52%,#142852 100%)}
 html[data-sky="night"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;filter:brightness(.52) contrast(1.18) saturate(.80) hue-rotate(14deg)}
@@ -755,7 +747,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     };
   };
 
-  /* Ambient Canvas */
+  /* Site-Wide Coupon-Wallet-Style Gentle Snowfall (Itinerary + Explore) */
   const amb = { ctx: null, w: 0, h: 0, pts: [] };
   function initAmbient() {
     const c = $("#ambientCanvas");
@@ -763,10 +755,12 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     amb.w = c.width = window.innerWidth;
     amb.h = c.height = window.innerHeight;
     amb.ctx = c.getContext("2d");
-    amb.pts = Array.from({ length: 34 }, () => ({
+    const count = amb.w < 640 ? 34 : 52;
+    amb.pts = Array.from({ length: count }, () => ({
       x: Math.random() * amb.w, y: Math.random() * amb.h,
-      r: Math.random() * 2.4 + 1.1, vx: (Math.random() - 0.5) * 0.4,
-      vy: Math.random() * 0.55 + 0.25, a: Math.random() * 0.45 + 0.2
+      r: Math.random() * 2.8 + 1.3, vx: (Math.random() - 0.5) * 0.45,
+      vy: Math.random() * 0.65 + 0.35, a: Math.random() * 0.48 + 0.38,
+      phase: Math.random() * Math.PI * 2
     }));
   }
   function tickAmbient() {
@@ -774,22 +768,22 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
       const ctx = amb.ctx;
       ctx.clearRect(0, 0, amb.w, amb.h);
       const isNight = document.documentElement.getAttribute("data-sky") === "night";
-      if (state.tab === "map") {
-        amb.pts.forEach((p) => {
-          p.x += p.vx + Math.sin(p.y * 0.015) * 0.22; p.y += p.vy;
-          if (p.y > amb.h) { p.y = -6; p.x = Math.random() * amb.w; }
-          if (p.x > amb.w) p.x = 0; if (p.x < 0) p.x = amb.w;
-          ctx.fillStyle = isNight ? `rgba(215,238,255,${p.a})` : `rgba(255,255,255,${p.a + 0.25})`;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-        });
-      } else if (state.tab === "explore") {
-        amb.pts.slice(0, 16).forEach((p) => {
-          p.y -= p.vy * 0.25; p.x += p.vx * 0.4;
-          if (p.y < -20) { p.y = amb.h + 20; p.x = Math.random() * amb.w; }
-          ctx.fillStyle = isNight ? `rgba(251,191,36,${p.a * 0.22})` : `rgba(234,138,56,${p.a * 0.16})`;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5.2, 0, Math.PI * 2); ctx.fill();
-        });
-      }
+      amb.pts.forEach((p) => {
+        p.phase += 0.014;
+        p.x += p.vx + Math.sin(p.phase) * 0.32;
+        p.y += p.vy;
+        if (p.y > amb.h + 8) { p.y = -8; p.x = Math.random() * amb.w; }
+        if (p.x > amb.w + 8) p.x = -8;
+        if (p.x < -8) p.x = amb.w + 8;
+        ctx.save();
+        ctx.shadowBlur = isNight ? 8 : 5;
+        ctx.shadowColor = isNight ? "rgba(186,230,253,.85)" : "rgba(120,165,215,.65)";
+        ctx.fillStyle = isNight ? `rgba(232,246,255,${p.a})` : `rgba(255,255,255,${Math.min(0.95, p.a + 0.25)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
     }
     requestAnimationFrame(tickAmbient);
   }
@@ -820,13 +814,13 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     renderWxBanner();
     try {
       const res = await Promise.all(D.cities.map(async (c) => {
-        const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&timezone=auto&forecast_days=3`;
+        const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,weather_code&timezone=auto&forecast_days=3`;
         const j = await (await fetch(u)).json();
         return [c.id, {
           temp: Math.round(j.current.temperature_2m), code: j.current.weather_code,
           hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]),
           snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[0] : 0,
-          days: j.daily.time.map((dt, idx) => ({ dt: dt.slice(5).replace("-", "/"), hi: Math.round(j.daily.temperature_2m_max[idx]), lo: Math.round(j.daily.temperature_2m_min[idx]), snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[idx] : 0, code: j.daily.weather_code[idx] }))
+          days: j.daily.time.map((dt, idx) => ({ dt: dt.slice(5).replace("-", "/"), hi: Math.round(j.daily.temperature_2m_max[idx]), lo: Math.round(j.daily.temperature_2m_min[idx]), snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[idx] : 0, code: j.daily.weather_code ? j.daily.weather_code[idx] : j.current.weather_code }))
         }];
       }));
       state.wx = Object.fromEntries(res);
@@ -1048,8 +1042,8 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
                 ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
                 ${ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>地圖</span></a>` : ""}
                 ${ev.phone ? `<a class="btn" href="tel:${ev.phone}">${UI.phone}<span>${ev.phone}</span></a>` : ""}
-                ${pass && pass.copyRef ? `<button class="btn" type="button" onclick="window.__copy('${pass.copyRef}')">📋 複製代號 ${pass.copyRef}</button>` : ""}
-                ${pass && pass.links ? pass.links.map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+                ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
+                ${pass && pass.links ? pass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
               </div>
             </div>
             </div>
@@ -1093,8 +1087,8 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
             ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}')">🗣️ 中日英大字卡</button>` : ""}
             ${sel.mapQuery ? `<a class="btn" href="${mapLink(sel.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>` : ""}
             ${sel.phone ? `<a class="btn" href="tel:${sel.phone}">${UI.phone}<span>${sel.phone}</span></a>` : ""}
-            ${selPass && selPass.copyRef ? `<button class="btn" type="button" onclick="window.__copy('${selPass.copyRef}')">📋 複製代號 ${selPass.copyRef}</button>` : ""}
-            ${selPass && selPass.links ? selPass.links.map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+            ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
+            ${selPass && selPass.links ? selPass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
           </div>
         </div>
       </div>`;
@@ -1369,7 +1363,13 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
   });
 
   $("#searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderExplore(); });
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    let swRefreshed = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!swRefreshed) { swRefreshed = true; location.reload(); }
+    });
+    navigator.serviceWorker.register("sw.js").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+  }
 
   render();
   refreshWeather();

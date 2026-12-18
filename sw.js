@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holiday-2027-v19';
+const CACHE_NAME = 'holiday-2027-v20';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './img/bg-ski.jpg',
+  './img/bg-wave-desk.jpg',
+  './img/bg-wave-mob.jpg',
   './img/mask-hero-land.png',
   './img/mask-hero-skiers.png',
   './img/willer-ticket.png',

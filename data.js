@@ -73,7 +73,10 @@ window.TRIP_DATA = {
         ["Tammy（594PWM）", "座位 67H · 票號 695 2466751926 · 2 件託運"],
         ["接機資訊", "17:50 桃園 T2 接機 → 竹北家（司機劉騰驤 0953-100134 · 車號 RFT-1981 黑賓士 VITO）"]
       ],
-      copyRef: "DL9GSQ",
+      copyRefs: [
+        { label: "DL9GSQ (Wayne/Linus)", val: "DL9GSQ" },
+        { label: "594PWM (Tammy)", val: "594PWM" }
+      ],
       links: []
     },
     {
@@ -88,7 +91,7 @@ window.TRIP_DATA = {
         ["地址", "高雄市鹽埕區大義街 1 號"],
         ["旅客姓名", "Lin Tammy"]
       ],
-      copyRef: "73602686640610",
+      copyRefs: [{ label: "73602686640610", val: "73602686640610" }],
       links: [
         { label: "Google 地圖", url: "https://www.google.com/maps/search/?api=1&query=城市商旅+高雄真愛館" }
       ]
@@ -105,7 +108,10 @@ window.TRIP_DATA = {
         ["Wayne / Linus", "DL9GSQ · 銀卡每人 3 件託運"],
         ["Tammy", "594PWM · 座位 21J · 2 件託運"]
       ],
-      copyRef: "DL9GSQ",
+      copyRefs: [
+        { label: "DL9GSQ (Wayne/Linus)", val: "DL9GSQ" },
+        { label: "594PWM (Tammy)", val: "594PWM" }
+      ],
       links: [
         { label: "🇯🇵 Visit Japan Web", url: "https://vjw-lp.digital.go.jp/zh-hant/" }
       ]
@@ -123,7 +129,7 @@ window.TRIP_DATA = {
         ["預約編號", "45188422（WEB 優惠方案）"],
         ["重要提醒", "車上無洗手間，請先上廁所；出示 QR 請調最亮"]
       ],
-      copyRef: "45188422",
+      copyRefs: [{ label: "45188422", val: "45188422" }],
       links: [
         { label: "成田 T1 巴士站地圖", url: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+1+Bus+Stop+3" }
       ]
@@ -175,12 +181,13 @@ window.TRIP_DATA = {
       },
       details: [
         ["訂位編號", "E06409"],
-        ["車廂座位", "10 號車 4-A、4-B、4-C（3 位大人）"],
-        ["乘車方式", "上車前需將 Suica / PASMO 綁定至每個座位"],
+        ["車廂座位", "10 號車 4-A、4-B、4-C（共 3 張票，需逐一綁定西瓜卡）"],
+        ["乘車方式", "點擊下方「登記西瓜卡」前往 JR-EAST 綁定 3 張 Suica / PASMO"],
         ["抵達接駁", "12:17 抵達飯山站，Japan Snowsports 接駁"]
       ],
-      copyRef: "E06409",
+      copyRefs: [{ label: "E06409", val: "E06409" }],
       links: [
+        { label: "💳 登記西瓜卡（東京→飯山）", url: "https://www.eki-net.com/jreast-train-reservation/reserve/wb/ApplicationHistoryDetails/GoToMail?pnrref=qCbkGQBhAZ2RtserYjVFww%3D%3D&jiukeno=&yaukeno=&stday_y=JrwBqhEykJCLpKHqDwe7PQ%3D%3D&stday_m=QPap3qzZoLcK%2BEby7m3smg%3D%3D&stday_d=DYMUi1MfipMmb5gCUL6Qug%3D%3D&rsvjunno=", primary: true },
         { label: "東京站地圖", url: "https://www.google.com/maps/search/?api=1&query=Tokyo+Station" }
       ]
     },
@@ -232,11 +239,13 @@ window.TRIP_DATA = {
       },
       details: [
         ["訂位編號", "E66043"],
-        ["車廂座位", "5 號車 15-A、15-B、15-C（3 位大人）"],
+        ["車廂座位", "5 號車 15-A、15-B、15-C（共 3 張票，需逐一綁定西瓜卡）"],
+        ["乘車方式", "點擊下方「登記西瓜卡」前往 JR-EAST 綁定 3 張 Suica / PASMO"],
         ["後續轉乘", "東京站轉乘 N'EX 成田特快往成田 T1（約 60–70 分鐘）"]
       ],
-      copyRef: "E66043",
+      copyRefs: [{ label: "E66043", val: "E66043" }],
       links: [
+        { label: "💳 登記西瓜卡（飯山→東京）", url: "https://www.eki-net.com/jreast-train-reservation/reserve/wb/ApplicationHistoryDetails/GoToMail?pnrref=9xSI6tbHaZE%2FCyAUyRtXlw%3D%3D&jiukeno=&yaukeno=&stday_y=JrwBqhEykJCLpKHqDwe7PQ%3D%3D&stday_m=QPap3qzZoLcK%2BEby7m3smg%3D%3D&stday_d=sDB5s8I0h%2BsC5laS0a0Q7g%3D%3D&rsvjunno=", primary: true },
         { label: "飯山站地圖", url: "https://www.google.com/maps/search/?api=1&query=Iiyama+Station" }
       ]
     },
@@ -251,7 +260,10 @@ window.TRIP_DATA = {
         ["Tammy", "594PWM · 座位 22G · 2 件託運"],
         ["接機資訊", "23:25 桃園 T2 接機 → 竹北家"]
       ],
-      copyRef: "DL9GSQ",
+      copyRefs: [
+        { label: "DL9GSQ (Wayne/Linus)", val: "DL9GSQ" },
+        { label: "594PWM (Tammy)", val: "594PWM" }
+      ],
       links: []
     },
     {
@@ -266,7 +278,10 @@ window.TRIP_DATA = {
         ["Wayne / Linus", "DL9GSQ · 座位 46J / 46K · 銀卡 3 件託運"],
         ["Tammy", "594PWM · 座位 46H · 2 件託運"]
       ],
-      copyRef: "DL9GSQ",
+      copyRefs: [
+        { label: "DL9GSQ (Wayne/Linus)", val: "DL9GSQ" },
+        { label: "594PWM (Tammy)", val: "594PWM" }
+      ],
       links: [
         { label: "🇸🇬 SG Arrival Card", url: "https://eservices.ica.gov.sg/sgarrivalcard/" }
       ]
