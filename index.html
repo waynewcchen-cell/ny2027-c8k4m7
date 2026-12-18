@@ -112,6 +112,12 @@ h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2p
 .wx-drawer.open{grid-template-rows:1fr;opacity:1;margin-top:6px}
 .wx-drawer-in{overflow:hidden}
 .wx-drawer-box{background:linear-gradient(155deg,rgba(255,253,250,.96),rgba(242,248,255,.94));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.92);border-radius:15px;padding:12px 13px;box-shadow:0 8px 22px rgba(24,48,84,.12)}
+.wx-add-bar{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong)}
+.wx-add-row{display:flex;gap:6px;margin-top:6px}
+.wx-add-row input{flex:1;min-width:0;font:inherit;font-size:13px;padding:6px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink)}
+.wx-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.wx-presets button{font:inherit;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--grey-soft);color:var(--ink-2);cursor:pointer}
+.wx-del{border:0;background:transparent;color:var(--red);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;padding:1px 6px}
 html[data-sky="night"] .wx-drawer-box{background:rgba(16,30,58,.92);border-color:rgba(168,214,244,.28);color:var(--ink)}
 html[data-sky="night"] .wx-day{background:rgba(24,44,82,.85);border-color:rgba(168,204,255,.22)}
 
@@ -630,6 +636,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     calm: localStorage.getItem("trip_calm") === "1",
     wxIdx: 0,
     wx: JSON.parse(localStorage.getItem("trip_wx_cache") || "{}"),
+    customCities: JSON.parse(localStorage.getItem("trip_custom_cities") || "[]"),
     fx: JSON.parse(localStorage.getItem("trip_fx_cache") || '{"TWD":0.212,"SGD":0.0088,"ts":0}')
   };
 
@@ -860,56 +867,117 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
   window.addEventListener("resize", initAmbient);
   requestAnimationFrame(tickAmbient);
 
-  /* Weather */
+  /* Weather + Custom Cities Manager */
+  const WX_PRESETS = [
+    { id: "c-sin", name: "新加坡", lat: 1.3521, lon: 103.8198, snow: false },
+    { id: "c-tpe", name: "台北", lat: 25.0330, lon: 121.5654, snow: false },
+    { id: "c-tpe-ap", name: "桃園機場", lat: 25.0797, lon: 121.2342, snow: false },
+    { id: "c-nagano", name: "長野市", lat: 36.6485, lon: 138.1942, snow: true },
+    { id: "c-kyoto", name: "京都", lat: 35.0116, lon: 135.7681, snow: false },
+    { id: "c-osaka", name: "大阪", lat: 34.6937, lon: 135.5023, snow: false }
+  ];
+  function getAllCities() { return [...D.cities, ...state.customCities]; }
   function wmoText(c) {
     if (c === 0) return "晴朗"; if (c <= 3) return "多雲"; if (c <= 48) return "有霧";
     if (c <= 67) return "有雨"; if (c <= 77 || c === 85 || c === 86) return "降雪"; return "陣雨";
   }
   function renderWxBanner() {
-    const c = D.cities[state.wxIdx % D.cities.length];
+    const all = getAllCities();
+    const c = all[state.wxIdx % all.length];
     const w = state.wx[c.id];
     $("#wxIco").className = "wx-ico" + (c.snow ? " snow" : "");
     $("#wxIco").innerHTML = c.snow ? UI.snow : UI.day;
     $("#wxCityLbl").textContent = c.name;
-    $("#wxDots").innerHTML = D.cities.map((_, i) => `<i class="${i === state.wxIdx ? "on" : ""}"></i>`).join("");
+    $("#wxDots").innerHTML = all.map((_, i) => `<i class="${i === (state.wxIdx % all.length) ? "on" : ""}"></i>`).join("");
     if (w) {
       $("#wxTitle").innerHTML = `<span>${c.name} ${w.temp}°C</span><span class="wx-tag">${wmoText(w.code)}${c.snow ? ` · ❄️ ${w.snow}cm` : ""}</span>`;
-      $("#wxSub").textContent = `今日 ${w.lo}°–${w.hi}°C · 點擊看 3 日預報`;
+      $("#wxSub").textContent = `今日 ${w.lo}°–${w.hi}°C · 點擊展開預報與管理地區`;
     } else $("#wxTitle").textContent = `${c.name} 天氣載入中...`;
   }
-  async function refreshWeather() {
-    const today = getTodayStr();
-    state.wxIdx = today <= "2026-12-20" ? 0 : today <= "2026-12-23" ? 1 : today <= "2026-12-29" ? 0 : today <= "2027-01-02" ? 2 : 3;
+  async function fetchCityWeather(c) {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,weather_code&timezone=auto&forecast_days=3`;
+    const j = await (await fetch(u)).json();
+    return [c.id, {
+      temp: Math.round(j.current.temperature_2m), code: j.current.weather_code,
+      hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]),
+      snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[0] : 0,
+      days: j.daily.time.map((dt, idx) => ({ dt: dt.slice(5).replace("-", "/"), hi: Math.round(j.daily.temperature_2m_max[idx]), lo: Math.round(j.daily.temperature_2m_min[idx]), snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[idx] : 0, code: j.daily.weather_code ? j.daily.weather_code[idx] : j.current.weather_code }))
+    }];
+  }
+  async function refreshWeather(keepIdx = false) {
+    if (!keepIdx) {
+      const today = getTodayStr();
+      state.wxIdx = today <= "2026-12-20" ? 0 : today <= "2026-12-23" ? 1 : today <= "2026-12-29" ? 0 : today <= "2027-01-02" ? 2 : 3;
+    }
     renderWxBanner();
     try {
-      const res = await Promise.all(D.cities.map(async (c) => {
-        const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,weather_code&timezone=auto&forecast_days=3`;
-        const j = await (await fetch(u)).json();
-        return [c.id, {
-          temp: Math.round(j.current.temperature_2m), code: j.current.weather_code,
-          hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]),
-          snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[0] : 0,
-          days: j.daily.time.map((dt, idx) => ({ dt: dt.slice(5).replace("-", "/"), hi: Math.round(j.daily.temperature_2m_max[idx]), lo: Math.round(j.daily.temperature_2m_min[idx]), snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[idx] : 0, code: j.daily.weather_code ? j.daily.weather_code[idx] : j.current.weather_code }))
-        }];
-      }));
+      const res = await Promise.all(getAllCities().map(fetchCityWeather));
       state.wx = Object.fromEntries(res);
       localStorage.setItem("trip_wx_cache", JSON.stringify(state.wx));
       renderWxBanner();
+      if ($("#wxDrawer").classList.contains("open")) renderWxDrawer();
     } catch (_) {}
   }
+  window.__addPresetCity = async (pid) => {
+    const p = WX_PRESETS.find((x) => x.id === pid);
+    if (!p || getAllCities().some((x) => x.id === p.id)) return showToast("此地區已在列表中");
+    state.customCities.push(p);
+    localStorage.setItem("trip_custom_cities", JSON.stringify(state.customCities));
+    state.wxIdx = getAllCities().length - 1;
+    renderWxDrawer();
+    await refreshWeather(true);
+    showToast(`已新增 ${p.name}`);
+  };
+  window.__removeCity = (cid) => {
+    state.customCities = state.customCities.filter((x) => x.id !== cid);
+    localStorage.setItem("trip_custom_cities", JSON.stringify(state.customCities));
+    state.wxIdx = 0;
+    renderWxBanner();
+    renderWxDrawer();
+    showToast("已移除自訂地區");
+  };
+  window.__searchAddCity = async () => {
+    const inp = $("#wxCityInput");
+    const q = (inp && inp.value || "").trim();
+    if (!q) return;
+    showToast(`搜尋「${q}」中...`);
+    try {
+      const r = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=zh`)).json();
+      if (!r.results || !r.results.length) return showToast("找不到此地區，請試試英文或換個地名");
+      const g = r.results[0];
+      const nc = { id: "c-" + Date.now(), name: g.name, lat: g.latitude, lon: g.longitude, snow: g.latitude > 35 };
+      state.customCities.push(nc);
+      localStorage.setItem("trip_custom_cities", JSON.stringify(state.customCities));
+      state.wxIdx = getAllCities().length - 1;
+      if (inp) inp.value = "";
+      renderWxDrawer();
+      await refreshWeather(true);
+      showToast(`已新增 ${nc.name}`);
+    } catch (_) { showToast("網路查詢失敗，請稍後再試"); }
+  };
   function renderWxDrawer() {
+    const all = getAllCities();
     let html = "";
-    D.cities.forEach((c) => {
+    all.forEach((c, idx) => {
       const w = state.wx[c.id];
-      html += `<div style="margin-bottom:10px"><div style="font-weight:800;font-size:13.5px;margin-bottom:5px">${c.name} ${w ? `（目前 ${w.temp}°C）` : ""}</div>`;
+      const isCustom = idx >= D.cities.length;
+      html += `<div style="margin-bottom:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-weight:800;font-size:13.5px">${c.name} ${w ? `（目前 ${w.temp}°C）` : ""}</span>${isCustom ? `<button class="wx-del" type="button" onclick="window.__removeCity('${c.id}')">✕ 移除</button>` : ""}</div>`;
       if (w && w.days) {
         html += `<div class="wx-days">` + w.days.map((d) => `<div class="wx-day"><div style="font-size:11px;font-weight:800;color:var(--muted)">${d.dt}</div><div style="font-size:13px;font-weight:900;margin:2px 0">${d.lo}°–${d.hi}°C</div><div style="font-size:11px;color:var(--blue);font-weight:700">${wmoText(d.code)}${c.snow ? ` ❄️${d.snow}cm` : ""}</div></div>`).join("") + `</div>`;
       }
       html += `</div>`;
     });
-    $("#wxDrawerBody").innerHTML = html || `<div style="font-size:13px;color:var(--muted)">天氣載入中...</div>`;
+    html += `<div class="wx-add-bar">
+      <div style="font-weight:800;font-size:12.5px">＋ 手動新增天氣地區</div>
+      <div class="wx-add-row">
+        <input type="text" id="wxCityInput" placeholder="輸入城市名（如 台中、札幌、福岡）" onkeydown="if(event.key==='Enter')window.__searchAddCity()">
+        <button class="btn primary" type="button" onclick="window.__searchAddCity()">新增</button>
+      </div>
+      <div class="wx-presets">${WX_PRESETS.filter((p) => !all.some((x) => x.id === p.id)).map((p) => `<button type="button" onclick="window.__addPresetCity('${p.id}')">＋ ${p.name}</button>`).join("")}</div>
+    </div>`;
+    $("#wxDrawerBody").innerHTML = html;
   }
-  $("#wxNextBtn").onclick = () => { state.wxIdx = (state.wxIdx + 1) % D.cities.length; renderWxBanner(); };
+  $("#wxNextBtn").onclick = () => { state.wxIdx = (state.wxIdx + 1) % getAllCities().length; renderWxBanner(); };
   $("#wxOpenBtn").onclick = () => {
     renderWxDrawer();
     const dr = $("#wxDrawer");
@@ -1066,6 +1134,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
             ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}')">🗣️ 中日英大字卡</button>` : ""}
             ${sel.mapQuery ? `<a class="btn" href="${mapLink(sel.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>` : ""}
             ${sel.phone ? `<a class="btn" href="tel:${sel.phone}">${UI.phone}<span>${sel.phone}</span></a>` : ""}
+            ${sel.appLink ? `<a class="btn primary" href="${sel.appLink.url}" target="_blank" rel="noopener">${sel.appLink.label} ↗</a>` : ""}
             ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener">${sel.website.label} ↗</a>` : ""}
             ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
             ${selPass && selPass.links ? selPass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
@@ -1192,6 +1261,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
                 ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
                 ${ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>地圖</span></a>` : ""}
                 ${ev.phone ? `<a class="btn" href="tel:${ev.phone}">${UI.phone}<span>${ev.phone}</span></a>` : ""}
+                ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener">${ev.appLink.label} ↗</a>` : ""}
                 ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
                 ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
                 ${pass && pass.links ? pass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
