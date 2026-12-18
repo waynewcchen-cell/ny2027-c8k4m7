@@ -2057,6 +2057,19 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     }
   });
 
+  function alignCardToTop(el, extraPad = 36) {
+    if (!el) return;
+    const hdr = $("#stickyHeader");
+    const offset = (hdr ? hdr.getBoundingClientRect().height : 50) + extraPad;
+    const go = () => {
+      if (!el.classList.contains("is-open")) return;
+      const topY = window.scrollY + el.getBoundingClientRect().top - offset;
+      window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+    };
+    requestAnimationFrame(go);
+    setTimeout(go, 340);
+  }
+
   window.__selectEv = (id) => {
     state.selectedEvId = id;
     if (window.innerWidth < 860) {
@@ -2075,13 +2088,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         el.classList.toggle("is-active", openNow);
       });
       if (clickedEl && beforeTop !== null) {
-        const afterTop = clickedEl.getBoundingClientRect().top;
-        const delta = afterTop - beforeTop;
+        const delta = clickedEl.getBoundingClientRect().top - beforeTop;
         if (Math.abs(delta) > 1) window.scrollBy(0, delta);
-        if (!wasOpen) {
-          const curTop = clickedEl.getBoundingClientRect().top;
-          if (curTop < 68) window.scrollBy(0, curTop - 76);
-        }
+        if (!wasOpen) alignCardToTop(clickedEl, 36);
       }
       return;
     }
@@ -2105,13 +2114,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       el.classList.toggle("is-open", openNow);
     });
     if (clickedEl && beforeTop !== null) {
-      const afterTop = clickedEl.getBoundingClientRect().top;
-      const delta = afterTop - beforeTop;
+      const delta = clickedEl.getBoundingClientRect().top - beforeTop;
       if (Math.abs(delta) > 1) window.scrollBy(0, delta);
-      if (!wasOpen) {
-        const curTop = clickedEl.getBoundingClientRect().top;
-        if (curTop < 68) window.scrollBy(0, curTop - 76);
-      }
+      if (!wasOpen) alignCardToTop(clickedEl, 14);
     }
   };
 
