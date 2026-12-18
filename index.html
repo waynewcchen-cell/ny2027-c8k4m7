@@ -14,8 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png?v=20">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
 <title>2027新年假期</title>
 <style>
 :root{
@@ -692,7 +691,6 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
 <script>
 (() => {
@@ -2529,8 +2527,6 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     });
 
     const sel = visible.find((x) => x.id === state.selectedEvId);
-    const twDirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("桃園國際機場第二航廈")}&destination=${encodeURIComponent("城市商旅 高雄真愛館")}&waypoints=${encodeURIComponent("新竹縣竹北市光明六路東二段460號|嘉義民雄鵝肉亭|岡山德昌羊肉")}&travelmode=driving`;
-    const jpDirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Narita International Airport Terminal 1")}&destination=${encodeURIComponent("Japan Snowsports Madarao")}&waypoints=${encodeURIComponent("MIMARU Tokyo Ikebukuro|Tokyo Station|Iiyama Station")}&travelmode=driving`;
     if (rMap) { try { rMap.remove(); } catch (_) {} rMap = null; }
     $("#appMain").innerHTML = `<div class="map-layout">
       <div>${leftHtml || `<div class="card" style="padding:18px;text-align:center">目前沒有符合篩選的行程</div>`}</div>
@@ -2545,11 +2541,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           <button class="dur-chip" data-rz="jp" type="button" onclick="window.__zoomRoute('jp',this)">🇯🇵 東京・斑尾</button>
         </div>
       </div>
-      <div id="tripRouteMap"></div>
-      <div class="btn-row" style="margin-top:9px">
-        <a class="btn primary" href="${twDirUrl}" target="_blank" rel="noopener">🧭 Google 地圖：台灣段路線 ↗</a>
-        <a class="btn ice" href="${jpDirUrl}" target="_blank" rel="noopener">🧭 Google 地圖：日本段路線 ↗</a>
-      </div>
+      <div id="tripRouteMap"><div style="padding:130px 14px;text-align:center;color:var(--muted);font-size:12.5px">🗺️ 滑動至此自動載入旅程路線地圖...</div></div>
     </section>`;
 
     const pb = $("#togglePastBtn");
@@ -2566,7 +2558,23 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     }
   }
 
-  let rMap = null;
+  let rMap = null, leafletPromise = null;
+  function ensureLeaflet() {
+    if (typeof L !== "undefined") return Promise.resolve(true);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise((resolve) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+      document.head.appendChild(link);
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+      sc.onload = () => resolve(true);
+      sc.onerror = () => resolve(false);
+      document.head.appendChild(sc);
+    });
+    return leafletPromise;
+  }
   const ROUTE_STOPS = [
     { n: 1, seg: "sg", lat: 1.3592, lon: 103.9894, name: "🇸🇬 新加坡樟宜機場 T3", dt: "12/19 出發 · 1/10 返抵", q: "Singapore Changi Airport Terminal 3" },
     { n: 2, seg: "tw", lat: 25.0777, lon: 121.2328, name: "✈️ 桃園國際機場 T2", dt: "12/19・12/30・1/8・1/10", q: "Taoyuan International Airport Terminal 2" },
@@ -2590,29 +2598,34 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   };
   function initTripRouteMap() {
     const el = $("#tripRouteMap");
-    if (!el) return;
-    if (typeof L === "undefined") {
-      el.innerHTML = `<div style="padding:36px 14px;text-align:center;color:var(--muted);font-size:13px">🌐 離線中，可直接點擊下方 Google 地圖路線按鈕。</div>`;
-      return;
-    }
-    rMap = L.map("tripRouteMap", { scrollWheelZoom: false }).setView([25, 125], 4);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-      attribution: "Tiles &copy; Esri", maxZoom: 18
-    }).addTo(rMap);
-    const coords = ROUTE_STOPS.map((s) => [s.lat, s.lon]);
-    L.polyline(coords, { color: "#0284c7", weight: 2.6, dashArray: "6 6", opacity: 0.8 }).addTo(rMap);
-    ROUTE_STOPS.forEach((s) => {
-      const bg = s.seg === "sg" ? "#0f766e" : s.seg === "tw" ? "#0e4c7a" : "#c42b2b";
-      const ic = L.divIcon({
-        className: "",
-        html: `<div style="background:${bg};color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${s.n}</div>`,
-        iconSize: [22, 22], iconAnchor: [11, 11]
+    if (!el || rMap) return;
+    ensureLeaflet().then((ok) => {
+      const box = $("#tripRouteMap");
+      if (!box || rMap) return;
+      if (!ok || typeof L === "undefined") {
+        box.innerHTML = `<div style="padding:36px 14px;text-align:center;color:var(--muted);font-size:13px">🌐 離線中，恢復連線後將自動顯示旅程路線地圖。</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      rMap = L.map("tripRouteMap", { scrollWheelZoom: false }).setView([25, 125], 4);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri", maxZoom: 18
+      }).addTo(rMap);
+      const coords = ROUTE_STOPS.map((s) => [s.lat, s.lon]);
+      L.polyline(coords, { color: "#0284c7", weight: 2.6, dashArray: "6 6", opacity: 0.8 }).addTo(rMap);
+      ROUTE_STOPS.forEach((s) => {
+        const bg = s.seg === "sg" ? "#0f766e" : s.seg === "tw" ? "#0e4c7a" : "#c42b2b";
+        const ic = L.divIcon({
+          className: "",
+          html: `<div style="background:${bg};color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${s.n}</div>`,
+          iconSize: [22, 22], iconAnchor: [11, 11]
+        });
+        L.marker([s.lat, s.lon], { icon: ic }).addTo(rMap)
+          .bindPopup(`<b>${s.n}. ${s.name}</b><br><span style="font-size:12px">${s.dt}</span><br><a href="${mapLink(s.q)}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>`);
       });
-      L.marker([s.lat, s.lon], { icon: ic }).addTo(rMap)
-        .bindPopup(`<b>${s.n}. ${s.name}</b><br><span style="font-size:12px">${s.dt}</span><br><a href="${mapLink(s.q)}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>`);
+      rMap.fitBounds(coords, { padding: [26, 26], maxZoom: 10 });
+      setTimeout(() => { if (rMap) rMap.invalidateSize(); }, 160);
     });
-    rMap.fitBounds(coords, { padding: [26, 26], maxZoom: 10 });
-    setTimeout(() => { if (rMap) rMap.invalidateSize(); }, 160);
   }
 
   /* 2. Chronological Apple-Wallet Branded Passes */
@@ -2782,45 +2795,50 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       <div class="exp-list">${listHtml}</div>
     </div>`;
 
-    if (typeof L !== "undefined") {
-      tMap = L.map("tokyoMap", { scrollWheelZoom: true }).setView([35.695, 139.735], 12);
-      L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
-        attribution: "&copy; 国土地理院 (GSI Japan)", maxZoom: 18
-      }).addTo(tMap);
+    ensureLeaflet().then((ok) => {
+      const mapBox = $("#tokyoMap");
+      if (!mapBox || state.tab !== "explore") return;
+      if (tMap) { try { tMap.remove(); } catch (_) {} tMap = null; }
+      if (ok && typeof L !== "undefined") {
+        tMap = L.map("tokyoMap", { scrollWheelZoom: true }).setView([35.695, 139.735], 12);
+        L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
+          attribution: "&copy; 国土地理院 (GSI Japan)", maxZoom: 18
+        }).addTo(tMap);
 
-      tMarkers = {};
-      const bounds = [];
+        tMarkers = {};
+        const bounds = [];
 
-      // Anchors: MIMARU + Booked Dinners
-      D.mapAnchors.forEach((a) => {
-        const bg = a.kind === "hotel" ? "#1e3a5f" : "#d97706";
-        const emo = a.kind === "hotel" ? "🏨" : "⭐";
-        const ic = L.divIcon({
-          className: "",
-          html: `<div style="background:${bg};color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)">${emo}</div>`,
-          iconSize: [28, 28], iconAnchor: [14, 14]
+        // Anchors: MIMARU + Booked Dinners
+        D.mapAnchors.forEach((a) => {
+          const bg = a.kind === "hotel" ? "#1e3a5f" : "#d97706";
+          const emo = a.kind === "hotel" ? "🏨" : "⭐";
+          const ic = L.divIcon({
+            className: "",
+            html: `<div style="background:${bg};color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)">${emo}</div>`,
+            iconSize: [28, 28], iconAnchor: [14, 14]
+          });
+          L.marker([a.lat, a.lon], { icon: ic, zIndexOffset: 500 }).addTo(tMap)
+            .bindPopup(`<b>${a.name}</b><br><span style="font-size:12px">${a.desc}</span>`);
+          bounds.push([a.lat, a.lon]);
         });
-        L.marker([a.lat, a.lon], { icon: ic, zIndexOffset: 500 }).addTo(tMap)
-          .bindPopup(`<b>${a.name}</b><br><span style="font-size:12px">${a.desc}</span>`);
-        bounds.push([a.lat, a.lon]);
-      });
 
-      // Filtered Explore Markers
-      items.forEach((x) => {
-        if (!x.lat || !x.lon) return;
-        const col = x.cat === "yakiniku" ? "#c42b2b" : x.cat === "sushi" ? "#1e4e79" : "#7c3aed";
-        const m = L.circleMarker([x.lat, x.lon], {
-          radius: 8, fillColor: col, color: "#fff", weight: 2, fillOpacity: 0.92
-        }).addTo(tMap).bindPopup(`<b>${x.name}</b><br><span style="font-size:12px">★ ${x.score} · 🚇 ${x.timeFromHotel}</span><br><a href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>`);
-        tMarkers[x.id] = m;
-        bounds.push([x.lat, x.lon]);
-      });
+        // Filtered Explore Markers
+        items.forEach((x) => {
+          if (!x.lat || !x.lon) return;
+          const col = x.cat === "yakiniku" ? "#c42b2b" : x.cat === "sushi" ? "#1e4e79" : x.cat === "teamlab" ? "#7c3aed" : "#0d9488";
+          const m = L.circleMarker([x.lat, x.lon], {
+            radius: 8, fillColor: col, color: "#fff", weight: 2, fillOpacity: 0.92
+          }).addTo(tMap).bindPopup(`<b>${x.name}</b><br><span style="font-size:12px">★ ${x.score} · 🚇 ${x.timeFromHotel}</span><br><a href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>`);
+          tMarkers[x.id] = m;
+          bounds.push([x.lat, x.lon]);
+        });
 
-      if (bounds.length > 1) tMap.fitBounds(bounds, { padding: [26, 26], maxZoom: 14 });
-      setTimeout(() => { if (tMap) tMap.invalidateSize(); }, 160);
-    } else {
-      $("#tokyoMap").innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px">🌐 離線或地圖元件載入中，請連線後重新整理；下方每間餐廳仍可直接點「Google 地圖」導航。</div>`;
-    }
+        if (bounds.length > 1) tMap.fitBounds(bounds, { padding: [26, 26], maxZoom: 14 });
+        setTimeout(() => { if (tMap) tMap.invalidateSize(); }, 160);
+      } else {
+        mapBox.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px">🌐 離線或地圖元件載入中，請連線後重新整理；下方每間餐廳仍可直接點「Google 地圖」導航。</div>`;
+      }
+    });
   }
 
   function renderHeader() {
