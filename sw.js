@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holiday-2027-v27';
+const CACHE_NAME = 'holiday-2027-v28';
 const ASSETS = [
   './',
   './index.html',

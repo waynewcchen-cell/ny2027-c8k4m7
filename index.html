@@ -555,6 +555,12 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 .ae-sug:hover{border-color:var(--blue)}
 .ae-sug b{font-size:12.5px}
 .ae-sug span{font-size:11px;color:var(--muted)}
+.near-cpn{margin-top:8px;padding:7px 9px;border-radius:10px;background:rgba(196,43,43,.06);border:1px dashed rgba(196,43,43,.24)}
+.near-cpn-hd{font-size:11px;font-weight:800;color:var(--red);margin-bottom:5px}
+.near-cpn-pills{display:flex;flex-wrap:wrap;gap:5px}
+.cpn-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;border:1px solid rgba(196,43,43,.24);background:rgba(255,255,255,.92);color:#991b1b;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;transition:transform .12s,background .15s}
+.cpn-pill:hover{background:#fdeceb;transform:translateY(-1px)}
+.cpn-pill:active{transform:scale(.95)}
 .trip-route-card{margin-top:16px;padding:12px 14px 14px}
 .trip-route-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
 #tripRouteMap{width:100%;height:310px;border-radius:12px;border:1px solid var(--line-strong);overflow:hidden;z-index:1}
@@ -1947,13 +1953,85 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     } catch (_) {}
   }
 
-  /* Interactions (Single-Open Accordion + In-App Fullscreen Coupon Drawer) */
-  window.__openCoupons = (ev) => {
-    if (ev) ev.preventDefault();
+  /* Interactions (Single-Open Accordion + In-App Fullscreen Coupon Drawer + Nearby Coupons) */
+  const NEARBY_CPN_EV = {
+    "ev-br198": ["ANA DUTY FREE", "Japan Duty Free", "Fa-So-La", "完美行 WAmazing"],
+    "ev-willer": ["ANA DUTY FREE", "Japan Duty Free", "Fa-So-La"],
+    "ev-mimaru": ["Bic Camera", "東武百貨店 池袋", "西武・SOGO", "唐吉訶德", "松本清"],
+    "ev-1231-dinner": ["松屋銀座", "樂天免稅店 銀座", "三越伊勢丹", "唐吉訶德", "大丸・松坂屋"],
+    "ev-0101-dinner": ["松屋銀座", "樂天免稅店 銀座", "三越伊勢丹", "唐吉訶德", "大丸・松坂屋"],
+    "ev-0102-kuroneko": ["Bic Camera", "東武百貨店 池袋", "唐吉訶德", "松本清"],
+    "ev-0103-to-tokyo-stn": ["大丸・松坂屋", "Bic Camera", "高島屋"],
+    "ev-hakutaka-559": ["大丸・松坂屋", "Bic Camera", "高島屋"],
+    "ev-ski-lodge": ["斑尾高原", "Tangram 斑尾", "Alpen", "Victoria"],
+    "ev-hakutaka-560": ["大丸・松坂屋", "Bic Camera"],
+    "ev-nex-return": ["大丸・松坂屋", "ANA DUTY FREE", "Japan Duty Free", "Fa-So-La"],
+    "ev-br195": ["ANA DUTY FREE", "Japan Duty Free", "Fa-So-La", "完美行 WAmazing"]
+  };
+  function nearbyCouponsForEv(ev) {
+    if (!ev) return [];
+    if (NEARBY_CPN_EV[ev.id]) return NEARBY_CPN_EV[ev.id];
+    const hay = (ev.title + " " + (ev.location || ""));
+    if (/池袋/.test(hay)) return ["Bic Camera", "東武百貨店 池袋", "唐吉訶德", "松本清"];
+    if (/銀座/.test(hay)) return ["松屋銀座", "樂天免稅店 銀座", "三越伊勢丹", "唐吉訶德"];
+    if (/新宿/.test(hay)) return ["京王百貨店 新宿", "小田急百貨店 新宿", "Alpen", "松本清"];
+    if (/澀谷|渋谷/.test(hay)) return ["唐吉訶德", "Bic Camera", "松本清"];
+    if (/成田/.test(hay)) return ["ANA DUTY FREE", "Japan Duty Free", "Fa-So-La"];
+    if (/斑尾|飯山/.test(hay)) return ["斑尾高原", "Tangram 斑尾", "Alpen"];
+    return [];
+  }
+  function nearbyCouponsForExplore(x) {
+    const a = (x.areaLabel || "") + " " + (x.address || "");
+    if (/新宿/.test(a)) return ["京王百貨店 新宿", "小田急百貨店 新宿", "Alpen", "北村相機", "松本清"];
+    if (/澀谷|渋谷|惠比壽|南青山|西麻布/.test(a)) return ["唐吉訶德", "Bic Camera", "Snow Peak", "松本清"];
+    if (/上野|淺草/.test(a)) return ["大丸・松坂屋", "NIKI GOLF", "唐吉訶德", "大國藥妝"];
+    if (/池袋|大塚|本鄉/.test(a)) return ["Bic Camera", "東武百貨店 池袋", "西武・SOGO", "唐吉訶德"];
+    if (/銀座/.test(a)) return ["松屋銀座", "樂天免稅店 銀座", "三越伊勢丹", "唐吉訶德"];
+    return ["唐吉訶德", "Bic Camera", "松本清", "三井 Outlet"];
+  }
+  function renderNearbyCouponsHtml(list) {
+    if (!list || !list.length) return "";
+    return `<div class="near-cpn" onclick="event.stopPropagation()">
+      <div class="near-cpn-hd">🎟️ 附近可用折價券（點擊直接亮券）</div>
+      <div class="near-cpn-pills">${list.map((n) => `<button class="cpn-pill" type="button" onclick="window.__openCoupons(event,decodeURIComponent('${encodeURIComponent(n)}'))">🏷️ ${escHtml(n)}</button>`).join("")}</div>
+    </div>`;
+  }
+  function getCouponBaseUrl() {
+    return location.protocol === "file:" ? "../日本優惠券夾/index.html" : D.meta.couponUrl;
+  }
+  window.__openCoupons = (ev, query = "") => {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
     const fr = $("#couponFrame");
-    if (fr && !fr.getAttribute("src")) fr.src = D.meta.couponUrl;
+    const base = getCouponBaseUrl();
+    const qStr = query ? `&q=${encodeURIComponent(query)}` : "";
+    if (fr) {
+      if (!fr.getAttribute("src")) {
+        fr.src = `${base}?embed=1${qStr}`;
+      } else if (query) {
+        try { fr.contentWindow.postMessage({ type: "filterCoupon", q: query }, "*"); }
+        catch (_) { fr.src = `${base}?embed=1${qStr}`; }
+      }
+    }
     $("#couponDrawer").classList.add("open");
   };
+  window.addEventListener("message", (e) => {
+    if (!e.data || e.data.type !== "addCouponToTrip" || !e.data.coupon) return;
+    const c = e.data.coupon;
+    $("#couponDrawer").classList.remove("open");
+    const firstStore = c.stores ? String(c.stores).split(/[；;]/)[0].trim() : c.name;
+    const tips = [
+      c.deal ? `🎟️ 優惠：${c.deal}` : "",
+      c.cond ? `條件：${c.cond}` : "",
+      c.how ? `使用：${c.how}` : ""
+    ].filter(Boolean).join("\n");
+    window.__openAddEvent({
+      date: "2026-12-31",
+      type: c.cat === "美食・景點" ? "dining" : "option",
+      title: `🛍️ ${c.name}`,
+      location: firstStore,
+      tips
+    });
+  });
   $("#cBackBtn").onclick = () => $("#couponDrawer").classList.remove("open");
   window.__openDoc = (url, title, ev) => {
     if (ev) ev.preventDefault();
@@ -2241,6 +2319,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           ${selPass && selPass.details ? `<div style="margin-top:8px;display:grid;gap:5px;font-size:12.5px">${selPass.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:4px"><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
           ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
           ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
+          ${renderNearbyCouponsHtml(nearbyCouponsForEv(sel))}
           ${renderNoteBlock(sel.id, sel.date, sel.title, sel.calEventId)}
           <div class="btn-row">
             ${selPass && selPass.links ? selPass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
@@ -2373,6 +2452,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
               ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
               ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
               ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR">` : ""}
+              ${renderNearbyCouponsHtml(nearbyCouponsForEv(ev))}
               ${renderNoteBlock(ev.id, ev.date, ev.title, ev.calEventId)}
               <div class="btn-row">
                 ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
@@ -2606,6 +2686,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             ${x.route ? `<div class="det-tips" style="margin-top:7px"><div><b>🚇 從 MIMARU 出發：</b>${x.route}</div></div>` : ""}
             ${x.advice ? `<div class="det-tips warn" style="margin-top:6px"><div><b>💡 用餐／參觀建議：</b>${x.advice}</div></div>` : ""}
             <div class="det-loc">${UI.pin}<span>${x.address}</span></div>
+            ${renderNearbyCouponsHtml(nearbyCouponsForExplore(x))}
             ${renderNoteBlock("exp_" + x.id, "", "", "")}
             <div class="btn-row">
               <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>
