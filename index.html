@@ -12,6 +12,9 @@
 <link rel="manifest" href="manifest.json?v=20">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20">
 <link rel="apple-touch-icon" href="icon-192.png?v=20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <title>2027新年假期</title>
 <style>
@@ -47,7 +50,7 @@
 }
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;transition:background-color .55s ease,color .45s ease}
-html,body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+html,body{margin:0;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 body{background:transparent;position:relative;z-index:0;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 button,a,select,input{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -61,7 +64,7 @@ html[data-tab="map"] body::before{background:linear-gradient(180deg,#d8e8f6 0%,#
 html[data-tab="passes"] body::before{background:linear-gradient(180deg,#dbe7f5 0%,#e7eff8 52%,#f3f6fa 100%)}
 html[data-tab="explore"] body::before{background:linear-gradient(180deg,#f3e5d8 0%,#f7efe6 46%,#faf6f0 100%)}
 
-#jpPattern{position:fixed;inset:0;z-index:-5;pointer-events:none;opacity:.24;transition:opacity .6s ease,filter .6s ease;background:url(img/bg-wave-desk.jpg?v=20) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%)}
+#jpPattern{position:fixed;inset:-48px 0 -48px 0;z-index:-5;pointer-events:none;opacity:.24;transition:opacity .6s ease,filter .6s ease;will-change:transform;background:url(img/bg-wave-desk.jpg?v=20) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%)}
 @media(max-width:859px){
   #jpPattern{background-image:url(img/bg-wave-mob.jpg?v=20);background-position:center bottom;background-size:cover;opacity:.28}
 }
@@ -140,7 +143,11 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 
 /* Interlocked Same-Day Folder Stack + Mobile Floating Sticky Date Pill */
 .past-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 6px;padding:7px 12px;border-radius:12px;background:rgba(255,253,250,.78);border:1px dashed var(--line-strong);font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
-.day-block{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;margin-bottom:5px;align-items:stretch}
+.day-block{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;margin-bottom:5px;align-items:stretch;animation:cardStagger .32s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--si,0) * 28ms)}
+.exp-folder{animation:cardStagger .32s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--si,0) * 45ms)}
+@keyframes cardStagger{from{opacity:0;transform:translateY(10px) scale(.988)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.day-block,.exp-folder{animation:none !important}}
+body.calm .day-block,body.calm .exp-folder{animation:none !important}
 .day-gutter{padding:6px 4px;text-align:center;border-radius:12px;background:rgba(255,253,250,.90);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
 .day-gutter.is-today{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 12px rgba(30,78,121,.28)}
 .dg-md{font-size:13px;font-weight:900;line-height:1.1}
@@ -190,17 +197,22 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 .p-bg-img.is-right{right:0;top:-8%;width:auto;max-width:60%;height:116%;object-fit:contain;object-position:right center;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%)}
 .p-bg-img.is-contain-bg{top:-8%;height:116%;right:0}
 .p-bg-img.is-eva-banner{top:-6%;height:112%;right:0;max-width:65%}
-.p-bg-img.is-van-banner{top:auto;bottom:-2px;height:104%;right:-4px}
+.p-bg-img.is-van-banner{top:auto;bottom:-2px;height:104%;right:-4px;mix-blend-mode:multiply}
 .p-bg-img.is-bungalow-banner{top:-11%;height:122%;right:0}
 .p-bg-img.is-sign-banner{top:-11%;height:122%;right:0}
 .p-node.has-scenic .p-hd,.p-node.has-scenic .p-det{position:relative;z-index:1}
 .p-node.has-scenic.is-open .p-det{padding-top:6px;border-top:0}
-.p-det-glass{background:rgba(255,253,250,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(15,35,65,.12)}
+.desk-inspector .card{background:linear-gradient(155deg,#ffffff 0%,#f8fbff 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-sky="night"] .desk-inspector .card{background:linear-gradient(165deg,#d8f0f5 0%,#cae7ee 56%,#bfe0e8 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
+.p-det-glass{background:#fffdfa;border-radius:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(15,35,65,.12)}
+html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 /* Unobstructed 16:9 Scenic Photo Banner (NEVER covers plane/bus/train/skiers!) */
 .insp-photo{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#dce7f2}
 .insp-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .insp-photo.is-contain,.mob-photo.is-contain{background:#ffffff;border-bottom:1px solid var(--line)}
 .insp-photo.is-contain img,.mob-photo.is-contain img{object-fit:contain;padding:16px 22px}
+.insp-photo.is-van-photo,.mob-photo.is-van-photo{background:transparent;border-bottom:0;overflow:visible}
+.insp-photo.is-van-photo img,.mob-photo.is-van-photo img{object-fit:contain;padding:10px 16px;mix-blend-mode:multiply}
 .insp-photo .insp-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(12,24,44,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:800}
 .insp-photo .insp-logo{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:11px;background:rgba(12,24,44,.58);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;backdrop-filter:blur(6px)}
 .insp-photo .insp-logo img{width:100%;height:100%;object-fit:cover}
@@ -403,7 +415,7 @@ html[data-sky="night"] .search-row input{background:rgba(14,24,46,.92);color:var
 html[data-sky="night"] .day-gutter{background:rgba(16,30,56,.88);border-color:rgba(168,204,255,.26);color:var(--ink)}
 html[data-sky="night"] .day-gutter.is-today{background:#38bdf8;color:#061224;border-color:#38bdf8}
 html[data-sky="night"] .past-bar{background:rgba(16,30,56,.75);border-color:rgba(168,204,255,.24)}
-html[data-sky="night"] .p-node,html[data-sky="night"] .card{
+html[data-sky="night"] .p-node,html[data-sky="night"] .card,html[data-sky="night"] .exp-item{
   --ink:#0b1f33; --ink-2:#1d3a54; --muted:#3e5c76;
   --blue:#0e4c7a; --blue-soft:rgba(14,76,122,.13);
   --ice:#0e7490; --ice-soft:rgba(14,116,144,.14);
@@ -412,13 +424,14 @@ html[data-sky="night"] .p-node,html[data-sky="night"] .card{
   --red:#b91c24; --red-soft:rgba(196,43,43,.13);
   --grey-soft:rgba(15,42,66,.10);
   --line:rgba(14,54,84,.14); --line-strong:rgba(14,54,84,.24);
-  background:linear-gradient(165deg,rgba(226,246,249,.94) 0%,rgba(212,240,245,.90) 56%,rgba(200,235,242,.93) 100%);
+  background:linear-gradient(165deg,rgba(226,246,249,.96) 0%,rgba(212,240,245,.94) 56%,rgba(200,235,242,.95) 100%);
   color:var(--ink);
   border-color:rgba(196,236,248,.62);
 }
-html[data-sky="night"] .card .btn,html[data-sky="night"] .p-node .btn{background:rgba(255,255,255,.88);color:#0b1f33}
-html[data-sky="night"] .card .btn.primary,html[data-sky="night"] .p-node .btn.primary{background:#0e4c7a;border-color:#0e4c7a;color:#fff}
-html[data-sky="night"] .card .btn.ice,html[data-sky="night"] .p-node .btn.ice{background:#0e7490;border-color:#0e7490;color:#fff}
+html[data-sky="night"] .exp-item.is-open{background:#e6f6fa;color:#0b1f33}
+html[data-sky="night"] .card .btn,html[data-sky="night"] .p-node .btn,html[data-sky="night"] .exp-item .btn{background:rgba(255,255,255,.92);color:#0b1f33;border-color:rgba(14,54,84,.24)}
+html[data-sky="night"] .card .btn.primary,html[data-sky="night"] .p-node .btn.primary,html[data-sky="night"] .exp-item .btn.primary{background:#0e4c7a;border-color:#0e4c7a;color:#fff}
+html[data-sky="night"] .card .btn.ice,html[data-sky="night"] .p-node .btn.ice,html[data-sky="night"] .exp-item .btn.ice{background:#0e7490;border-color:#0e7490;color:#fff}
 html[data-sky="night"] .bnav{background:rgba(12,22,42,.90);border-color:rgba(176,214,255,.28)}
 html[data-sky="night"] .bnav button,html[data-sky="night"] .bnav a{color:#cbdcf2}
 html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;color:#061224}
@@ -943,7 +956,8 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
       });
       return;
     }
-    renderMap();
+    $$("[data-evid]").forEach((el) => el.classList.toggle("is-active", el.dataset.evid === id));
+    renderInspector();
   };
 
   window.__toggleCard = (id) => {
@@ -1017,6 +1031,82 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     }
   }
 
+  function buildInspectorHtml(sel) {
+    const selPass = sel && sel.passId ? D.passes.find((p) => p.id === sel.passId) : null;
+    const selImg = (selPass && selPass.bgImg) || (sel && sel.sceneImg) || "";
+    const selVan = !!(sel && sel.rowStyle === "van");
+    const selContain = !!(sel && sel.sceneFit === "contain" && !selVan);
+    const selPos = (sel && sel.scenePos) || (selPass && selPass.bgPos) || "center";
+    let rightHtml = "";
+    if (sel) {
+      const ic = ICONS[sel.icon] || ICONS.plane;
+      const col = TYPE_COLOR[sel.type] || "var(--blue)";
+      const logoHtml = selPass && selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
+      rightHtml += `<div class="card">
+        ${selImg ? `<div class="insp-photo ${selVan ? "is-van-photo" : selContain ? "is-contain" : ""}" data-type="${sel.type}">
+          <img src="${selImg}" alt="${sel.title}" style="${selContain || selVan ? "" : `object-position:${selPos}`}">
+          <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
+          ${logoHtml ? `<div class="insp-logo">${logoHtml}</div>` : ""}
+        </div>` : ""}
+        <div class="insp-body-clean">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <div class="c-ico-clean" style="color:${col}">${ic}</div>
+            <div style="min-width:0">
+              ${!selImg ? `<div style="font-size:12px;font-weight:800;color:var(--blue)">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</div>` : ""}
+              <div style="font-size:15.5px;font-weight:900">${sel.title}</div>
+            </div>
+          </div>
+          ${sel.location ? `<div class="det-loc">${UI.pin}<span>${sel.location}</span></div>` : ""}
+          ${selPass && selPass.details ? `<div style="margin-top:8px;display:grid;gap:5px;font-size:12.5px">${selPass.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:4px"><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
+          ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
+          ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
+          <div class="btn-row">
+            ${sel.entryUrl ? `<a class="btn amber" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
+            ${selPass && selPass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${selPass.id}')">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
+            ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}')">🗣️ 中日英大字卡</button>` : ""}
+            ${sel.mapQuery ? `<a class="btn" href="${mapLink(sel.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>` : ""}
+            ${sel.phone ? `<a class="btn" href="tel:${sel.phone}">${UI.phone}<span>${sel.phone}</span></a>` : ""}
+            ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener">${sel.website.label} ↗</a>` : ""}
+            ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
+            ${selPass && selPass.links ? selPass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+          </div>
+        </div>
+      </div>`;
+    }
+    rightHtml += `<div class="card" style="padding:13px 15px">
+      <div style="font-weight:800;font-size:13.5px">💱 日幣速算 & 中日英大字卡</div>
+      <div class="fx-row">
+        <input type="number" id="deskFxIn" value="10000" min="0" step="100">
+        <div id="deskFxOut" style="font-size:13px;font-weight:800;color:var(--blue)"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn ice" type="button" onclick="window.__openTaxi('stay-mimaru')">🏨 MIMARU</button>
+        <button class="btn ice" type="button" onclick="window.__openTaxi('stay-ski')">⛷️ 雪場</button>
+        <button class="btn ice" type="button" onclick="window.__openTaxi('shinkansen-559')">🚄 新幹線</button>
+        <button class="btn primary" type="button" onclick="window.__openCoupons(event)">🎟️ 優惠券</button>
+      </div>
+    </div>`;
+    return rightHtml;
+  }
+
+  function bindDeskFx() {
+    const dfx = $("#deskFxIn");
+    if (!dfx) return;
+    const upd = () => {
+      const v = Number(dfx.value || 0);
+      $("#deskFxOut").textContent = `≈ NT$ ${Math.round(v * state.fx.TWD).toLocaleString()} ｜ S$ ${(v * state.fx.SGD).toFixed(1)}`;
+    };
+    upd(); dfx.oninput = upd;
+  }
+
+  function renderInspector() {
+    const box = $("#deskInspector");
+    if (!box) return;
+    const sel = D.timeline.find((x) => x.id === state.selectedEvId);
+    box.innerHTML = buildInspectorHtml(sel);
+    bindDeskFx();
+  }
+
   /* 1. Unified One-Page Visual Trip Map (with Seamless Scenic Passes Merged In!) */
   function renderMap() {
     const today = getTodayStr();
@@ -1040,10 +1130,10 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
       leftHtml += `<div class="past-bar" id="togglePastBtn"><span>${state.showPast ? "📁 隱藏已結束行程" : `📁 顯示已結束行程（${pastDates.size} 天）`}</span><span>${state.showPast ? "收合 ▴" : "展開 ▾"}</span></div>`;
     }
 
-    Object.keys(byDate).sort().forEach((dt) => {
+    Object.keys(byDate).sort().forEach((dt, dIdx) => {
       const dObj = new Date(dt + "T12:00:00");
       const isToday = dt === today;
-      leftHtml += `<div class="day-block">
+      leftHtml += `<div class="day-block" style="--si:${Math.min(dIdx, 10)}">
         <div class="day-gutter ${isToday ? "is-today" : ""}">
           <div class="dg-md tnum">${Number(dt.slice(5, 7))}/${Number(dt.slice(8, 10))}</div>
           <div class="dg-wk">${weekdays[dObj.getDay()]}</div>
@@ -1091,7 +1181,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
           <div class="p-det" onclick="event.stopPropagation()">
             <div class="p-det-inner">
             <div class="${scenicImg ? "p-det-glass" : ""}">
-              ${scenicImg ? `<div class="mob-photo ${isContain ? "is-contain" : ""}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain ? "" : `object-position:${bgPos}`}" loading="lazy"></div>` : ""}
+              ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan ? "" : `object-position:${bgPos}`}" loading="lazy"></div>` : ""}
               ${ev.location ? `<div class="det-loc">${UI.pin}<span>${ev.location}</span></div>` : ""}
               ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
               ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
@@ -1102,6 +1192,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
                 ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
                 ${ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>地圖</span></a>` : ""}
                 ${ev.phone ? `<a class="btn" href="tel:${ev.phone}">${UI.phone}<span>${ev.phone}</span></a>` : ""}
+                ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
                 ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
                 ${pass && pass.links ? pass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
               </div>
@@ -1114,75 +1205,14 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     });
 
     const sel = visible.find((x) => x.id === state.selectedEvId);
-    const selPass = sel && sel.passId ? D.passes.find((p) => p.id === sel.passId) : null;
-    const selImg = (selPass && selPass.bgImg) || (sel && sel.sceneImg) || "";
-    const selContain = !!(sel && sel.sceneFit === "contain");
-    const selPos = (sel && sel.scenePos) || (selPass && selPass.bgPos) || "center";
-    let rightHtml = "";
-    if (sel) {
-      const ic = ICONS[sel.icon] || ICONS.plane;
-      const col = TYPE_COLOR[sel.type] || "var(--blue)";
-      const logoHtml = selPass && selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
-      rightHtml += `<div class="card">
-        ${selImg ? `<div class="insp-photo ${selContain ? "is-contain" : ""}">
-          <img src="${selImg}" alt="${sel.title}" style="${selContain ? "" : `object-position:${selPos}`}">
-          <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
-          ${logoHtml ? `<div class="insp-logo">${logoHtml}</div>` : ""}
-        </div>` : ""}
-        <div class="insp-body-clean">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-            <div class="c-ico-clean" style="color:${col}">${ic}</div>
-            <div style="min-width:0">
-              ${!selImg ? `<div style="font-size:12px;font-weight:800;color:var(--blue)">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</div>` : ""}
-              <div style="font-size:15.5px;font-weight:900">${sel.title}</div>
-            </div>
-          </div>
-          ${sel.location ? `<div class="det-loc">${UI.pin}<span>${sel.location}</span></div>` : ""}
-          ${selPass && selPass.details ? `<div style="margin-top:8px;display:grid;gap:5px;font-size:12.5px">${selPass.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:4px"><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
-          ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
-          ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
-          <div class="btn-row">
-            ${sel.entryUrl ? `<a class="btn amber" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
-            ${selPass && selPass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${selPass.id}')">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
-            ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}')">🗣️ 中日英大字卡</button>` : ""}
-            ${sel.mapQuery ? `<a class="btn" href="${mapLink(sel.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>` : ""}
-            ${sel.phone ? `<a class="btn" href="tel:${sel.phone}">${UI.phone}<span>${sel.phone}</span></a>` : ""}
-            ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-            ${selPass && selPass.links ? selPass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
-          </div>
-        </div>
-      </div>`;
-    }
-
-    rightHtml += `<div class="card" style="padding:13px 15px">
-      <div style="font-weight:800;font-size:13.5px">💱 日幣速算 & 中日英大字卡</div>
-      <div class="fx-row">
-        <input type="number" id="deskFxIn" value="10000" min="0" step="100">
-        <div id="deskFxOut" style="font-size:13px;font-weight:800;color:var(--blue)"></div>
-      </div>
-      <div class="btn-row">
-        <button class="btn ice" type="button" onclick="window.__openTaxi('stay-mimaru')">🏨 MIMARU</button>
-        <button class="btn ice" type="button" onclick="window.__openTaxi('stay-ski')">⛷️ 雪場</button>
-        <button class="btn ice" type="button" onclick="window.__openTaxi('shinkansen-559')">🚄 新幹線</button>
-        <button class="btn primary" type="button" onclick="window.__openCoupons(event)">🎟️ 優惠券</button>
-      </div>
-    </div>`;
-
     $("#appMain").innerHTML = `<div class="map-layout">
       <div>${leftHtml || `<div class="card" style="padding:18px;text-align:center">目前沒有符合篩選的行程</div>`}</div>
-      <aside class="desk-inspector">${rightHtml}</aside>
+      <aside class="desk-inspector" id="deskInspector">${buildInspectorHtml(sel)}</aside>
     </div>`;
 
     const pb = $("#togglePastBtn");
     if (pb) pb.onclick = () => { state.showPast = !state.showPast; render(); };
-    const dfx = $("#deskFxIn");
-    if (dfx) {
-      const upd = () => {
-        const v = Number(dfx.value || 0);
-        $("#deskFxOut").textContent = `≈ NT$ ${Math.round(v * state.fx.TWD).toLocaleString()} ｜ S$ ${(v * state.fx.SGD).toFixed(1)}`;
-      };
-      upd(); dfx.oninput = upd;
-    }
+    bindDeskFx();
   }
 
   /* 2. Chronological Apple-Wallet Branded Passes */
@@ -1280,11 +1310,11 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
       { cat: "teamlab", label: "✨ TeamLab 美術館", unit: "館", cls: "ec-teamlab" }
     ];
     let listHtml = `<div class="det-tips warn" style="margin-bottom:2px">⚠️ 12/30–1/3 年末年始多有公休，訂位前請先確認；未滿 20 歲不可入吸菸區。</div>`;
-    groups.forEach((g) => {
+    groups.forEach((g, gIdx) => {
       const gItems = items.filter((x) => x.cat === g.cat);
       if (!gItems.length) return;
       const isCol = state.collapsedFolders.has(g.cat);
-      listHtml += `<div class="exp-folder ${isCol ? "is-collapsed" : ""}" data-fcat="${g.cat}">
+      listHtml += `<div class="exp-folder ${isCol ? "is-collapsed" : ""}" data-fcat="${g.cat}" style="--si:${gIdx}">
         <div class="exp-folder-hd ${g.cls}" onclick="window.__toggleFolder('${g.cat}')">
           <span>${g.label}</span>
           <span style="display:inline-flex;align-items:center;gap:6px">
@@ -1418,7 +1448,20 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
       state.tab = btn.dataset.tab;
       $$(".bnav button[data-tab]").forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
       window.scrollTo({ top: 0, behavior: "smooth" });
-      render();
+      /* Subtle Scroll Parallax on Great Wave Backdrop (ui-ux-pro-max motion #13) */
+  let pxRaf = 0;
+  const jpBg = $("#jpPattern");
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.addEventListener("scroll", () => {
+    if (reducedMotion || state.calm || !jpBg || pxRaf) return;
+    pxRaf = requestAnimationFrame(() => {
+      const y = Math.min(44, window.scrollY * 0.055);
+      jpBg.style.transform = `translate3d(0,${(-y).toFixed(1)}px,0)`;
+      pxRaf = 0;
+    });
+  }, { passive: true });
+
+  render();
     });
   });
 
@@ -1430,6 +1473,19 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     });
     navigator.serviceWorker.register("sw.js").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
   }
+
+  /* Subtle Scroll Parallax on Great Wave Backdrop (ui-ux-pro-max motion #13) */
+  let pxRaf = 0;
+  const jpBg = $("#jpPattern");
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.addEventListener("scroll", () => {
+    if (reducedMotion || state.calm || !jpBg || pxRaf) return;
+    pxRaf = requestAnimationFrame(() => {
+      const y = Math.min(44, window.scrollY * 0.055);
+      jpBg.style.transform = `translate3d(0,${(-y).toFixed(1)}px,0)`;
+      pxRaf = 0;
+    });
+  }, { passive: true });
 
   render();
   refreshWeather();
