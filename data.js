@@ -25,38 +25,38 @@ window.TRIP_DATA = {
 
   timeline: [
     { id: "ev-br226", date: "2026-12-19", time: "13:15", endTime: "17:50", tz: "SIN→TPE", title: "長榮 BR226 新加坡 → 台北", type: "flight", icon: "plane", status: "confirmed", region: "tw", location: "新加坡樟宜機場 T3 → 桃園機場 T2", mapQuery: "Taoyuan International Airport Terminal 2", phone: "+65-3138-9732", seatPill: "67H / 67J / 67K", passId: "flight-br226", tips: ["Wayne & Linus（DL9GSQ）銀卡享每人 3 件託運；Tammy（594PWM）2 件"] },
-    { id: "ev-pickup-1219", date: "2026-12-19", time: "17:50", endTime: "19:00", tz: "TPE", title: "接機 BR226 → 竹北家", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "桃園機場 T2 → 新竹縣竹北市光明六路東二段460號（捷寶新世紀）", mapQuery: "新竹縣竹北市光明六路東二段460號", sceneImg: "img/scene-van.jpg", sceneFit: "contain", tips: ["抵達 T2 領完行李後與接機司機聯繫"] },
-    { id: "ev-kh-goose", date: "2026-12-21", time: "12:00", endTime: "13:30", tz: "TPE", title: "嘉義民雄鵝肉亭", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "嘉義縣民雄鄉和平路33號", mapQuery: "嘉義民雄鵝肉亭", phone: "+886-5-206-1602", sceneImg: "img/scene-goose.jpg", rowImg: "img/banner-goose.jpg", scenePos: "center 15%" },
-    { id: "ev-kh-mutton", date: "2026-12-21", time: "17:00", endTime: "18:30", tz: "TPE", title: "岡山德昌羊肉", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "高雄市岡山區柳橋西路70號", mapQuery: "岡山德昌羊肉", phone: "07-625-7070", sceneImg: "img/scene-mutton.jpg", scenePos: "center 45%", tips: ["如需點烤羊排建議提前備註預留"] },
+    { id: "ev-pickup-1219", date: "2026-12-19", time: "17:50", endTime: "19:00", tz: "TPE", title: "接機 BR226 → 竹北家", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "桃園機場 T2 → 新竹縣竹北市光明六路東二段460號（捷寶新世紀）", mapQuery: "新竹縣竹北市光明六路東二段460號", phone: "0953-100134", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["司機：劉騰驤（0953-100134）", "車號：RFT-1981（黑色賓士 VITO）", "抵達 T2 領完行李後與接機司機聯繫"] },
+    { id: "ev-kh-goose", date: "2026-12-21", time: "12:00", endTime: "13:30", tz: "TPE", title: "嘉義民雄鵝肉亭", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "嘉義縣民雄鄉和平路33號", mapQuery: "嘉義民雄鵝肉亭", phone: "+886-5-206-1602", sceneImg: "img/scene-goose.jpg", scenePos: "center 18%" },
+    { id: "ev-kh-mutton", date: "2026-12-21", time: "17:00", endTime: "18:30", tz: "TPE", title: "岡山德昌羊肉", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "高雄市岡山區柳橋西路70號", mapQuery: "岡山德昌羊肉", phone: "07-625-7070", sceneImg: "img/scene-mutton.jpg", rowImg: "img/banner-mutton.jpg", rowStyle: "sign", scenePos: "center 50%", tips: ["如需點烤羊排建議提前備註預留"] },
     { id: "ev-kh-hotel", date: "2026-12-21", time: "19:00", endTime: "12/23", tz: "TPE", title: "入住：城市商旅 高雄真愛館（2晚）", type: "stay", icon: "hotel", status: "confirmed", region: "tw", location: "高雄市鹽埕區大義街1號", mapQuery: "城市商旅 高雄真愛館", phone: "07-521-5116", passId: "stay-kh", tips: ["港景雙人房 12/21–12/23（已付清）"] },
     { id: "ev-kh-vaccine", date: "2026-12-22", time: "09:00", endTime: "09:45", tz: "TPE", title: "為好診所打流感疫苗", type: "medical", icon: "hospital", status: "optional", region: "tw", location: "高雄市鼓山區九如四路957號", mapQuery: "為好診所 高雄", phone: "07-521-5489", sceneImg: "img/scene-weihao.png", sceneFit: "contain" },
     { id: "ev-kh-household", date: "2026-12-22", time: "10:00", endTime: "11:00", tz: "TPE", title: "鼓山戶政事務所申請戶籍謄本", type: "civic", icon: "gov", status: "confirmed", region: "tw", location: "高雄市鼓山區鼓山二路166號1樓", mapQuery: "鼓山戶政事務所", phone: "07-551-0404", tips: ["下午公證前需先申請完成，請攜帶身分證與印章"] },
-    { id: "ev-kh-notary", date: "2026-12-22", time: "15:00", endTime: "15:30", tz: "TPE", title: "Wayne：高雄意定監護公證（張競文事務所）", type: "civic", icon: "scales", status: "confirmed", region: "tw", location: "臺灣高雄地方法院所屬民間公證人張競文事務所（高雄市鼓山區美術東四路31號）", mapQuery: "高雄市鼓山區美術東四路31號", phone: "07-522-6125", sceneImg: "img/scene-notary.jpg", rowImg: "img/banner-notary.jpg", scenePos: "center 18%", tips: ["攜帶身分證件與上午申請之戶籍謄本"] },
-    { id: "ev-kh-hotpot", date: "2026-12-22", time: "18:00", endTime: "20:00", tz: "TPE", title: "牛老大火鍋晚餐（高雄總店）", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "高雄市前金區自強三路281號（大立百貨對面）", mapQuery: "牛老大涮牛肉 高雄總店", phone: "07-272-0006", sceneImg: "img/scene-niulaoda.jpg", scenePos: "center 45%", tips: ["已備註預留 2 份牛五花、2 份牛舌"] },
-    { id: "ev-kh-tammy-hsr", date: "2026-12-23", time: "10:00", endTime: "11:30", tz: "TPE", title: "Tammy 搭高鐵回竹北家", type: "transfer", icon: "shinkansen", status: "confirmed", region: "tw", location: "高鐵左營站 → 高鐵新竹站", mapQuery: "高鐵左營站", sceneImg: "img/scene-thsr.jpg", rowImg: "img/banner-thsr.jpg", scenePos: "center 55%", tips: ["上午 10:00 出發北返竹北家"] },
+    { id: "ev-kh-notary", date: "2026-12-22", time: "15:00", endTime: "15:30", tz: "TPE", title: "Wayne：高雄意定監護公證（張競文事務所）", type: "civic", icon: "scales", status: "confirmed", region: "tw", location: "臺灣高雄地方法院所屬民間公證人張競文事務所（高雄市鼓山區美術東四路31號）", mapQuery: "高雄市鼓山區美術東四路31號", phone: "07-522-6125", sceneImg: "img/scene-notary.jpg", scenePos: "center 12%", tips: ["攜帶身分證件與上午申請之戶籍謄本"] },
+    { id: "ev-kh-hotpot", date: "2026-12-22", time: "18:00", endTime: "20:00", tz: "TPE", title: "牛老大火鍋晚餐（高雄總店）", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "高雄市前金區自強三路281號（大立百貨對面）", mapQuery: "牛老大涮牛肉 高雄總店", phone: "07-272-0006", sceneImg: "img/scene-niulaoda.jpg", scenePos: "center 32%", tips: ["已備註預留 2 份牛五花、2 份牛舌"] },
+    { id: "ev-kh-tammy-hsr", date: "2026-12-23", time: "10:00", endTime: "11:30", tz: "TPE", title: "Tammy 搭高鐵回竹北家", type: "transfer", icon: "shinkansen", status: "confirmed", region: "tw", location: "高鐵左營站 → 高鐵新竹站", mapQuery: "高鐵左營站", sceneImg: "img/scene-thsr.jpg", rowImg: "img/banner-thsr.jpg", scenePos: "center 62%", tips: ["上午 10:00 出發北返竹北家"] },
     { id: "ev-kh-tsuiyuan", date: "2026-12-23", time: "12:00", endTime: "14:00", tz: "TPE", title: "漢神巨蛋翠園聚餐", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "高雄市左營區博愛二路767號9樓", mapQuery: "漢神巨蛋翠園餐廳", phone: "07-555-9168", sceneImg: "img/scene-tsuiyuan.png", sceneFit: "contain" },
     { id: "ev-1224-errand", date: "2026-12-24", time: "", tz: "TPE", title: "日本駕照、機車報廢", type: "option", icon: "license", status: "optional", region: "tw", location: "新竹監理所", mapQuery: "新竹區監理所", tips: ["依當日空檔前往新竹監理所辦理"] },
     { id: "ev-1224-dentist", date: "2026-12-24", time: "14:30", endTime: "15:30", tz: "TPE", title: "Wayne 看牙醫（河堤小樹牙醫）", type: "medical", icon: "tooth", status: "confirmed", region: "tw", location: "河堤小樹牙醫診所（新竹縣竹北市嘉豐六路二段172號1、2樓）", mapQuery: "河堤小樹牙醫診所 竹北", phone: "03-668-2977", sceneImg: "img/scene-dentist.png", sceneFit: "contain" },
     { id: "ev-1224-dinner", date: "2026-12-24", time: "18:00", endTime: "21:00", tz: "TPE", title: "晚上聚會：Dinner w/ 相撲、王麗堯", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "新竹", sceneImg: "img/scene-home-cello.jpg", scenePos: "center 55%" },
-    { id: "ev-1225-guest", date: "2026-12-25", time: "全天", tz: "TPE", title: "慧娣阿姨來訪新竹（Christmas Day）", type: "family", icon: "visit", status: "confirmed", region: "tw", location: "竹北家／竹東／北埔", sceneImg: "img/scene-thsr.jpg", rowImg: "img/banner-thsr.jpg", scenePos: "center 55%" },
-    { id: "ev-1227-family", date: "2026-12-27", time: "全天", tz: "TPE", title: "大溫馨家族聚會", type: "family", icon: "family", status: "confirmed", region: "tw", location: "北埔／南埔", sceneImg: "img/scene-bungalow.jpg", scenePos: "center 45%" },
+    { id: "ev-1225-guest", date: "2026-12-25", time: "全天", tz: "TPE", title: "慧娣阿姨來訪新竹（Christmas Day）", type: "family", icon: "visit", status: "confirmed", region: "tw", location: "竹北家／竹東／北埔", sceneImg: "img/scene-thsr.jpg", rowImg: "img/banner-thsr.jpg", scenePos: "center 62%" },
+    { id: "ev-1227-family", date: "2026-12-27", time: "全天", tz: "TPE", title: "大溫馨家族聚會", type: "family", icon: "family", status: "confirmed", region: "tw", location: "北埔／南埔", sceneImg: "img/scene-bungalow.jpg", rowImg: "img/banner-bungalow.jpg", rowStyle: "bungalow", scenePos: "center 45%" },
     { id: "ev-1228-walter", date: "2026-12-28", time: "", tz: "TPE", title: "Wayne：找董董 Walter", type: "option", icon: "visit", status: "optional", region: "tw", location: "兆豐銀行", sceneImg: "img/scene-megabank.png", sceneFit: "contain" },
     { id: "ev-1228-clinic", date: "2026-12-28", time: "14:00", endTime: "15:00", tz: "TPE", title: "寶吉成長科門診", type: "medical", icon: "hospital", status: "optional", region: "tw", location: "陪你長大小兒科診所（竹北光明六路東二段341號）", mapQuery: "陪你長大小兒科診所 竹北", phone: "03-658-9764", sceneImg: "img/scene-pediatric.png", sceneFit: "contain" },
-    { id: "ev-dropoff-1230", date: "2026-12-30", time: "06:30", endTime: "07:30", tz: "TPE", title: "送機 BR198：竹北家 → 桃園 T2", type: "transfer", icon: "car", status: "confirmed", region: "tokyo", location: "新竹縣竹北市光明六路東二段460號（捷寶新世紀）→ 桃園機場第2航站", mapQuery: "Taoyuan International Airport Terminal 2", sceneImg: "img/scene-van.jpg", sceneFit: "contain", tips: ["出門前檢查：護照、Visit Japan Web QR、Suica/PASMO、保暖衣物"] },
+    { id: "ev-dropoff-1230", date: "2026-12-30", time: "06:30", endTime: "07:30", tz: "TPE", title: "送機 BR198：竹北家 → 桃園 T2", type: "transfer", icon: "car", status: "confirmed", region: "tokyo", location: "新竹縣竹北市光明六路東二段460號（捷寶新世紀）→ 桃園機場第2航站", mapQuery: "Taoyuan International Airport Terminal 2", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["出門前檢查：護照、Visit Japan Web QR、Suica/PASMO、保暖衣物"] },
     { id: "ev-br198", date: "2026-12-30", time: "08:50", endTime: "12:55", tz: "TPE→JST", title: "長榮 BR198 台北 → 東京成田 T1", type: "flight", icon: "plane", status: "confirmed", region: "tokyo", location: "桃園機場 T2 → 成田機場 T1（12:55 JST 抵達）", mapQuery: "Narita International Airport Terminal 1", phone: "+886-2-2501-1999", seatPill: "21H / 21J / 21K", passId: "flight-br198", entryUrl: { label: "🇯🇵 填寫 Visit Japan Web", url: "https://vjw-lp.digital.go.jp/zh-hant/" }, tips: ["【入境提醒】抵達日本前請完成 Visit Japan Web（入境審查＋海關申報 QR）", "Wayne & Linus 銀卡 3 件託運；Tammy 2 件", "注意：後續 WILLER 巴士每人限帶 1 件大行李箱"] },
     { id: "ev-willer", date: "2026-12-30", time: "14:40", endTime: "16:20", tz: "JST", title: "WILLER 巴士 LM8206：成田 T1 → 池袋西口", type: "transfer", icon: "bus", status: "confirmed", region: "tokyo", location: "成田機場第1航廈 1F 3號巴士站 → 池袋車站西出口 (7)", mapQuery: "Narita Airport Terminal 1 Bus Stop 3", passId: "bus-willer", tips: ["車上無洗手間，上車前務必先去廁所", "上車時請將手機螢幕調至最亮，向司機出示乘車 QR Code", "每人限 1 件大行李箱；逾時未搭自動取消並全額退費"] },
     { id: "ev-mimaru", date: "2026-12-30", time: "16:30", endTime: "1/3", tz: "JST", title: "入住：MIMARU 東京池袋（4晚）", type: "stay", icon: "hotel", status: "confirmed", region: "tokyo", location: "東京都豊島区池袋 2-61-1（西口步行約 600m / 10分鐘）", mapQuery: "MIMARU Tokyo Ikebukuro", phone: "+81-3-5927-8877", passId: "stay-mimaru", tips: ["One-Bedroom Japanese Apartment（3人）· Check-in 15:00 / Out 11:00"] },
-    { id: "ev-1231-dinner", date: "2026-12-31", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with John's：銀座しゃぶ通", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-9-15 鳥繁ビル B1（Ginza Shabu-tsu）", mapQuery: "Ginza Shabu-tsu 6-9-15 Ginza", phone: "+81-3-3573-1657", sceneImg: "img/scene-shabutsu.jpg", scenePos: "center 40%", tips: ["跨年夜交通人潮多，建議從池袋搭丸之內線至銀座站提早出發"] },
+    { id: "ev-1231-dinner", date: "2026-12-31", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with John's：銀座しゃぶ通", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-9-15 鳥繁ビル B1（Ginza Shabu-tsu）", mapQuery: "Ginza Shabu-tsu 6-9-15 Ginza", phone: "+81-3-3573-1657", sceneImg: "img/scene-shabutsu.jpg", rowImg: "img/banner-shabutsu.jpg", rowStyle: "sign", scenePos: "center 50%", tips: ["跨年夜交通人潮多，建議從池袋搭丸之內線至銀座站提早出發"] },
     { id: "ev-0101-dinner", date: "2027-01-01", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with Madarao group：大衆すき焼き 北斗", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-2 2F（銀座コリドー店）", mapQuery: "Taishu Sukiyaki Hokuto Ginza Korido", phone: "+81-3-6274-6220", sceneImg: "img/scene-hokuto.jpg", scenePos: "center 45%", tips: ["元旦交通與餐廳營業請預留緩衝時間"] },
     { id: "ev-0102-kuroneko", date: "2027-01-02", time: "", tz: "JST", title: "黑貓宅急便寄送大行李", type: "option", icon: "box", status: "optional", region: "tokyo", location: "ヤマト運輸 豊島池袋営業所（池袋西口）", mapQuery: "ヤマト運輸 豊島池袋営業所", sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", tips: ["若不寄送，1/3 早上建議直接搭 Uber XL 前往東京站"] },
-    { id: "ev-0103-to-tokyo-stn", date: "2027-01-03", time: "09:15", endTime: "10:05", tz: "JST", title: "MIMARU 池袋 → 東京站（Uber / 電車）", type: "option", icon: "car", status: "optional", region: "madarao", location: "MIMARU 東京池袋 → 東京站", mapQuery: "Tokyo Station", sceneImg: "img/scene-van.jpg", sceneFit: "contain", tips: ["【方案 A · 帶大行李推薦】09:15 飯店叫 Uber XL 直達東京站（約 25–35 分，約 ¥3,500–¥4,800）", "【方案 B · 輕裝】09:10 步行至池袋站搭丸之內線（16分）或 JR 山手線（24分）至東京站（¥210）", "目標最晚 10:05 前抵達東京站北陸新幹線閘口"] },
+    { id: "ev-0103-to-tokyo-stn", date: "2027-01-03", time: "09:15", endTime: "10:05", tz: "JST", title: "MIMARU 池袋 → 東京站（Uber / 電車）", type: "option", icon: "car", status: "optional", region: "madarao", location: "MIMARU 東京池袋 → 東京站", mapQuery: "Tokyo Station", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["【方案 A · 帶大行李推薦】09:15 飯店叫 Uber XL 直達東京站（約 25–35 分，約 ¥3,500–¥4,800）", "【方案 B · 輕裝】09:10 步行至池袋站搭丸之內線（16分）或 JR 山手線（24分）至東京站（¥210）", "目標最晚 10:05 前抵達東京站北陸新幹線閘口"] },
     { id: "ev-hakutaka-559", date: "2027-01-03", time: "10:33", endTime: "12:17", tz: "JST", title: "北陸新幹線 Hakutaka 559：東京 → 飯山", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 飯山站", mapQuery: "Iiyama Station", seatPill: "10車 4A/4B/4C", passId: "shinkansen-559", tips: ["重要：新幹線電子票，上車前需先將 IC 卡綁定到每個座位", "12:17 抵達飯山站後由 Japan Snowsports 接駁"] },
     { id: "ev-ski-lodge", date: "2027-01-03", time: "12:30", endTime: "1/8", tz: "JST", title: "斑尾滑雪：Japan Snowsports（5晚）", type: "ski", icon: "ski", status: "confirmed", region: "madarao", location: "1101-59 Tarumoto, Myoko, Niigata 949-2223", mapQuery: "Japan Snowsports Madarao", phone: "+81-80-8123-4131", passId: "stay-ski", tips: ["Deluxe 3 Persons（5 晚）＋ 2 堂 4 小時滑雪課程 ＋ 飯山來回接駁"] },
     { id: "ev-hakutaka-560", date: "2027-01-08", time: "12:13", endTime: "13:52", tz: "JST", title: "北陸新幹線 Hakutaka 560：飯山 → 東京", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "飯山站 → 東京站（由 Japan Snowsports 接駁至飯山站）", mapQuery: "Tokyo Station", seatPill: "5車 15A/15B/15C", passId: "shinkansen-560", tips: ["新幹線電子票，上車前需確認 IC 卡已綁定至 5 車 15A/B/C"] },
-    { id: "ev-nex-return", date: "2027-01-08", time: "14:30", endTime: "16:30", tz: "JST", title: "N'EX 成田特快：東京站 → 成田機場 T1", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 成田機場第1航廈", mapQuery: "Narita International Airport Terminal 1", sceneImg: "img/scene-nex.jpg", rowImg: "img/banner-nex.jpg", scenePos: "center 40%", tips: ["車程約 60–70 分鐘，建議 16:30–17:00 前抵達成田 T1"] },
+    { id: "ev-nex-return", date: "2027-01-08", time: "14:30", endTime: "16:30", tz: "JST", title: "N'EX 成田特快：東京站 → 成田機場 T1", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 成田機場第1航廈", mapQuery: "Narita International Airport Terminal 1", sceneImg: "img/scene-nex.jpg", scenePos: "center 48%", tips: ["車程約 60–70 分鐘，建議 16:30–17:00 前抵達成田 T1"] },
     { id: "ev-br195", date: "2027-01-08", time: "20:20", endTime: "23:25", tz: "JST→TPE", title: "長榮 BR195 東京成田 T1 → 桃園 T2", type: "flight", icon: "plane", status: "confirmed", region: "madarao", location: "成田機場 T1 → 桃園機場 T2（23:25 TPE 抵達）", mapQuery: "Taoyuan International Airport Terminal 2", phone: "+886-2-2501-1999", seatPill: "21J / 21K / 22G", passId: "flight-br195", tips: ["銀卡 3 件託運 / 一般 2 件"] },
-    { id: "ev-pickup-0108", date: "2027-01-08", time: "23:25", endTime: "00:30", tz: "TPE", title: "接機 BR195：桃園 T2 → 竹北家", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "桃園機場 T2 → 竹北市光明六路東二段460號（捷寶新世紀）", sceneImg: "img/scene-van.jpg", sceneFit: "contain" },
-    { id: "ev-dropoff-0110", date: "2027-01-10", time: "07:00", endTime: "08:00", tz: "TPE", title: "送機 BR215：竹北家 → 桃園 T2", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "竹北市光明六路東二段460號（捷寶新世紀）→ 桃園機場第2航站", sceneImg: "img/scene-van.jpg", sceneFit: "contain" },
+    { id: "ev-pickup-0108", date: "2027-01-08", time: "23:25", endTime: "00:30", tz: "TPE", title: "接機 BR195：桃園 T2 → 竹北家", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "桃園機場 T2 → 竹北市光明六路東二段460號（捷寶新世紀）", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain" },
+    { id: "ev-dropoff-0110", date: "2027-01-10", time: "07:00", endTime: "08:00", tz: "TPE", title: "送機 BR215：竹北家 → 桃園 T2", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "竹北市光明六路東二段460號（捷寶新世紀）→ 桃園機場第2航站", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain" },
     { id: "ev-br215", date: "2027-01-10", time: "09:35", endTime: "14:30", tz: "TPE→SIN", title: "長榮 BR215 台北 → 新加坡", type: "flight", icon: "plane", status: "confirmed", region: "tw", location: "桃園機場 T2 → 新加坡樟宜機場 T3", mapQuery: "Singapore Changi Airport Terminal 3", phone: "+886-2-2501-1999", seatPill: "46H / 46J / 46K", passId: "flight-br215", entryUrl: { label: "🇸🇬 填寫 SG Arrival Card", url: "https://eservices.ica.gov.sg/sgarrivalcard/" }, tips: ["【入境提醒】請於抵達新加坡前 3 天內（1/8–1/10）填寫 SG Arrival Card 電子入境卡", "銀卡 3 件託運 / 一般 2 件"] }
   ],
 
@@ -71,9 +71,10 @@ window.TRIP_DATA = {
         ["Wayne（DL9GSQ）", "座位 67J · 票號 695 2466533483 · 3 件託運（銀卡）"],
         ["Linus（DL9GSQ）", "座位 67K · 票號 695 2466533484 · 3 件託運（銀卡）"],
         ["Tammy（594PWM）", "座位 67H · 票號 695 2466751926 · 2 件託運"],
-        ["接機資訊", "17:50 桃園 T2 接機 → 竹北家"]
+        ["接機資訊", "17:50 桃園 T2 接機 → 竹北家（司機劉騰驤 0953-100134 · 車號 RFT-1981 黑賓士 VITO）"]
       ],
-      links: [{ label: "📧 Gmail 電子機票", url: "https://mail.google.com/mail/u/0/#search/DL9GSQ" }]
+      copyRef: "DL9GSQ",
+      links: []
     },
     {
       id: "stay-kh", step: "02", date: "2026-12-21", dateLabel: "12/21 – 12/23",
@@ -87,9 +88,9 @@ window.TRIP_DATA = {
         ["地址", "高雄市鹽埕區大義街 1 號"],
         ["旅客姓名", "Lin Tammy"]
       ],
+      copyRef: "73602686640610",
       links: [
-        { label: "Google 地圖", url: "https://www.google.com/maps/search/?api=1&query=城市商旅+高雄真愛館" },
-        { label: "📧 Gmail 訂房單", url: "https://mail.google.com/mail/u/0/#search/73602686640610" }
+        { label: "Google 地圖", url: "https://www.google.com/maps/search/?api=1&query=城市商旅+高雄真愛館" }
       ]
     },
     {
@@ -104,15 +105,15 @@ window.TRIP_DATA = {
         ["Wayne / Linus", "DL9GSQ · 銀卡每人 3 件託運"],
         ["Tammy", "594PWM · 座位 21J · 2 件託運"]
       ],
+      copyRef: "DL9GSQ",
       links: [
-        { label: "🇯🇵 Visit Japan Web", url: "https://vjw-lp.digital.go.jp/zh-hant/" },
-        { label: "📧 Gmail 電子機票", url: "https://mail.google.com/mail/u/0/#search/DL9GSQ" }
+        { label: "🇯🇵 Visit Japan Web", url: "https://vjw-lp.digital.go.jp/zh-hant/" }
       ]
     },
     {
       id: "bus-willer", step: "04", date: "2026-12-30", dateLabel: "12/30 (三) 14:40",
       category: "transport", brand: "willer", brandName: "WILLER EXPRESS", badge: "現場亮碼 QR",
-      bgImg: "img/pass-willer.jpg", rowImg: "img/banner-willer.jpg",
+      bgImg: "img/pass-willer.jpg", bgPos: "center 55%",
       title: "LM8206 成田 T1 → 池袋西口", subtitle: "12/30 (三) 14:40 – 16:20 JST · 預約 45188422",
       summary: "3 位大人 · 每人 1 件行李 · 已付 ¥5,700",
       qrImage: "img/willer-ticket.png",
@@ -122,9 +123,9 @@ window.TRIP_DATA = {
         ["預約編號", "45188422（WEB 優惠方案）"],
         ["重要提醒", "車上無洗手間，請先上廁所；出示 QR 請調最亮"]
       ],
+      copyRef: "45188422",
       links: [
-        { label: "成田 T1 巴士站地圖", url: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+1+Bus+Stop+3" },
-        { label: "📧 Gmail 確認書", url: "https://mail.google.com/mail/u/0/#search/45188422" }
+        { label: "成田 T1 巴士站地圖", url: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+1+Bus+Stop+3" }
       ]
     },
     {
@@ -158,7 +159,7 @@ window.TRIP_DATA = {
     {
       id: "shinkansen-559", step: "06", date: "2027-01-03", dateLabel: "01/03 (日) 10:33",
       category: "transport", brand: "jr", brandName: "JR 北陸新幹線", badge: "Hakutaka 559",
-      bgImg: "img/pass-shinkansen.jpg", rowImg: "img/banner-shinkansen.jpg",
+      bgImg: "img/pass-shinkansen.jpg", bgPos: "center 82%",
       title: "東京 → 飯山（e-ticket）", subtitle: "1/3 (日) 10:33 – 12:17 JST · E06409",
       summary: "10 號車 4-A / 4-B / 4-C · 需綁定 IC 卡",
       bigCard: {
@@ -178,15 +179,15 @@ window.TRIP_DATA = {
         ["乘車方式", "上車前需將 Suica / PASMO 綁定至每個座位"],
         ["抵達接駁", "12:17 抵達飯山站，Japan Snowsports 接駁"]
       ],
+      copyRef: "E06409",
       links: [
-        { label: "東京站地圖", url: "https://www.google.com/maps/search/?api=1&query=Tokyo+Station" },
-        { label: "📧 Gmail 訂位信", url: "https://mail.google.com/mail/u/0/#search/E06409" }
+        { label: "東京站地圖", url: "https://www.google.com/maps/search/?api=1&query=Tokyo+Station" }
       ]
     },
     {
       id: "stay-ski", step: "07", date: "2027-01-03", dateLabel: "01/03 – 01/08",
       category: "stay", brand: "snowsports", brandName: "JAPAN SNOWSPORTS", badge: "斑尾滑雪 5晚",
-      bgImg: "img/bg-ski.jpg", bgPos: "center 35%",
+      bgImg: "img/bg-ski.jpg", bgPos: "center 28%",
       title: "Stay & Learn（含 2 堂滑雪課）", subtitle: "1/3 – 1/8 · Invoice #01936",
       summary: "Deluxe 3人房 + 2×4hr 滑雪課 + 飯山來回接駁",
       bigCard: {
@@ -215,7 +216,7 @@ window.TRIP_DATA = {
     {
       id: "shinkansen-560", step: "08", date: "2027-01-08", dateLabel: "01/08 (五) 12:13",
       category: "transport", brand: "jr", brandName: "JR 北陸新幹線", badge: "Hakutaka 560",
-      bgImg: "img/pass-shinkansen.jpg", rowImg: "img/banner-shinkansen.jpg",
+      bgImg: "img/pass-shinkansen.jpg", bgPos: "center 82%",
       title: "飯山 → 東京（e-ticket）", subtitle: "1/8 (五) 12:13 – 13:52 JST · E66043",
       summary: "5 號車 15-A / 15-B / 15-C · 轉 N'EX 往成田",
       bigCard: {
@@ -234,9 +235,9 @@ window.TRIP_DATA = {
         ["車廂座位", "5 號車 15-A、15-B、15-C（3 位大人）"],
         ["後續轉乘", "東京站轉乘 N'EX 成田特快往成田 T1（約 60–70 分鐘）"]
       ],
+      copyRef: "E66043",
       links: [
-        { label: "飯山站地圖", url: "https://www.google.com/maps/search/?api=1&query=Iiyama+Station" },
-        { label: "📧 Gmail 訂位信", url: "https://mail.google.com/mail/u/0/#search/E66043" }
+        { label: "飯山站地圖", url: "https://www.google.com/maps/search/?api=1&query=Iiyama+Station" }
       ]
     },
     {
@@ -250,7 +251,8 @@ window.TRIP_DATA = {
         ["Tammy", "594PWM · 座位 22G · 2 件託運"],
         ["接機資訊", "23:25 桃園 T2 接機 → 竹北家"]
       ],
-      links: [{ label: "📧 Gmail 電子機票", url: "https://mail.google.com/mail/u/0/#search/DL9GSQ" }]
+      copyRef: "DL9GSQ",
+      links: []
     },
     {
       id: "flight-br215", step: "10", date: "2027-01-10", dateLabel: "01/10 (日) 09:35",
@@ -264,9 +266,9 @@ window.TRIP_DATA = {
         ["Wayne / Linus", "DL9GSQ · 座位 46J / 46K · 銀卡 3 件託運"],
         ["Tammy", "594PWM · 座位 46H · 2 件託運"]
       ],
+      copyRef: "DL9GSQ",
       links: [
-        { label: "🇸🇬 SG Arrival Card", url: "https://eservices.ica.gov.sg/sgarrivalcard/" },
-        { label: "📧 Gmail 電子機票", url: "https://mail.google.com/mail/u/0/#search/DL9GSQ" }
+        { label: "🇸🇬 SG Arrival Card", url: "https://eservices.ica.gov.sg/sgarrivalcard/" }
       ]
     }
   ],

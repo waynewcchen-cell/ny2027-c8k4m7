@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holiday-2027-v10';
+const CACHE_NAME = 'holiday-2027-v15';
 const ASSETS = [
   './',
   './index.html',
@@ -15,30 +15,29 @@ const ASSETS = [
   './img/banner-eva.jpg',
   './img/pass-kaohsiung.jpg',
   './img/pass-willer.jpg',
-  './img/banner-willer.jpg',
   './img/pass-mimaru.jpg',
   './img/pass-shinkansen.jpg',
-  './img/banner-shinkansen.jpg',
   './img/scene-thsr.jpg',
   './img/banner-thsr.jpg',
   './img/scene-nex.jpg',
-  './img/banner-nex.jpg',
   './img/scene-van.jpg',
+  './img/banner-van.jpg',
   './img/scene-home-cello.jpg',
   './img/scene-goose.jpg',
-  './img/banner-goose.jpg',
   './img/scene-mutton.jpg',
+  './img/banner-mutton.jpg',
   './img/scene-weihao.png',
   './img/scene-notary.jpg',
-  './img/banner-notary.jpg',
   './img/scene-niulaoda.jpg',
   './img/scene-tsuiyuan.png',
   './img/scene-dentist.png',
   './img/scene-bungalow.jpg',
+  './img/banner-bungalow.jpg',
   './img/scene-pediatric.png',
   './img/scene-megabank.png',
   './img/scene-kuroneko.png',
   './img/scene-shabutsu.jpg',
+  './img/banner-shabutsu.jpg',
   './img/scene-hokuto.jpg'
 ];
 
