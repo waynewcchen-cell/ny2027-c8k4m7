@@ -319,6 +319,9 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
 /* Fullscreen Viewer / Drawer */
 .viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
 .viewer.open{display:flex}
+.cdrawer{position:fixed;inset:0;z-index:55;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.cdrawer.open{transform:translateY(0);opacity:1;pointer-events:auto}
+#couponFrame{flex:1;width:100%;border:0;background:#fff}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--surface-solid);border-bottom:1px solid var(--line)}
 .vbar b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vscroll{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
@@ -475,7 +478,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
 <nav class="bnav" aria-label="主導覽">
   <button type="button" data-tab="map" aria-selected="true" id="navMap"></button>
   <button type="button" data-tab="explore" aria-selected="false" id="navExplore"></button>
-  <a id="navCoupon" href="https://waynewcchen-cell.github.io/japan-coupons/" target="japan_coupons_win" onclick="window.__openCoupons(event)"></a>
+  <button type="button" id="navCoupon" onclick="window.__openCoupons(event)"></button>
 </nav>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true">
@@ -484,6 +487,15 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     <button class="btn" id="vClose" type="button">關閉 ✕</button>
   </div>
   <div class="vscroll"><div class="vbox" id="vBody"></div></div>
+</div>
+
+<div class="cdrawer" id="couponDrawer" role="dialog" aria-modal="true" aria-label="日本優惠券夾">
+  <div class="vbar">
+    <button class="btn primary" id="cBackBtn" type="button">← 返回行程</button>
+    <b style="flex:1;text-align:center">🎟️ 日本優惠券夾</b>
+    <a class="btn" href="https://waynewcchen-cell.github.io/japan-coupons/" target="_blank" rel="noopener">↗ 另開</a>
+  </div>
+  <iframe id="couponFrame" title="日本優惠券夾" allow="clipboard-write"></iframe>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -832,12 +844,20 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     } catch (_) {}
   }
 
-  /* Interactions (Single-Open Accordion + Named Coupon Window Reuse) */
+  /* Interactions (Single-Open Accordion + In-App Fullscreen Coupon Drawer) */
   window.__openCoupons = (ev) => {
     if (ev) ev.preventDefault();
-    const w = window.open(D.meta.couponUrl, "japan_coupons_win");
-    if (w) w.focus();
+    const fr = $("#couponFrame");
+    if (fr && !fr.getAttribute("src")) fr.src = D.meta.couponUrl;
+    $("#couponDrawer").classList.add("open");
   };
+  $("#cBackBtn").onclick = () => $("#couponDrawer").classList.remove("open");
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      $("#couponDrawer").classList.remove("open");
+      $("#viewer").classList.remove("open");
+    }
+  });
 
   window.__selectEv = (id) => {
     state.selectedEvId = id;
@@ -1071,7 +1091,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
         <button class="btn ice" type="button" onclick="window.__openTaxi('stay-mimaru')">🏨 MIMARU</button>
         <button class="btn ice" type="button" onclick="window.__openTaxi('stay-ski')">⛷️ 雪場</button>
         <button class="btn ice" type="button" onclick="window.__openTaxi('shinkansen-559')">🚄 新幹線</button>
-        <a class="btn primary" href="${D.meta.couponUrl}" target="japan_coupons_win" onclick="window.__openCoupons(event)">🎟️ 優惠券 ↗</a>
+        <button class="btn primary" type="button" onclick="window.__openCoupons(event)">🎟️ 優惠券</button>
       </div>
     </div>`;
 
