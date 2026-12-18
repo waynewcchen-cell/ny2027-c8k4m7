@@ -47,7 +47,7 @@ window.TRIP_DATA = {
     { id: "ev-willer", date: "2026-12-30", time: "14:40", endTime: "16:20", tz: "JST", title: "WILLER 巴士 LM8206：成田 T1 → 池袋西口", type: "transfer", icon: "bus", status: "confirmed", region: "tokyo", location: "成田機場第1航廈 1F 3號巴士站 → 池袋車站西出口 (7)", mapQuery: "Narita Airport Terminal 1 Bus Stop 3", passId: "bus-willer", tips: ["車上無洗手間，上車前務必先去廁所", "上車時請將手機螢幕調至最亮，向司機出示乘車 QR Code", "每人限 1 件大行李箱；逾時未搭自動取消並全額退費"] },
     { id: "ev-mimaru", date: "2026-12-30", time: "16:30", endTime: "1/3", tz: "JST", title: "入住：MIMARU 東京池袋（4晚）", type: "stay", icon: "hotel", status: "confirmed", region: "tokyo", location: "東京都豊島区池袋 2-61-1（西口步行約 600m / 10分鐘）", mapQuery: "MIMARU Tokyo Ikebukuro", phone: "+81-3-5927-8877", passId: "stay-mimaru", tips: ["One-Bedroom Japanese Apartment（3人）· Check-in 15:00 / Out 11:00"] },
     { id: "ev-1231-dinner", date: "2026-12-31", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with John's：銀座しゃぶ通", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-9-15 鳥繁ビル B1（Ginza Shabu-tsu）", mapQuery: "Ginza Shabu-tsu 6-9-15 Ginza", phone: "+81-3-3573-1657", sceneImg: "img/scene-shabutsu.jpg", rowImg: "img/banner-shabutsu.jpg", rowStyle: "sign", scenePos: "center 50%", tips: ["跨年夜交通人潮多，建議從池袋搭丸之內線至銀座站提早出發"] },
-    { id: "ev-0101-dinner", date: "2027-01-01", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with Madarao group：大衆すき焼き 北斗", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-2 2F（銀座コリドー店）", mapQuery: "Taishu Sukiyaki Hokuto Ginza Korido", phone: "+81-3-6274-6220", sceneImg: "img/scene-hokuto.jpg", rowImg: "img/banner-hokuto.jpg", rowStyle: "sign", scenePos: "center 22%", tips: ["元旦交通與餐廳營業請預留緩衝時間"] },
+    { id: "ev-0101-dinner", date: "2027-01-01", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with Madarao group：大衆すき焼き 北斗", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-2 2F（銀座コリドー店）", mapQuery: "Taishu Sukiyaki Hokuto Ginza Korido", phone: "+81-3-6274-6220", sceneImg: "img/scene-hokuto.jpg?v=19", rowImg: "img/banner-hokuto.jpg?v=19", rowStyle: "sign", scenePos: "center 22%", tips: ["元旦交通與餐廳營業請預留緩衝時間"] },
     { id: "ev-0102-kuroneko", date: "2027-01-02", time: "", tz: "JST", title: "黑貓宅急便寄送大行李", type: "option", icon: "box", status: "optional", region: "tokyo", location: "ヤマト運輸 豊島池袋営業所（池袋西口）", mapQuery: "ヤマト運輸 豊島池袋営業所", sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", tips: ["若不寄送，1/3 早上建議直接搭 Uber XL 前往東京站"] },
     { id: "ev-0103-to-tokyo-stn", date: "2027-01-03", time: "09:15", endTime: "10:05", tz: "JST", title: "MIMARU 池袋 → 東京站（Uber / 電車）", type: "option", icon: "car", status: "optional", region: "madarao", location: "MIMARU 東京池袋 → 東京站", mapQuery: "Tokyo Station", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["【方案 A · 帶大行李推薦】09:15 飯店叫 Uber XL 直達東京站（約 25–35 分，約 ¥3,500–¥4,800）", "【方案 B · 輕裝】09:10 步行至池袋站搭丸之內線（16分）或 JR 山手線（24分）至東京站（¥210）", "目標最晚 10:05 前抵達東京站北陸新幹線閘口"] },
     { id: "ev-hakutaka-559", date: "2027-01-03", time: "10:33", endTime: "12:17", tz: "JST", title: "北陸新幹線 Hakutaka 559：東京 → 飯山", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 飯山站", mapQuery: "Iiyama Station", seatPill: "10車 4A/4B/4C", passId: "shinkansen-559", tips: ["重要：新幹線電子票，上車前需先將 IC 卡綁定到每個座位", "12:17 抵達飯山站後由 Japan Snowsports 接駁"] },
@@ -64,7 +64,7 @@ window.TRIP_DATA = {
     {
       id: "flight-br226", step: "01", date: "2026-12-19", dateLabel: "12/19 (六) 13:15",
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR226",
-      bgImg: "img/pass-eva.jpg", rowImg: "img/banner-eva.jpg", rowStyle: "eva",
+      bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva",
       title: "新加坡 T3 → 桃園 T2", subtitle: "12/19 (六) 13:15 – 17:50 · 4h35m",
       summary: "座位 67H / 67J / 67K · 銀卡 3 件 / 2 件",
       details: [
@@ -96,7 +96,7 @@ window.TRIP_DATA = {
     {
       id: "flight-br198", step: "03", date: "2026-12-30", dateLabel: "12/30 (三) 08:50",
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR198",
-      bgImg: "img/pass-eva.jpg", rowImg: "img/banner-eva.jpg", rowStyle: "eva",
+      bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva",
       title: "桃園 T2 → 東京成田 T1", subtitle: "12/30 (三) 08:50 – 12:55 JST · 3h05m",
       summary: "座位 21H / 21J / 21K · 需填 Visit Japan Web",
       details: [
@@ -113,7 +113,7 @@ window.TRIP_DATA = {
     {
       id: "bus-willer", step: "04", date: "2026-12-30", dateLabel: "12/30 (三) 14:40",
       category: "transport", brand: "willer", brandName: "WILLER EXPRESS", badge: "現場亮碼 QR",
-      bgImg: "img/pass-willer.jpg", bgPos: "center 55%",
+      bgImg: "img/pass-willer.jpg?v=19", bgPos: "center 55%",
       title: "LM8206 成田 T1 → 池袋西口", subtitle: "12/30 (三) 14:40 – 16:20 JST · 預約 45188422",
       summary: "3 位大人 · 每人 1 件行李 · 已付 ¥5,700",
       qrImage: "img/willer-ticket.png",
@@ -243,7 +243,7 @@ window.TRIP_DATA = {
     {
       id: "flight-br195", step: "09", date: "2027-01-08", dateLabel: "01/08 (五) 20:20",
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR195",
-      bgImg: "img/pass-eva.jpg", rowImg: "img/banner-eva.jpg", rowStyle: "eva",
+      bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva",
       title: "東京成田 T1 → 桃園 T2", subtitle: "1/8 (五) 20:20 JST – 23:25 TPE · 4h05m",
       summary: "座位 21J / 21K / 22G · 23:25 桃園接機",
       details: [
@@ -257,7 +257,7 @@ window.TRIP_DATA = {
     {
       id: "flight-br215", step: "10", date: "2027-01-10", dateLabel: "01/10 (日) 09:35",
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR215",
-      bgImg: "img/pass-eva.jpg", rowImg: "img/banner-eva.jpg", rowStyle: "eva",
+      bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva",
       title: "桃園 T2 → 新加坡 T3", subtitle: "1/10 (日) 09:35 – 14:30 · 4h55m",
       summary: "座位 46H / 46J / 46K · 需填 SG Arrival Card",
       details: [
