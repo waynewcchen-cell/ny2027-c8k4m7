@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="zh-Hant" data-sky="day" data-tab="map">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" id="themeColorMeta" content="#d8e8f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="2027新年假期">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<title>2027新年假期</title>
+<style>
+:root{
+  --bg:#edf2f7;
+  --surface:rgba(255,253,250,.93);
+  --surface-solid:#fffdfa;
+  --glass:rgba(255,252,248,.86);
+  --ink:#1f1b18;
+  --ink-2:#3d3630;
+  --muted:#665e56;
+  --line:rgba(68,52,38,.11);
+  --line-strong:rgba(68,52,38,.19);
+  --red:#c42b2b; --red-soft:#fdeceb;
+  --green:#1d6b47; --green-soft:#e6f4ec;
+  --amber:#965600; --amber-soft:#fef2d9;
+  --blue:#1e4e79; --blue-soft:#e8f2fc;
+  --ice:#0e7490; --ice-soft:#e6f6fa;
+  --gold:#d99400; --gold-soft:#fff7df;
+  --grey-soft:#f2eee8;
+  /* Crisp Icon Colors (no background box) */
+  --ic-flight:#026aa2;
+  --ic-trans:#0d9488;
+  --ic-stay:#15803d;
+  --ic-dine:#ea580c;
+  --ic-ski:#4338ca;
+  --ic-fam:#ca8a04;
+  --ic-med:#e11d48;
+  --ic-civic:#7c3aed;
+  --ic-opt:#64748b;
+  --shadow:0 2px 10px rgba(34,26,18,.06);
+  --shadow-lg:0 12px 28px rgba(24,36,54,.14);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;transition:background-color .55s ease,color .45s ease}
+html,body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{background:transparent;position:relative;z-index:0;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+button,a,select,input{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.ico-svg{display:inline-block;flex:none;vertical-align:-2px}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Per-Tab Minimalist Japanese Atmospheric Backgrounds */
+body::before{content:"";position:fixed;inset:0;z-index:-6;pointer-events:none;transition:background .7s ease}
+html[data-tab="map"] body::before{background:linear-gradient(180deg,#d8e8f6 0%,#eaf2f9 45%,#f5f3ee 82%,#faf7f2 100%)}
+html[data-tab="passes"] body::before{background:linear-gradient(180deg,#dbe7f5 0%,#e7eff8 52%,#f3f6fa 100%)}
+html[data-tab="explore"] body::before{background:linear-gradient(180deg,#f3e5d8 0%,#f7efe6 46%,#faf6f0 100%)}
+
+#jpPattern{position:fixed;inset:0;z-index:-5;pointer-events:none;opacity:.34;transition:opacity .6s ease}
+html[data-tab="map"] #jpPattern{
+  background:radial-gradient(ellipse 90% 42% at 50% 100%,rgba(190,214,238,.45) 0%,transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='220' viewBox='0 0 640 220'%3E%3Cpath d='M0 220 L130 110 L215 168 L345 62 L465 155 L560 105 L640 220 Z' fill='%231e4e79' opacity='.07'/%3E%3Cpath d='M345 62 L306 96 L328 91 L345 104 L362 91 L384 96 Z' fill='%23ffffff' opacity='.55'/%3E%3C/svg%3E") center bottom/100% auto no-repeat;
+}
+html[data-tab="passes"] #jpPattern{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 40a40 40 0 0 1 80 0M10 40a30 30 0 0 1 60 0M20 40a20 20 0 0 1 40 0M-40 20a40 40 0 0 1 80 0M40 20a40 40 0 0 1 80 0' fill='none' stroke='%231e4e79' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size:80px 40px;
+}
+html[data-tab="explore"] #jpPattern{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z M30 0V60 M0 30H60' fill='none' stroke='%23b84514' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:60px 60px;
+}
+#starCanvas,#ambientCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease}
+#starCanvas{z-index:-4;opacity:0;mix-blend-mode:screen}
+#ambientCanvas{z-index:-3;opacity:.85}
+body.calm #ambientCanvas,body.calm #starCanvas,body.calm #heroStars{display:none}
+body.calm #jpPattern{opacity:.12}
+
+/* Hero — 4-Plane Depth Compositing (Coupon Wallet Standard) */
+.hero{position:relative;height:134px;background:#8aa0b8;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.hero-sky-base{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#c5dff4 0%,#e2eef9 100%);transition:background .65s ease}
+#heroStars{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease}
+.hero-bg{position:absolute;inset:0;z-index:2;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;transition:filter .65s ease,opacity .65s ease}
+.hero-slope{position:absolute;inset:0;z-index:3;pointer-events:none;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 48%,rgba(0,0,0,.48) 70%,rgba(0,0,0,.95) 92%);mask-image:linear-gradient(180deg,transparent 0%,transparent 48%,rgba(0,0,0,.48) 70%,rgba(0,0,0,.95) 92%);opacity:0;transition:opacity .65s ease,filter .65s ease}
+.hero-sky{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .65s ease,background .65s ease}
+.hero-skiers-wrap{position:absolute;inset:0;z-index:5;pointer-events:none;transition:filter .65s ease}
+.hero-skiers{position:absolute;inset:0;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;-webkit-mask:url(img/mask-hero-skiers.png) center 38%/cover no-repeat;mask:url(img/mask-hero-skiers.png) center 38%/cover no-repeat;opacity:.92;transition:opacity .55s ease,filter .65s ease}
+.hero::before{content:"";position:absolute;inset:0;z-index:6;background:linear-gradient(180deg,rgba(16,26,40,0) 0%,rgba(16,26,40,.08) 58%,rgba(18,22,30,.56) 100%);transition:background .65s ease}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;z-index:7;background:linear-gradient(180deg,transparent,rgba(237,242,247,.94));transition:background .65s ease}
+.hero .wrap{position:relative;z-index:8;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:15px}
+.hero-left{display:flex;flex-direction:column;gap:4px}
+h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.trip-pill{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:11.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:2.5px 10px;border-radius:999px}
+.hero-acts{display:flex;align-items:center;gap:6px}
+.sky-btn{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.94);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .1s}
+.sky-btn:active{transform:scale(.95)}
+.sky-dot{font-size:10.5px;opacity:.75;padding-left:5px;border-left:1px solid var(--line-strong)}
+
+/* Top Weather Banner */
+.wx-strip{margin:8px 0 6px}
+.wx-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:15px;background:linear-gradient(135deg,rgba(255,253,250,.92) 0%,rgba(236,246,255,.88) 100%);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);color:var(--ink);box-shadow:0 4px 14px rgba(24,48,84,.10);border:1px solid rgba(255,255,255,.92)}
+.wx-main{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.wx-ico{width:34px;height:34px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.wx-ico.snow{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff}
+.wx-copy{flex:1;min-width:0}
+.wx-title{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wx-tag{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.wx-sub{font-size:11.5px;color:var(--ink-2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-switch{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:rgba(255,255,255,.9);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer}
+.wx-dots{display:inline-flex;gap:3px;align-items:center}
+.wx-dots i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.35;display:block}
+.wx-dots i.on{background:var(--blue);opacity:1;width:10px;border-radius:999px}
+
+/* Sticky Filter Header */
+header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 10px rgba(24,36,54,.05);padding:7px 0}
+.chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:1px 0}
+@media(max-width:640px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:31px;font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line-strong);background:rgba(255,255,255,.95);color:var(--ink);padding:4px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .1s,background .15s}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.spot{background:rgba(232,242,252,.88);border-color:rgba(30,78,121,.16);color:#1b4469}
+.chip.spot[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip-sep{flex:none;width:1px;height:16px;background:rgba(68,52,38,.18);margin:0 1px}
+.search-row{margin-top:6px;position:relative}
+.search-row input{width:100%;font:inherit;font-size:14px;padding:7px 14px 7px 34px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,255,255,.97);color:var(--ink)}
+.search-row .s-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+
+/* Desktop Split-Pane Bento Workbench */
+.map-layout{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
+.desk-inspector{display:none}
+@media(min-width:860px){
+  .map-layout{grid-template-columns:minmax(0,1.35fr) minmax(320px,.95fr);align-items:start}
+  .desk-inspector{display:flex;flex-direction:column;gap:10px;position:sticky;top:64px}
+}
+
+/* Interlocked Puzzle Day Stack */
+.past-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px;padding:7px 12px;border-radius:12px;background:rgba(255,253,250,.78);border:1px dashed var(--line-strong);font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.day-block{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-bottom:10px;align-items:stretch}
+.day-gutter{padding:8px 4px;text-align:center;border-radius:14px;background:rgba(255,253,250,.88);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
+.day-gutter.is-today{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 12px rgba(30,78,121,.28)}
+.dg-md{font-size:13.5px;font-weight:900;line-height:1.1}
+.dg-wk{font-size:10px;font-weight:800;opacity:.82;margin-top:2px}
+.dg-tag{display:inline-block;margin:3px auto 0;font-size:9px;font-weight:800;padding:1px 5px;border-radius:999px;background:rgba(255,255,255,.25)}
+
+.puzzle-stack{border-radius:16px;overflow:visible;display:flex;flex-direction:column;gap:0;box-shadow:0 6px 18px -4px rgba(22,44,78,.16)}
+.p-node{--gdir:135deg;position:relative;background:linear-gradient(var(--gdir),rgba(255,255,255,.97) 0%,rgba(247,250,254,.93) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(135,165,198,.48);border-left:5px solid var(--blue);border-top-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(20,40,70,.10);cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,border-color .16s ease;overflow:hidden}
+.p-node:nth-child(even){--gdir:315deg}
+/* Wide-Spectrum Bright High-Contrast Category Gradients */
+.p-node[data-type="flight"]{border-left-color:var(--ic-flight);background:linear-gradient(var(--gdir),#d8f0ff 0%,#ffffff 66%)}
+.p-node[data-type="transfer"]{border-left-color:var(--ic-trans);background:linear-gradient(var(--gdir),#ccf7f1 0%,#ffffff 66%)}
+.p-node[data-type="stay"]{border-left-color:var(--ic-stay);background:linear-gradient(var(--gdir),#d4f7df 0%,#ffffff 66%)}
+.p-node[data-type="dining"]{border-left-color:var(--ic-dine);background:linear-gradient(var(--gdir),#ffebd6 0%,#ffffff 66%)}
+.p-node[data-type="ski"]{border-left-color:var(--ic-ski);background:linear-gradient(var(--gdir),#e0e7ff 0%,#ffffff 66%)}
+.p-node[data-type="family"]{border-left-color:var(--ic-fam);background:linear-gradient(var(--gdir),#fef3c7 0%,#ffffff 66%)}
+.p-node[data-type="medical"]{border-left-color:var(--ic-med);background:linear-gradient(var(--gdir),#ffe4e9 0%,#ffffff 66%)}
+.p-node[data-type="civic"]{border-left-color:var(--ic-civic);background:linear-gradient(var(--gdir),#ede9fe 0%,#ffffff 66%)}
+.p-node[data-type="option"]{border-left-color:var(--ic-opt);background:linear-gradient(var(--gdir),#f1f5f9 0%,#ffffff 66%)}
+/* Seamless Single-Image Scenic Peek & Extend for Pass Cards in Timeline */
+.p-node.has-scenic{background-size:cover;background-position:center 55%}
+.p-node.has-scenic.is-row-crop{background-size:auto 100%;background-repeat:no-repeat;background-position:right center}
+.p-node.has-scenic.is-contain-bg{background-size:auto 76%;background-repeat:no-repeat;background-position:right 12px center}
+.p-node.has-scenic::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.87) 52%,rgba(255,255,255,.16) 100%);pointer-events:none;transition:background .25s ease}
+.p-node.has-scenic.is-row-crop::before{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.92) 50%,rgba(255,255,255,.04) 74%,transparent 100%)}
+.p-node.has-scenic.is-contain-bg::before{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.93) 62%,rgba(255,255,255,.12) 100%)}
+.p-node.has-scenic.is-open::before{background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.12) 26%,rgba(255,255,255,.06) 56%,rgba(255,255,255,.92) 74%)}
+.p-node.has-scenic .p-hd,.p-node.has-scenic .p-det{position:relative;z-index:1}
+.p-node.has-scenic.is-open .p-det{padding-top:120px;border-top:0}
+.p-det-glass{background:rgba(255,253,250,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(15,35,65,.12)}
+/* Unobstructed 16:9 Scenic Photo Banner (NEVER covers plane/bus/train/skiers!) */
+.insp-photo{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#dce7f2}
+.insp-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.insp-photo.is-contain,.mob-photo.is-contain{background:#ffffff;border-bottom:1px solid var(--line)}
+.insp-photo.is-contain img,.mob-photo.is-contain img{object-fit:contain;padding:16px 22px}
+.insp-photo .insp-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(12,24,44,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:800}
+.insp-photo .insp-logo{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:11px;background:rgba(12,24,44,.58);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;backdrop-filter:blur(6px)}
+.insp-photo .insp-logo img{width:100%;height:100%;object-fit:cover}
+.insp-body-clean{padding:13px 15px 15px}
+.mob-photo{width:100%;aspect-ratio:16/9;border-radius:11px;overflow:hidden;margin:6px 0 8px;background:#dce7f2}
+.mob-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.p-node:first-child{border-top-width:1px;border-top-left-radius:16px;border-top-right-radius:16px}
+.p-node:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.p-node:hover{z-index:4;transform:translateX(3px) scale(1.007);box-shadow:0 8px 20px -4px rgba(22,44,78,.22);border-color:var(--blue)}
+.p-node.is-active,.p-node.is-open{z-index:5;border:1.5px solid var(--blue);border-radius:14px;margin:2px 0;transform:translateY(-1px);box-shadow:0 10px 24px -6px rgba(22,44,78,.26)}
+.p-node.is-opt{opacity:.82}
+.p-hd{display:flex;align-items:center;gap:10px;padding:9px 12px}
+/* No-background crisp enlarged SVG icon */
+.c-ico-clean{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:none}
+.c-main{flex:1;min-width:0}
+.c-top{display:flex;align-items:center;gap:6px}
+.c-time{font-size:12px;font-weight:900;color:var(--blue);flex:none}
+.c-title{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-pills{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px}
+.mpill{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--grey-soft);color:var(--ink-2)}
+.mpill.blue{background:var(--blue-soft);color:var(--blue)}
+.mpill.ice{background:var(--ice-soft);color:var(--ice)}
+.mpill.green{background:var(--green-soft);color:var(--green)}
+.mpill.amber{background:var(--amber-soft);color:var(--amber)}
+.mpill.red{background:var(--red-soft);color:var(--red)}
+.chev{flex:none;color:var(--muted);transition:transform .2s ease}
+.p-node.is-open .chev{transform:rotate(180deg);color:var(--blue)}
+.p-det{display:none;padding:0 12px 10px;border-top:1px dashed var(--line-strong)}
+.p-node.is-open .p-det{display:block}
+@media(min-width:860px){
+  .p-node .p-det{display:none !important}
+  .p-node .chev{display:none}
+}
+
+/* 3D Crystal Card */
+.card{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.93) 0%,rgba(250,252,255,.88) 100%);backdrop-filter:blur(8px) saturate(1.25);-webkit-backdrop-filter:blur(8px) saturate(1.25);border:1.5px solid rgba(255,255,255,.95);border-right-color:rgba(165,188,216,.58);border-bottom-color:rgba(142,170,204,.70);border-radius:18px;overflow:hidden;box-shadow:inset 0 2px 1px rgba(255,255,255,.96),0 4px 0 rgba(176,198,224,.78),0 12px 24px -4px rgba(22,44,78,.18);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease}
+.det-loc{font-size:12.5px;color:var(--ink-2);margin-top:8px;display:flex;align-items:flex-start;gap:5px}
+.det-tips{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--blue-soft);color:var(--ink-2);font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.det-tips.warn{background:var(--amber-soft)}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ice{background:var(--ice);border-color:var(--ice);color:#fff}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#fff}
+
+/* Chronological Apple-Wallet Branded Passes */
+.pass-timeline{position:relative;margin-top:12px;padding-left:22px;display:flex;flex-direction:column}
+.pass-timeline::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,var(--blue),var(--ice),var(--green));opacity:.45}
+.pass-wrap{position:relative;margin-top:-8px;transition:transform .2s cubic-bezier(.22,1,.36,1),margin .2s ease}
+.pass-wrap:first-child{margin-top:0}
+.pass-wrap:hover,.pass-wrap.is-open{transform:translateY(-3px);z-index:6;margin-bottom:10px}
+.pass-dot{position:absolute;left:-21px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--surface-solid);border:3px solid var(--blue);z-index:2}
+.brand-hd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;color:#fff;cursor:pointer;overflow:hidden;height:66px;background-size:cover;background-position:center 42%}
+.brand-hd::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,38,.72) 0%,rgba(8,20,38,.42) 55%,rgba(8,20,38,.58) 100%);pointer-events:none;z-index:0}
+.brand-left{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;backdrop-filter:blur(4px)}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.pass-body{display:none;background:var(--surface-solid)}
+.pass-wrap.is-open .pass-body{display:block;animation:galleryOpen .28s cubic-bezier(.22,1,.36,1)}
+@keyframes galleryOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.pass-gallery{position:relative;width:100%;height:195px;overflow:hidden;background:#dce7f2}
+.pass-gallery img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.pass-gallery::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(180deg,transparent 0%,rgba(255,253,250,.96) 100%);pointer-events:none}
+html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,transparent 0%,rgba(218,243,248,.96) 100%)}
+.pass-content{padding:10px 15px 14px;position:relative;margin-top:-12px}
+.triling-card{text-align:center;padding:12px 6px}
+.triling-role{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-bottom:10px}
+.triling-prompts{background:var(--grey-soft);border-radius:12px;padding:10px 12px;text-align:left;font-size:13px;display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.triling-main{font-size:20px;font-weight:900;line-height:1.35;color:var(--ink)}
+.triling-jp{font-size:23px;font-weight:900;line-height:1.35;color:var(--blue);margin:8px 0 4px}
+.triling-en{font-size:13px;font-weight:700;color:var(--muted)}
+.triling-tel{font-size:18px;font-weight:900;color:var(--ink);margin-top:8px}
+.triling-ref{margin-top:8px;font-size:13px;font-weight:800;padding:7px 10px;border-radius:10px;background:var(--amber-soft);color:var(--amber)}
+.pass-qr-thumb{width:100%;max-height:170px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line);margin-top:8px;padding:4px}
+
+/* Explore: Split-Pane with Interactive Tokyo Leaflet Map! */
+.exp-layout{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+.exp-map-box{border-radius:18px;overflow:hidden;border:1.5px solid rgba(255,255,255,.9);box-shadow:var(--shadow-lg);background:var(--surface-solid)}
+.exp-map-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:12.5px;font-weight:800;border-bottom:1px solid var(--line)}
+.exp-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted)}
+#tokyoMap{width:100%;height:300px;z-index:1}
+@media(min-width:860px){
+  .exp-layout{grid-template-columns:minmax(0,1.05fr) minmax(380px,1.05fr);align-items:start}
+  .exp-map-box{position:sticky;top:64px;order:2}
+  #tokyoMap{height:560px}
+}
+.exp-list{display:flex;flex-direction:column;gap:9px}
+.exp-cover{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;color:#fff;cursor:pointer}
+.ec-yakiniku{background:linear-gradient(135deg,#5a1a1a 0%,#9e2b25 100%)}
+.ec-sushi{background:linear-gradient(135deg,#163252 0%,#1f5785 100%)}
+.ec-teamlab{background:linear-gradient(135deg,#3b1d6c 0%,#0e7490 100%)}
+.exp-body{padding:9px 13px 11px}
+.exp-det{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}
+.card.is-open .exp-det{display:block}
+
+/* Floating 4-Tab Liquid Glass Bottom Nav (No Tools Tab -> Cleaner & Roomier!) */
+.bnav{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,253,250,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(24,36,54,.18),0 0 0 1px rgba(68,52,38,.08);max-width:calc(100vw - 16px)}
+.bnav button,.bnav a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
+.bnav button[aria-selected="true"]{background:var(--blue);color:#fff}
+
+/* Fullscreen Viewer / Drawer */
+.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
+.viewer.open{display:flex}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--surface-solid);border-bottom:1px solid var(--line)}
+.vbar b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vscroll{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.vbox{max-width:620px;margin:0 auto;background:var(--surface-solid);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-lg)}
+.vbox img{width:100%;height:auto;border-radius:10px;border:1px solid #ddd;background:#fff}
+.taxi-big{text-align:center;padding:20px 10px}
+.taxi-big .jp{font-size:25px;font-weight:900;line-height:1.4;margin:10px 0}
+.taxi-big .tel{font-size:19px;font-weight:800;color:var(--blue)}
+.wx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.wx-day{background:var(--grey-soft);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+.fx-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.fx-row input{width:110px;font:inherit;font-weight:800;padding:6px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink)}
+
+/* ====== 4-MODE SKY SYSTEM (Dawn / Day / Dusk / Night) ====== */
+html[data-sky="dawn"]{--bg:#f5e4e1;--glass:rgba(255,248,246,.86)}
+html[data-sky="dawn"] body::before{background:linear-gradient(180deg,#5b6696 0%,#b7849c 26%,#f1b5a4 58%,#fbe4d5 86%,#fdf4ed 100%) !important}
+html[data-sky="dawn"] .hero-sky-base{background:linear-gradient(180deg,#4c5b8c 0%,#ae7c98 44%,#f2b6a0 100%)}
+html[data-sky="dawn"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;filter:brightness(.92) contrast(1.06) saturate(1.12) sepia(.12)}
+html[data-sky="dawn"] .hero-slope{opacity:1;filter:brightness(.98) contrast(1.04) sepia(.08)}
+html[data-sky="dawn"] .hero-sky{opacity:1;background:radial-gradient(circle at 38% 30%,rgba(255,214,190,.42) 0%,transparent 62%)}
+html[data-sky="dawn"] .hero::after{background:linear-gradient(180deg,transparent,rgba(245,228,225,.85))}
+
+html[data-sky="dusk"]{--bg:#e8cfc0;--glass:rgba(255,246,238,.84)}
+html[data-sky="dusk"] body::before{background:linear-gradient(180deg,#2c325e 0%,#6f4978 24%,#c8736c 54%,#eb9f6a 80%,#f5d3a4 100%) !important}
+html[data-sky="dusk"] .hero-sky-base{background:linear-gradient(180deg,#232a54 0%,#6c4474 36%,#cc6862 72%,#f6ab66 100%)}
+html[data-sky="dusk"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;filter:brightness(.76) contrast(1.14) saturate(1.28) sepia(.30) hue-rotate(-15deg)}
+html[data-sky="dusk"] .hero-slope{opacity:1;filter:brightness(.86) contrast(1.10) saturate(1.16) sepia(.16)}
+html[data-sky="dusk"] .hero-sky{opacity:1;background:radial-gradient(circle at 38% 28%,rgba(255,184,98,.48) 0%,rgba(244,122,86,.20) 32%,transparent 62%)}
+html[data-sky="dusk"] .hero-skiers{filter:brightness(.95) contrast(1.08) sepia(.08)}
+html[data-sky="dusk"] .hero::after{background:linear-gradient(180deg,transparent,rgba(226,174,146,.65))}
+html[data-sky="dusk"] .sky-btn{background:rgba(255,244,232,.95);border-color:rgba(196,118,64,.35);color:#7c2d12}
+
+html[data-sky="night"]{
+  color-scheme:dark;
+  --bg:#071022; --surface:rgba(16,27,50,.90); --surface-solid:#101c34; --glass:rgba(10,18,36,.84);
+  --ink:#f2f6ff; --ink-2:#cdd9ee; --muted:#95aacb;
+  --line:rgba(168,204,255,.15); --line-strong:rgba(168,204,255,.26);
+  --red:#ff7b7b; --red-soft:rgba(255,107,107,.17);
+  --green:#4ade80; --green-soft:rgba(74,222,128,.16);
+  --amber:#fbbf24; --amber-soft:rgba(251,191,36,.17);
+  --blue:#7dd3fc; --blue-soft:rgba(125,211,252,.17);
+  --ice:#38bdf8; --ice-soft:rgba(56,189,248,.16);
+  --grey-soft:rgba(148,176,220,.16);
+}
+html[data-sky="night"] body::before{background:linear-gradient(180deg,#030714 0%,#08142c 34%,#102042 68%,#182d56 100%) !important}
+html[data-sky="night"] #starCanvas,html[data-sky="night"] #heroStars{opacity:1}
+html[data-sky="night"] #jpPattern{opacity:.22;filter:invert(1)}
+html[data-sky="night"] .hero{background:#050b1c}
+html[data-sky="night"] .hero-sky-base{background:linear-gradient(180deg,#030714 0%,#081430 52%,#142852 100%)}
+html[data-sky="night"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;filter:brightness(.52) contrast(1.18) saturate(.80) hue-rotate(14deg)}
+html[data-sky="night"] .hero-slope{opacity:1;filter:brightness(.68) contrast(1.12) saturate(.88) hue-rotate(10deg)}
+html[data-sky="night"] .hero-sky{opacity:1;background:radial-gradient(circle at 38% 24%,rgba(196,228,255,.24) 0%,rgba(116,168,242,.08) 28%,transparent 56%)}
+html[data-sky="night"] .hero-skiers-wrap{filter:drop-shadow(-4px -2px 16px rgba(148,204,255,.24))}
+html[data-sky="night"] .hero-skiers{opacity:1;filter:brightness(.84) contrast(1.12)}
+html[data-sky="night"] .hero::after{background:linear-gradient(180deg,transparent,rgba(7,16,34,.92))}
+html[data-sky="night"] .sky-btn{background:rgba(16,32,64,.72);border-color:rgba(176,216,255,.45);color:#e6f2ff}
+html[data-sky="night"] .wx-banner{background:linear-gradient(135deg,rgba(18,34,66,.88) 0%,rgba(24,48,92,.84) 100%);border-color:rgba(168,214,244,.30)}
+html[data-sky="night"] .wx-switch{background:rgba(16,32,62,.88);border-color:rgba(168,204,255,.28);color:var(--ink-2)}
+html[data-sky="night"] .chip{background:rgba(18,30,56,.86);color:var(--ink);border-color:rgba(168,204,255,.22)}
+html[data-sky="night"] .chip[aria-pressed="true"]{background:#e2eeff;color:#081226;border-color:#e2eeff}
+html[data-sky="night"] .chip.spot{background:rgba(24,46,84,.72);border-color:rgba(125,211,252,.25);color:#bae6fd}
+html[data-sky="night"] .chip.spot[aria-pressed="true"]{background:#38bdf8;border-color:#38bdf8;color:#061224}
+html[data-sky="night"] .search-row input{background:rgba(14,24,46,.92);color:var(--ink);border-color:rgba(168,204,255,.26)}
+html[data-sky="night"] .day-gutter{background:rgba(16,30,56,.88);border-color:rgba(168,204,255,.26);color:var(--ink)}
+html[data-sky="night"] .day-gutter.is-today{background:#38bdf8;color:#061224;border-color:#38bdf8}
+html[data-sky="night"] .past-bar{background:rgba(16,30,56,.75);border-color:rgba(168,204,255,.24)}
+html[data-sky="night"] .p-node,html[data-sky="night"] .card{
+  --ink:#0b1f33; --ink-2:#1d3a54; --muted:#3e5c76;
+  --blue:#0e4c7a; --blue-soft:rgba(14,76,122,.13);
+  --ice:#0e7490; --ice-soft:rgba(14,116,144,.14);
+  --green:#0f5d3e; --green-soft:rgba(16,130,84,.15);
+  --amber:#8a4b00; --amber-soft:rgba(196,118,0,.16);
+  --red:#b91c24; --red-soft:rgba(196,43,43,.13);
+  --grey-soft:rgba(15,42,66,.10);
+  --line:rgba(14,54,84,.14); --line-strong:rgba(14,54,84,.24);
+  background:linear-gradient(165deg,rgba(226,246,249,.94) 0%,rgba(212,240,245,.90) 56%,rgba(200,235,242,.93) 100%);
+  color:var(--ink);
+  border-color:rgba(196,236,248,.62);
+}
+html[data-sky="night"] .card .btn,html[data-sky="night"] .p-node .btn{background:rgba(255,255,255,.88);color:#0b1f33}
+html[data-sky="night"] .card .btn.primary,html[data-sky="night"] .p-node .btn.primary{background:#0e4c7a;border-color:#0e4c7a;color:#fff}
+html[data-sky="night"] .card .btn.ice,html[data-sky="night"] .p-node .btn.ice{background:#0e7490;border-color:#0e7490;color:#fff}
+html[data-sky="night"] .bnav{background:rgba(12,22,42,.90);border-color:rgba(176,214,255,.28)}
+html[data-sky="night"] .bnav button,html[data-sky="night"] .bnav a{color:#cbdcf2}
+html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;color:#061224}
+
+.hidden{display:none !important}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:60;background:#10203a;color:#fff;padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:700;display:none}
+.toast.show{display:block}
+@media(max-width:480px){
+  .day-block{grid-template-columns:50px minmax(0,1fr);gap:6px}
+  .dg-md{font-size:12px}
+  .bnav{gap:2px;padding:4px}
+  .bnav button,.bnav a{padding:0 11px;font-size:11.5px;min-height:38px}
+  .sky-btn{padding:0 9px;font-size:11.5px;height:33px}
+  .wx-switch{padding:4px 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div id="jpPattern"></div>
+<canvas id="starCanvas"></canvas>
+<canvas id="ambientCanvas"></canvas>
+
+<div class="hero">
+  <div class="hero-sky-base"></div>
+  <canvas id="heroStars"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-slope"></div>
+  <div class="hero-sky"></div>
+  <div class="hero-skiers-wrap"><div class="hero-skiers"></div></div>
+  <div class="wrap">
+    <div class="hero-left">
+      <span class="trip-pill" id="tripPill">❄️ 2026/12/19 – 2027/01/10</span>
+      <h1>2027新年假期</h1>
+    </div>
+    <div class="hero-acts">
+      <button class="sky-btn" id="quickToolBtn" type="button" title="日幣速算・大字卡・設定">🧰</button>
+      <button class="sky-btn" id="skyBtn" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Top Weather Ticker -->
+<div class="wrap wx-strip">
+  <div class="wx-banner">
+    <button class="wx-main" id="wxOpenBtn" type="button">
+      <div class="wx-ico" id="wxIco"></div>
+      <div class="wx-copy">
+        <div class="wx-title" id="wxTitle">載入天氣中...</div>
+        <div class="wx-sub" id="wxSub">點擊查看各地 3 日天氣與斑尾雪況</div>
+      </div>
+    </button>
+    <button class="wx-switch" id="wxNextBtn" type="button">
+      <span id="wxCityLbl">切換</span>
+      <span class="wx-dots" id="wxDots"></span>
+    </button>
+  </div>
+</div>
+
+<header id="stickyHeader">
+  <div class="wrap">
+    <div class="chips" id="subChips"></div>
+    <div class="search-row hidden" id="searchRow">
+      <span class="s-ico">🔍</span>
+      <input type="search" id="searchInput" placeholder="搜尋地點、店名、關鍵字...">
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="appMain"></main>
+
+<!-- Streamlined 3-Tab Bottom Navigation (Passes Merged into Itinerary!) -->
+<nav class="bnav" aria-label="主導覽">
+  <button type="button" data-tab="map" aria-selected="true" id="navMap"></button>
+  <button type="button" data-tab="explore" aria-selected="false" id="navExplore"></button>
+  <a id="navCoupon" href="https://waynewcchen-cell.github.io/japan-coupons/" target="_blank" rel="noopener"></a>
+</nav>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <div class="vbar">
+    <b id="vTitle">詳情</b>
+    <button class="btn" id="vClose" type="button">關閉 ✕</button>
+  </div>
+  <div class="vscroll"><div class="vbox" id="vBody"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.TRIP_DATA;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Enlarged, Crisp, No-Background Bespoke SVG Icons (22–24px) */
+  const icoS = (p, sz = 23, sw = 2.1) => `<svg class="ico-svg" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const icoF = (p, sz = 23) => `<svg class="ico-svg" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
+
+  const ICONS = {
+    /* Solid crisp airplane (inspired by original itinerary infographic) */
+    plane: icoF(`<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>`, 23),
+    /* Streamlined Shinkansen Bullet Train side-profile! */
+    shinkansen: icoS(`<path d="M2 16h19.5c.8 0 1.3-.7 1-1.4-1.2-3.2-4.8-6.6-10.5-6.6H2v8Z" fill="currentColor" fill-opacity=".14"/><path d="M13 8.3l4.6 3.7H21"/><path d="M2 12h8M5 12v4M9 12v4M2 19h20"/>`, 24, 2.1),
+    /* Airport Bus */
+    bus: icoS(`<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M7 17v3M17 17v3M7.5 14h.01M16.5 14h.01M7 7h10"/>`, 22, 2.2),
+    /* Car / Pickup / Uber */
+    car: icoS(`<path d="M5 17h14v-5l-2-5H7l-2 5v5Z"/><path d="M5 12h14M7.5 17v2M16.5 17v2M7.5 14.5h.01M16.5 14.5h.01"/>`, 22, 2.1),
+    /* Crisp House / Lodge (inspired by original green hotel icon) */
+    hotel: icoF(`<path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3L12 3z"/>`, 22),
+    /* Fork & Knife */
+    dining: icoS(`<path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3M18 3v18M18 3c-2.2 0-3.5 2-3.5 5v4h3.5"/>`, 22, 2.2),
+    /* Hospital Cross Emblem */
+    hospital: icoS(`<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10" stroke-width="2.8"/>`, 22, 2.1),
+    /* Government / Household Registration Pillared Building */
+    gov: icoS(`<path d="M3 10h18L12 3 3 10Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 18h18M2 21h20"/>`, 22, 2.0),
+    /* Court Scales of Justice for Notary */
+    scales: icoS(`<path d="M12 3v18M5 7h14M8 21h8"/><path d="m5 7-3 7h6l-3-7Z"/><path d="m19 7-3 7h6l-3-7Z"/>`, 22, 2.0),
+    /* Driver's License / DMV Card */
+    license: icoS(`<rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M5.5 15.5c.6-1.2 1.6-1.8 2.5-1.8s1.9.6 2.5 1.8M14 9.5h5M14 13h4"/>`, 22, 2.0),
+    /* Tooth Icon for Dentist */
+    tooth: icoS(`<path d="M7 4c-2.2 0-4 1.8-4 4.2 0 2.5 1.2 4.6 1.8 7.3.4 1.8 1 4.5 2.4 4.5 1.1 0 1.6-1.6 2.2-3.5.4-1.2.9-1.8 1.6-1.8h2c.7 0 1.2.6 1.6 1.8.6 1.9 1.1 3.5 2.2 3.5 1.4 0 2-2.7 2.4-4.5.6-2.7 1.8-4.8 1.8-7.3C21 5.8 19.2 4 17 4c-1.5 0-2.6.7-3.5 1.4-.9.7-2.1.7-3 0C9.6 4.7 8.5 4 7 4Z"/>`, 22, 2.0),
+    /* Clinking Glasses / Gathering Dinner */
+    party: icoS(`<path d="M8 22h8M12 15v7M6 3h12l-1.5 7.5A4.5 4.5 0 0 1 12 15a4.5 4.5 0 0 1-4.5-4.5L6 3Z"/><path d="M9 7h6"/>`, 22, 2.1),
+    /* Warm Home Visit / Guest */
+    visit: icoS(`<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z"/><path d="M6 2v3M10 2v3M14 2v3"/>`, 22, 2.0),
+    /* Family Gathering */
+    family: icoS(`<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21 20v-1.5a3.5 3.5 0 0 0-3-3.4"/>`, 22, 2.1),
+    /* Parcel Box for Kuroneko */
+    box: icoS(`<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>`, 22, 2.0),
+    /* Ski / Mountain */
+    ski: icoS(`<path d="m3 20 7-13 4.5 7 3-4.5L21 20H3Z"/><path d="m8 11 2 1.5 2.5-1.5"/>`, 23, 2.1)
+  };
+
+  const UI = {
+    pin: icoS(`<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>`, 13, 2),
+    phone: icoS(`<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>`, 13, 2),
+    qr: icoS(`<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>`, 13, 2),
+    chev: icoS(`<polyline points="6 9 12 15 18 9"/>`, 16, 2.2),
+    snow: icoS(`<path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/>`, 16, 2),
+    dawn: icoS(`<path d="M12 2v3M4.93 10.93l2.12 2.12M2 18h20M19.07 10.93l-2.12 2.12M16 18a4 4 0 0 0-8 0"/>`, 14, 2),
+    day: icoS(`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>`, 14, 2),
+    dusk: icoS(`<path d="M12 10V4M4.93 10.93l1.41 1.41M2 18h20M19.07 10.93l-1.41 1.41M16 18a4 4 0 0 0-8 0"/>`, 14, 2),
+    night: icoS(`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`, 14, 2),
+    map: icoS(`<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>`, 15, 2),
+    ticket: icoS(`<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>`, 15, 2),
+    diningSm: icoS(`<path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3M18 3v18M18 3c-2.2 0-3.5 2-3.5 5v4h3.5"/>`, 15, 2)
+  };
+
+  const TYPE_COLOR = {
+    flight: "var(--ic-flight)",
+    transfer: "var(--ic-trans)",
+    stay: "var(--ic-stay)",
+    dining: "var(--ic-dine)",
+    ski: "var(--ic-ski)",
+    family: "var(--ic-fam)",
+    medical: "var(--ic-med)",
+    civic: "var(--ic-civic)",
+    option: "var(--ic-opt)"
+  };
+
+  /* Brand Logos (including Streamlined Shinkansen E7 Bullet Train!) */
+  const BRAND_SVG = {
+    eva: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/><path d="M13 9l8 5v2l-8-2.5V9z" fill="#fb923c" opacity=".85"/></svg>`,
+    willer: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 7l4 10 5-7 5 7 4-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    jr: `<svg width="28" height="28" viewBox="0 0 28 24" fill="none"><path d="M2 16h22.5c1 0 1.6-.9 1.2-1.8C24.2 10.6 20 6.8 13.2 6.8H2V16Z" fill="#fff"/><path d="M2 12.2h18.5" stroke="#0284c7" stroke-width="2"/><path d="M2 14.3h22" stroke="#eab308" stroke-width="1.4"/><path d="M14.5 7.4l4.8 3.6h4.2" stroke="#0c4a6e" stroke-width="1.8" stroke-linecap="round"/><path d="M2 19h24" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    mimaru: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#fff" stroke-width="2"/><path d="M8 16V9l4 4 4-4v7" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    snowsports: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 19L10 6l4 7 3-4 4 10H3z" fill="#fff"/><path d="M10 6l2.2 4-2.2 1-2.2-1L10 6z" fill="#fecaca"/></svg>`
+  };
+
+  const state = {
+    tab: location.hash === "#explore" ? "explore" : "map",
+    region: "all",
+    passesOnly: false,
+    showPast: false,
+    showOpt: true,
+    selectedEvId: null,
+    openCards: new Set(),
+    exploreKey: "all",
+    search: "",
+    simDate: localStorage.getItem("trip_sim_date") || "",
+    sky: localStorage.getItem("trip_sky") || "auto",
+    calm: localStorage.getItem("trip_calm") === "1",
+    wxIdx: 0,
+    wx: JSON.parse(localStorage.getItem("trip_wx_cache") || "{}"),
+    fx: JSON.parse(localStorage.getItem("trip_fx_cache") || '{"TWD":0.212,"SGD":0.0088,"ts":0}')
+  };
+
+  if (state.calm) document.body.classList.add("calm");
+
+  $("#navMap").innerHTML = `${UI.map}<span>行程</span>`;
+  $("#navExplore").innerHTML = `${UI.diningSm}<span>探索</span>`;
+  $("#navCoupon").innerHTML = `${UI.qr}<span>優惠券</span>`;
+  $("#navCoupon").href = D.meta.couponUrl;
+  $$(".bnav button[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
+
+  function getTodayStr() {
+    if (state.simDate) return state.simDate;
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+  }
+
+  function showToast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+  window.__copy = (txt) => navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast("已複製：" + txt));
+  function mapLink(q) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`; }
+
+  /* 4-Mode Sky Engine */
+  function drawStars() {
+    [["starCanvas", 75], ["heroStars", 36]].forEach(([id, cnt]) => {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = c.clientWidth * dpr;
+      c.height = c.clientHeight * dpr;
+      const ctx = c.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, c.clientWidth, c.clientHeight);
+      for (let i = 0; i < cnt; i++) {
+        const x = Math.random() * c.clientWidth;
+        const y = Math.random() * c.clientHeight * 0.72;
+        const r = Math.random() * 1.3 + 0.4;
+        ctx.fillStyle = `rgba(225,240,255,${0.35 + Math.random() * 0.6})`;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+  }
+
+  function resolveSky() {
+    if (state.sky !== "auto") return state.sky;
+    const h = new Date().getHours();
+    if (h >= 5 && h < 7) return "dawn";
+    if (h >= 7 && h < 16) return "day";
+    if (h >= 16 && h < 19) return "dusk";
+    return "night";
+  }
+
+  const SKY_META = {
+    dawn:  { lbl: "晨曦", icon: UI.dawn,  meta: "#f5e4e1" },
+    day:   { lbl: "晴雪日", icon: UI.day, meta: "#d8e8f6" },
+    dusk:  { lbl: "黃昏", icon: UI.dusk,  meta: "#e8cfc0" },
+    night: { lbl: "星夜", icon: UI.night, meta: "#071022" }
+  };
+
+  function applySky() {
+    const eff = resolveSky();
+    document.documentElement.setAttribute("data-sky", eff);
+    const m = SKY_META[eff];
+    $("#themeColorMeta").content = m.meta;
+    $("#skyBtn").innerHTML = `${m.icon}<span>${m.lbl}</span><span class="sky-dot">${state.sky === "auto" ? "自動" : "手動"}</span>`;
+    if (eff === "night") drawStars();
+  }
+  applySky();
+  $("#skyBtn").onclick = () => {
+    const order = ["auto", "dawn", "day", "dusk", "night"];
+    state.sky = order[(order.indexOf(state.sky) + 1) % order.length];
+    localStorage.setItem("trip_sky", state.sky);
+    applySky();
+  };
+
+  /* Quick Tools Modal (replaces the sparse Tools tab!) */
+  $("#quickToolBtn").onclick = () => {
+    $("#vTitle").textContent = "🧰 隨行工具與設定";
+    $("#vBody").innerHTML = `
+      <div style="margin-bottom:16px">
+        <div style="font-weight:800;font-size:14.5px">💱 日幣即時換算（JPY）</div>
+        <div class="fx-row">
+          <input type="number" id="mFxIn" value="10000" min="0" step="100">
+          <div id="mFxOut" style="font-size:14px;font-weight:800;color:var(--blue)"></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">1 JPY ≈ ${state.fx.TWD.toFixed(3)} TWD ｜ ${state.fx.SGD.toFixed(4)} SGD</div>
+      </div>
+      <div style="margin-bottom:16px;padding-top:12px;border-top:1px solid var(--line)">
+        <div style="font-weight:800;font-size:14.5px">🗣️ 中・日・英大字卡（司機／飯店／站務）& 入境卡</div>
+        <div class="btn-row">
+          <button class="btn ice" type="button" onclick="window.__openTaxi('stay-mimaru')">🏨 MIMARU 池袋</button>
+          <button class="btn ice" type="button" onclick="window.__openTaxi('stay-ski')">⛷️ Japan Snowsports</button>
+          <button class="btn ice" type="button" onclick="window.__openTaxi('shinkansen-559')">🚄 新幹線去程</button>
+          <button class="btn ice" type="button" onclick="window.__openTaxi('shinkansen-560')">🚄 新幹線回程</button>
+          <a class="btn amber" href="https://vjw-lp.digital.go.jp/zh-hant/" target="_blank" rel="noopener">🇯🇵 Visit Japan Web</a>
+          <a class="btn amber" href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">🇸🇬 SG Arrival Card</a>
+        </div>
+      </div>
+      <div style="padding-top:12px;border-top:1px solid var(--line)">
+        <div style="font-weight:800;font-size:14.5px">📅 預覽指定日期 & 動態省電</div>
+        <div style="margin-top:8px">
+          <select id="mSimSel" style="width:100%;font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line-strong)">
+            <option value="">實際系統時間</option>
+            <option value="2026-12-18">12/18（出發前一天）</option>
+            <option value="2026-12-19">12/19（BR226 回台）</option>
+            <option value="2026-12-22">12/22（高雄辦事＋火鍋）</option>
+            <option value="2026-12-23">12/23（Tammy 高鐵回竹北）</option>
+            <option value="2026-12-30">12/30（飛東京＋WILLER）</option>
+            <option value="2027-01-03">01/03（新幹線→斑尾）</option>
+            <option value="2027-01-08">01/08（返台）</option>
+            <option value="2027-01-10">01/10（回新加坡）</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="mCalmBtn" type="button">${state.calm ? "✨ 恢復動態背景" : "🌿 開啟極簡省電（暫停飄雪動畫）"}</button>
+        </div>
+      </div>`;
+    $("#viewer").classList.add("open");
+    const fxIn = $("#mFxIn");
+    const updFx = () => {
+      const v = Number(fxIn.value || 0);
+      $("#mFxOut").textContent = `≈ NT$ ${Math.round(v * state.fx.TWD).toLocaleString()} ｜ S$ ${(v * state.fx.SGD).toFixed(1)}`;
+    };
+    updFx(); fxIn.oninput = updFx;
+    $("#mSimSel").value = state.simDate;
+    $("#mSimSel").onchange = (e) => { state.simDate = e.target.value; localStorage.setItem("trip_sim_date", state.simDate); render(); showToast("已切換預覽日期"); };
+    $("#mCalmBtn").onclick = () => {
+      state.calm = !state.calm;
+      localStorage.setItem("trip_calm", state.calm ? "1" : "0");
+      document.body.classList.toggle("calm", state.calm);
+      $("#mCalmBtn").textContent = state.calm ? "✨ 恢復動態背景" : "🌿 開啟極簡省電（暫停飄雪動畫）";
+    };
+  };
+
+  /* Ambient Canvas */
+  const amb = { ctx: null, w: 0, h: 0, pts: [] };
+  function initAmbient() {
+    const c = $("#ambientCanvas");
+    if (!c) return;
+    amb.w = c.width = window.innerWidth;
+    amb.h = c.height = window.innerHeight;
+    amb.ctx = c.getContext("2d");
+    amb.pts = Array.from({ length: 34 }, () => ({
+      x: Math.random() * amb.w, y: Math.random() * amb.h,
+      r: Math.random() * 2.4 + 1.1, vx: (Math.random() - 0.5) * 0.4,
+      vy: Math.random() * 0.55 + 0.25, a: Math.random() * 0.45 + 0.2
+    }));
+  }
+  function tickAmbient() {
+    if (!state.calm && amb.ctx) {
+      const ctx = amb.ctx;
+      ctx.clearRect(0, 0, amb.w, amb.h);
+      const isNight = document.documentElement.getAttribute("data-sky") === "night";
+      if (state.tab === "map") {
+        amb.pts.forEach((p) => {
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.22; p.y += p.vy;
+          if (p.y > amb.h) { p.y = -6; p.x = Math.random() * amb.w; }
+          if (p.x > amb.w) p.x = 0; if (p.x < 0) p.x = amb.w;
+          ctx.fillStyle = isNight ? `rgba(215,238,255,${p.a})` : `rgba(255,255,255,${p.a + 0.25})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (state.tab === "explore") {
+        amb.pts.slice(0, 16).forEach((p) => {
+          p.y -= p.vy * 0.25; p.x += p.vx * 0.4;
+          if (p.y < -20) { p.y = amb.h + 20; p.x = Math.random() * amb.w; }
+          ctx.fillStyle = isNight ? `rgba(251,191,36,${p.a * 0.22})` : `rgba(234,138,56,${p.a * 0.16})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5.2, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+    }
+    requestAnimationFrame(tickAmbient);
+  }
+  initAmbient();
+  window.addEventListener("resize", initAmbient);
+  requestAnimationFrame(tickAmbient);
+
+  /* Weather */
+  function wmoText(c) {
+    if (c === 0) return "晴朗"; if (c <= 3) return "多雲"; if (c <= 48) return "有霧";
+    if (c <= 67) return "有雨"; if (c <= 77 || c === 85 || c === 86) return "降雪"; return "陣雨";
+  }
+  function renderWxBanner() {
+    const c = D.cities[state.wxIdx % D.cities.length];
+    const w = state.wx[c.id];
+    $("#wxIco").className = "wx-ico" + (c.snow ? " snow" : "");
+    $("#wxIco").innerHTML = c.snow ? UI.snow : UI.day;
+    $("#wxCityLbl").textContent = c.name;
+    $("#wxDots").innerHTML = D.cities.map((_, i) => `<i class="${i === state.wxIdx ? "on" : ""}"></i>`).join("");
+    if (w) {
+      $("#wxTitle").innerHTML = `<span>${c.name} ${w.temp}°C</span><span class="wx-tag">${wmoText(w.code)}${c.snow ? ` · ❄️ ${w.snow}cm` : ""}</span>`;
+      $("#wxSub").textContent = `今日 ${w.lo}°–${w.hi}°C · 點擊看 3 日預報`;
+    } else $("#wxTitle").textContent = `${c.name} 天氣載入中...`;
+  }
+  async function refreshWeather() {
+    const today = getTodayStr();
+    state.wxIdx = today <= "2026-12-20" ? 0 : today <= "2026-12-23" ? 1 : today <= "2026-12-29" ? 0 : today <= "2027-01-02" ? 2 : 3;
+    renderWxBanner();
+    try {
+      const res = await Promise.all(D.cities.map(async (c) => {
+        const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&timezone=auto&forecast_days=3`;
+        const j = await (await fetch(u)).json();
+        return [c.id, {
+          temp: Math.round(j.current.temperature_2m), code: j.current.weather_code,
+          hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]),
+          snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[0] : 0,
+          days: j.daily.time.map((dt, idx) => ({ dt: dt.slice(5).replace("-", "/"), hi: Math.round(j.daily.temperature_2m_max[idx]), lo: Math.round(j.daily.temperature_2m_min[idx]), snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[idx] : 0, code: j.daily.weather_code[idx] }))
+        }];
+      }));
+      state.wx = Object.fromEntries(res);
+      localStorage.setItem("trip_wx_cache", JSON.stringify(state.wx));
+      renderWxBanner();
+    } catch (_) {}
+  }
+  $("#wxNextBtn").onclick = () => { state.wxIdx = (state.wxIdx + 1) % D.cities.length; renderWxBanner(); };
+  $("#wxOpenBtn").onclick = () => {
+    $("#vTitle").textContent = "各地 3 日天氣與雪況";
+    let html = "";
+    D.cities.forEach((c) => {
+      const w = state.wx[c.id];
+      html += `<div style="margin-bottom:14px"><div style="font-weight:800;font-size:14.5px;margin-bottom:6px">${c.name} ${w ? `（目前 ${w.temp}°C）` : ""}</div>`;
+      if (w && w.days) {
+        html += `<div class="wx-days">` + w.days.map((d) => `<div class="wx-day"><div style="font-size:11.5px;font-weight:800;color:var(--muted)">${d.dt}</div><div style="font-size:13px;font-weight:900;margin:3px 0">${d.lo}°–${d.hi}°C</div><div style="font-size:11px;color:var(--blue);font-weight:700">${wmoText(d.code)}${c.snow ? ` ❄️${d.snow}cm` : ""}</div></div>`).join("") + `</div>`;
+      }
+      html += `</div>`;
+    });
+    $("#vBody").innerHTML = html;
+    $("#viewer").classList.add("open");
+  };
+
+  async function refreshFx() {
+    if (Date.now() - (state.fx.ts || 0) < 6 * 3600 * 1000) return;
+    try {
+      const j = await (await fetch("https://open.er-api.com/v6/latest/JPY")).json();
+      if (j && j.rates) {
+        state.fx = { TWD: j.rates.TWD, SGD: j.rates.SGD, ts: Date.now() };
+        localStorage.setItem("trip_fx_cache", JSON.stringify(state.fx));
+      }
+    } catch (_) {}
+  }
+
+  /* Interactions */
+  window.__selectEv = (id) => {
+    state.selectedEvId = id;
+    if (window.innerWidth < 860) {
+      if (state.openCards.has(id)) state.openCards.delete(id);
+      else state.openCards.add(id);
+    }
+    renderMap();
+  };
+
+  window.__toggleCard = (id) => {
+    if (state.openCards.has(id)) state.openCards.delete(id);
+    else state.openCards.add(id);
+    const el = document.querySelector(`[data-cid="${id}"]`);
+    if (el) el.classList.toggle("is-open", state.openCards.has(id));
+  };
+
+  window.__openPass = (passId, ev) => {
+    if (ev) ev.stopPropagation();
+    const p = D.passes.find((x) => x.id === passId);
+    if (!p) return;
+    $("#vTitle").textContent = `${p.brandName} · ${p.title}`;
+    let html = `<div style="font-weight:900;font-size:17px;margin-bottom:3px">${p.title}</div>
+      <div style="color:var(--muted);font-size:13px;margin-bottom:10px">${p.subtitle}</div>`;
+    if (p.qrImage) {
+      html += `<div class="det-tips warn" style="margin-bottom:10px">☀️ 請把螢幕亮度調至最大，再向乘務員出示 QR Code</div><img src="${p.qrImage}" alt="乘車QR">`;
+    }
+    if (p.details) {
+      html += `<div style="margin-top:12px;display:grid;gap:7px">` + p.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:5px"><div style="font-size:11.5px;color:var(--muted)">${k}</div><div style="font-weight:700;font-size:13.5px">${v}</div></div>`).join("") + `</div>`;
+    }
+    if (p.bigCard) {
+      html += `<div class="btn-row"><button class="btn ice" type="button" onclick="window.__openTaxi('${p.id}')">🗣️ 中日英大字卡</button><button class="btn" type="button" onclick="window.__copy('${p.bigCard.jpAddress}')">📋 複製日文資訊</button></div>`;
+    }
+    if (p.links) {
+      html += `<div class="btn-row">` + p.links.map((l) => `<a class="btn primary" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") + `</div>`;
+    }
+    $("#vBody").innerHTML = html;
+    $("#viewer").classList.add("open");
+  };
+
+  window.__openTaxi = (passId, ev) => {
+    if (ev) ev.stopPropagation();
+    const p = D.passes.find((x) => x.id === passId);
+    if (!p || !p.bigCard) return;
+    const b = p.bigCard;
+    $("#vTitle").textContent = b.role;
+    $("#vBody").innerHTML = `<div class="triling-card">
+      <div class="triling-role">${b.role}</div>
+      <div class="triling-prompts">
+        <div><b>🇯🇵</b> ${b.jpPrompt}</div>
+        <div><b>🇹🇼</b> ${b.zhPrompt}</div>
+        <div><b>🇬🇧</b> ${b.enPrompt}</div>
+      </div>
+      <div class="triling-main">${b.mainName}</div>
+      <div class="triling-jp">${b.jpAddress}</div>
+      <div class="triling-en">${b.enAddress}</div>
+      <div class="triling-tel">${b.tel}</div>
+      ${b.refLine ? `<div class="triling-ref">${b.refLine}</div>` : ""}
+      <div class="btn-row" style="justify-content:center;margin-top:14px">
+        <button class="btn primary" type="button" onclick="window.__copy('${b.jpAddress}')">📋 複製日文地址／車次</button>
+      </div></div>`;
+    $("#viewer").classList.add("open");
+  };
+  $("#vClose").onclick = () => $("#viewer").classList.remove("open");
+
+  function updateHeroPill() {
+    const today = getTodayStr();
+    if (today < "2026-12-19") {
+      const diff = Math.ceil((new Date("2026-12-19T00:00:00") - new Date(today + "T00:00:00")) / 86400000);
+      $("#tripPill").textContent = `✈️ 倒數 ${diff} 天出發 · 12/19–1/10`;
+    } else if (today <= "2026-12-29") {
+      $("#tripPill").textContent = `🇹🇼 台灣段 · ${Number(today.slice(5,7))}/${Number(today.slice(8,10))}`;
+    } else if (today <= "2027-01-02") {
+      $("#tripPill").textContent = `🗼 東京段 · ${Number(today.slice(5,7))}/${Number(today.slice(8,10))}`;
+    } else if (today <= "2027-01-08") {
+      $("#tripPill").textContent = `⛷️ 斑尾滑雪段 · ${Number(today.slice(5,7))}/${Number(today.slice(8,10))}`;
+    } else {
+      $("#tripPill").textContent = `✈️ 2026/12/19 – 2027/01/10`;
+    }
+  }
+
+  /* 1. Unified One-Page Visual Trip Map (with Seamless Scenic Passes Merged In!) */
+  function renderMap() {
+    const today = getTodayStr();
+    let items = D.timeline.filter((e) => state.region === "all" || e.region === state.region);
+    if (state.passesOnly) items = items.filter((e) => !!e.passId);
+    if (!state.showOpt) items = items.filter((e) => e.status === "confirmed");
+
+    const pastDates = new Set(items.filter((e) => e.date < today).map((e) => e.date));
+    const visible = state.showPast ? items : items.filter((e) => e.date >= today);
+
+    if (!state.selectedEvId || !visible.some((x) => x.id === state.selectedEvId)) {
+      state.selectedEvId = visible.length ? visible[0].id : null;
+    }
+
+    const byDate = {};
+    visible.forEach((e) => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+    const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+    let leftHtml = "";
+    if (pastDates.size > 0) {
+      leftHtml += `<div class="past-bar" id="togglePastBtn"><span>${state.showPast ? "📁 隱藏已結束行程" : `📁 顯示已結束行程（${pastDates.size} 天）`}</span><span>${state.showPast ? "收合 ▴" : "展開 ▾"}</span></div>`;
+    }
+
+    Object.keys(byDate).sort().forEach((dt) => {
+      const dObj = new Date(dt + "T12:00:00");
+      const isToday = dt === today;
+      leftHtml += `<div class="day-block">
+        <div class="day-gutter ${isToday ? "is-today" : ""}">
+          <div class="dg-md tnum">${Number(dt.slice(5, 7))}/${Number(dt.slice(8, 10))}</div>
+          <div class="dg-wk">${weekdays[dObj.getDay()]}</div>
+          ${isToday ? `<span class="dg-tag">TODAY</span>` : ""}
+        </div>
+        <div class="puzzle-stack">`;
+
+      byDate[dt].forEach((ev) => {
+        const ic = ICONS[ev.icon] || ICONS.plane;
+        const col = TYPE_COLOR[ev.type] || "var(--blue)";
+        const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
+        const scenicImg = (pass && pass.bgImg) || ev.sceneImg || "";
+        const rowBanner = ev.rowImg || (pass && pass.rowImg) || scenicImg;
+        const isRowCrop = !!(ev.rowImg || (pass && pass.rowImg));
+        const isContain = ev.sceneFit === "contain";
+        const isOpen = state.openCards.has(ev.id);
+        const isActive = state.selectedEvId === ev.id;
+        const isOpt = ev.status === "optional";
+        const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 60%" : pass && pass.brand === "jr" ? "center 68%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
+        const scenicAttr = rowBanner ? `style="background-image:url(${rowBanner});${isContain || isRowCrop ? "" : `background-position:${bgPos}`}"` : "";
+
+        leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isRowCrop ? "is-row-crop" : isContain ? "is-contain-bg" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-type="${ev.type}" ${scenicAttr} onclick="window.__selectEv('${ev.id}')">
+          <div class="p-hd">
+            <div class="c-ico-clean" style="color:${col}">${ic}</div>
+            <div class="c-main">
+              <div class="c-top">
+                ${ev.time ? `<span class="c-time tnum">${ev.time}</span>` : ""}
+                <span class="c-title">${ev.title}</span>
+              </div>
+              <div class="c-pills">
+                ${ev.seatPill ? `<span class="mpill blue tnum">💺 ${ev.seatPill}</span>` : ""}
+                ${ev.type === "flight" ? `<span class="mpill green">🧳 銀卡3件 / 2件</span>` : ""}
+                ${ev.entryUrl ? `<span class="mpill amber">🛂 需填入境卡</span>` : ""}
+                ${ev.passId === "bus-willer" ? `<span class="mpill ice">QR 乘車碼</span>` : ""}
+                ${ev.passId && ev.passId.startsWith("shinkansen") ? `<span class="mpill amber">需綁IC卡</span>` : ""}
+              </div>
+            </div>
+            <span class="chev">${UI.chev}</span>
+          </div>
+          <div class="p-det" onclick="event.stopPropagation()">
+            <div class="${scenicImg ? "p-det-glass" : ""}">
+              ${scenicImg ? `<div class="mob-photo ${isContain ? "is-contain" : ""}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain ? "" : `object-position:${bgPos}`}" loading="lazy"></div>` : ""}
+              ${ev.location ? `<div class="det-loc">${UI.pin}<span>${ev.location}</span></div>` : ""}
+              ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
+              ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
+              ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR">` : ""}
+              <div class="btn-row">
+                ${ev.entryUrl ? `<a class="btn amber" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
+                ${pass && pass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${pass.id}', event)">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
+                ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
+                ${ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>地圖</span></a>` : ""}
+                ${ev.phone ? `<a class="btn" href="tel:${ev.phone}">${UI.phone}<span>${ev.phone}</span></a>` : ""}
+                ${pass && pass.links ? pass.links.map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+              </div>
+            </div>
+          </div>
+        </div>`;
+      });
+      leftHtml += `</div></div>`;
+    });
+
+    const sel = visible.find((x) => x.id === state.selectedEvId);
+    const selPass = sel && sel.passId ? D.passes.find((p) => p.id === sel.passId) : null;
+    const selImg = (selPass && selPass.bgImg) || (sel && sel.sceneImg) || "";
+    const selContain = !!(sel && sel.sceneFit === "contain");
+    const selPos = (sel && sel.scenePos) || (selPass && selPass.bgPos) || "center";
+    let rightHtml = "";
+    if (sel) {
+      const ic = ICONS[sel.icon] || ICONS.plane;
+      const col = TYPE_COLOR[sel.type] || "var(--blue)";
+      const logoHtml = selPass ? (selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : (BRAND_SVG[selPass.brand] || "")) : "";
+      rightHtml += `<div class="card">
+        ${selImg ? `<div class="insp-photo ${selContain ? "is-contain" : ""}">
+          <img src="${selImg}" alt="${sel.title}" style="${selContain ? "" : `object-position:${selPos}`}">
+          <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
+          ${logoHtml ? `<div class="insp-logo">${logoHtml}</div>` : ""}
+        </div>` : ""}
+        <div class="insp-body-clean">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <div class="c-ico-clean" style="color:${col}">${ic}</div>
+            <div style="min-width:0">
+              ${!selImg ? `<div style="font-size:12px;font-weight:800;color:var(--blue)">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</div>` : ""}
+              <div style="font-size:15.5px;font-weight:900">${sel.title}</div>
+            </div>
+          </div>
+          ${sel.location ? `<div class="det-loc">${UI.pin}<span>${sel.location}</span></div>` : ""}
+          ${selPass && selPass.details ? `<div style="margin-top:8px;display:grid;gap:5px;font-size:12.5px">${selPass.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:4px"><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
+          ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
+          ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
+          <div class="btn-row">
+            ${sel.entryUrl ? `<a class="btn amber" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
+            ${selPass && selPass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${selPass.id}')">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
+            ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}')">🗣️ 中日英大字卡</button>` : ""}
+            ${sel.mapQuery ? `<a class="btn" href="${mapLink(sel.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>` : ""}
+            ${sel.phone ? `<a class="btn" href="tel:${sel.phone}">${UI.phone}<span>${sel.phone}</span></a>` : ""}
+            ${selPass && selPass.links ? selPass.links.map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    rightHtml += `<div class="card" style="padding:13px 15px">
+      <div style="font-weight:800;font-size:13.5px">💱 日幣速算 & 中日英大字卡</div>
+      <div class="fx-row">
+        <input type="number" id="deskFxIn" value="10000" min="0" step="100">
+        <div id="deskFxOut" style="font-size:13px;font-weight:800;color:var(--blue)"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn ice" type="button" onclick="window.__openTaxi('stay-mimaru')">🏨 MIMARU</button>
+        <button class="btn ice" type="button" onclick="window.__openTaxi('stay-ski')">⛷️ 雪場</button>
+        <button class="btn ice" type="button" onclick="window.__openTaxi('shinkansen-559')">🚄 新幹線</button>
+        <a class="btn primary" href="${D.meta.couponUrl}" target="_blank" rel="noopener">🎟️ 優惠券 ↗</a>
+      </div>
+    </div>`;
+
+    $("#appMain").innerHTML = `<div class="map-layout">
+      <div>${leftHtml || `<div class="card" style="padding:18px;text-align:center">目前沒有符合篩選的行程</div>`}</div>
+      <aside class="desk-inspector">${rightHtml}</aside>
+    </div>`;
+
+    const pb = $("#togglePastBtn");
+    if (pb) pb.onclick = () => { state.showPast = !state.showPast; render(); };
+    const dfx = $("#deskFxIn");
+    if (dfx) {
+      const upd = () => {
+        const v = Number(dfx.value || 0);
+        $("#deskFxOut").textContent = `≈ NT$ ${Math.round(v * state.fx.TWD).toLocaleString()} ｜ S$ ${(v * state.fx.SGD).toFixed(1)}`;
+      };
+      upd(); dfx.oninput = upd;
+    }
+  }
+
+  /* 2. Chronological Apple-Wallet Branded Passes */
+  function renderPasses() {
+    const items = D.passes.filter((p) => state.passCat === "all" || p.category === state.passCat);
+    let html = `<div class="card" style="margin-top:10px;padding:11px 14px">
+      <div style="font-weight:800;font-size:13.5px;margin-bottom:5px">👨‍👩‍👦 旅客與長榮託運行李（點代號複製）</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${D.meta.travelers.map((t) => `<span class="mpill blue" onclick="window.__copy('${t.ref}')" style="cursor:pointer"><b>${t.name}</b> · ${t.ref} · ${t.bags}</span>`).join("")}</div>
+    </div><div class="pass-timeline">`;
+
+    items.forEach((p) => {
+      const cid = "p_" + p.id;
+      const isOpen = state.openCards.has(cid);
+      const logoHtml = p.logoImg ? `<img src="${p.logoImg}" alt="${p.brandName}">` : (BRAND_SVG[p.brand] || UI.ticket);
+      html += `<div class="pass-wrap ${isOpen ? "is-open" : ""}" data-cid="${cid}">
+        <span class="pass-dot"></span>
+        <div class="card">
+          <div class="brand-hd" style="background-image:url(${p.bgImg || "img/pass-madarao.jpg"})" onclick="window.__toggleCard('${cid}')">
+            <div class="brand-left">
+              <div class="brand-logo">${logoHtml}</div>
+              <div style="min-width:0">
+                <div style="font-size:11px;font-weight:800;opacity:.92;letter-spacing:.04em;text-shadow:0 1px 4px rgba(0,0,0,.6)">${p.step} · ${p.dateLabel} · ${p.brandName}</div>
+                <div style="font-size:15.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.65)">${p.title}</div>
+              </div>
+            </div>
+            <span class="mpill" style="position:relative;z-index:1;background:rgba(15,28,48,.66);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);color:#fff">${p.badge}</span>
+          </div>
+          <div class="pass-body">
+            <div class="pass-gallery"><img src="${p.bgImg || "img/pass-madarao.jpg"}" alt="${p.title}" loading="lazy"></div>
+            <div class="pass-content">
+              <div style="font-size:13.5px;font-weight:800">${p.summary}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">${p.subtitle}</div>
+              ${p.qrImage ? `<img class="pass-qr-thumb" src="${p.qrImage}" alt="QR">` : ""}
+              <div class="btn-row">
+                <button class="btn primary" type="button" onclick="window.__openPass('${p.id}', event)">${UI.qr}<span>全螢幕詳情／亮碼</span></button>
+                ${p.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${p.id}', event)">🗣️ 中日英大字卡</button>` : ""}
+                ${(p.links || []).map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+    $("#appMain").innerHTML = html;
+  }
+
+  /* 3. Explore Tab with Interactive Tokyo Leaflet Map */
+  let tMap = null;
+  let tMarkers = {};
+
+  function getFilteredExplore() {
+    const q = state.search.trim().toLowerCase();
+    return D.explore.filter((x) => {
+      if (state.exploreKey !== "all") {
+        const k = state.exploreKey;
+        if (["yakiniku", "sushi", "teamlab"].includes(k)) { if (x.cat !== k) return false; }
+        else if (!(x.tags || []).includes(k)) return false;
+      }
+      if (q && !(x.name + x.desc + x.address + (x.award || "") + (x.areaLabel || "")).toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  window.__focusExplore = (id) => {
+    window.__toggleCard("x_" + id);
+    if (tMap && tMarkers[id]) {
+      const m = tMarkers[id];
+      tMap.setView(m.getLatLng(), 14, { animate: true });
+      m.openPopup();
+    }
+  };
+
+  function renderExplore() {
+    const items = getFilteredExplore();
+    let listHtml = `<div class="det-tips warn" style="margin-bottom:8px">⚠️ 12/30–1/3 年末年始多有公休，訂位前請先確認；未滿 20 歲不可入吸菸區。</div>`;
+    items.forEach((x) => {
+      const cid = "x_" + x.id;
+      const isOpen = state.openCards.has(cid);
+      const ec = x.cat === "yakiniku" ? "ec-yakiniku" : x.cat === "sushi" ? "ec-sushi" : "ec-teamlab";
+      listHtml += `<div class="card ${isOpen ? "is-open" : ""}" data-cid="${cid}" onclick="window.__focusExplore('${x.id}')">
+        <div class="exp-cover ${ec}">
+          <div style="min-width:0">
+            <div style="font-size:11px;font-weight:800;opacity:.88">${x.areaLabel || ""} · 🚇 ${x.timeFromHotel}</div>
+            <div style="font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.name}</div>
+          </div>
+          <span class="mpill" style="background:rgba(255,255,255,.22);color:#fff">★ ${x.score}</span>
+        </div>
+        <div class="exp-body">
+          <div class="c-pills">
+            ${x.award ? `<span class="mpill amber">${x.award}</span>` : ""}
+            <span class="mpill ${x.smoking.includes("全面禁菸") ? "green" : "red"}">${x.smoking.includes("全面禁菸") ? "🚭 禁菸" : x.smoking}</span>
+          </div>
+          <div class="exp-det" onclick="event.stopPropagation()">
+            <div style="font-size:13px;line-height:1.5">${x.desc}</div>
+            ${x.route ? `<div class="det-tips" style="margin-top:7px"><div><b>🚇 從 MIMARU 出發：</b>${x.route}</div></div>` : ""}
+            ${x.advice ? `<div class="det-tips warn" style="margin-top:6px"><div><b>💡 用餐／參觀建議：</b>${x.advice}</div></div>` : ""}
+            <div class="det-loc">${UI.pin}<span>${x.address}</span></div>
+            <div class="btn-row">
+              <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>
+              ${x.phone ? `<a class="btn" href="tel:${x.phone}">${UI.phone}<span>${x.phone}</span></a>` : ""}
+              ${x.url ? `<a class="btn" href="${x.url}" target="_blank" rel="noopener">官網 ↗</a>` : ""}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+
+    if (tMap) { try { tMap.remove(); } catch (_) {} tMap = null; }
+    $("#appMain").innerHTML = `<div class="exp-layout">
+      <div class="exp-map-box">
+        <div class="exp-map-hd">
+          <span>🗺️ 東京美食與景點互動地圖（${items.length} 處）</span>
+          <div class="exp-legend">
+            <span>🏨飯店</span><span>⭐已訂</span><span style="color:#c42b2b">●燒肉</span><span style="color:#1e4e79">●壽司</span><span style="color:#7c3aed">●TeamLab</span>
+          </div>
+        </div>
+        <div id="tokyoMap"></div>
+      </div>
+      <div class="exp-list">${listHtml}</div>
+    </div>`;
+
+    if (typeof L !== "undefined") {
+      tMap = L.map("tokyoMap", { scrollWheelZoom: true }).setView([35.695, 139.735], 12);
+      L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
+        attribution: "&copy; 国土地理院 (GSI Japan)", maxZoom: 18
+      }).addTo(tMap);
+
+      tMarkers = {};
+      const bounds = [];
+
+      // Anchors: MIMARU + Booked Dinners
+      D.mapAnchors.forEach((a) => {
+        const bg = a.kind === "hotel" ? "#1e3a5f" : "#d97706";
+        const emo = a.kind === "hotel" ? "🏨" : "⭐";
+        const ic = L.divIcon({
+          className: "",
+          html: `<div style="background:${bg};color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)">${emo}</div>`,
+          iconSize: [28, 28], iconAnchor: [14, 14]
+        });
+        L.marker([a.lat, a.lon], { icon: ic, zIndexOffset: 500 }).addTo(tMap)
+          .bindPopup(`<b>${a.name}</b><br><span style="font-size:12px">${a.desc}</span>`);
+        bounds.push([a.lat, a.lon]);
+      });
+
+      // Filtered Explore Markers
+      items.forEach((x) => {
+        if (!x.lat || !x.lon) return;
+        const col = x.cat === "yakiniku" ? "#c42b2b" : x.cat === "sushi" ? "#1e4e79" : "#7c3aed";
+        const m = L.circleMarker([x.lat, x.lon], {
+          radius: 8, fillColor: col, color: "#fff", weight: 2, fillOpacity: 0.92
+        }).addTo(tMap).bindPopup(`<b>${x.name}</b><br><span style="font-size:12px">★ ${x.score} · 🚇 ${x.timeFromHotel}</span><br><a href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>`);
+        tMarkers[x.id] = m;
+        bounds.push([x.lat, x.lon]);
+      });
+
+      if (bounds.length > 1) tMap.fitBounds(bounds, { padding: [26, 26], maxZoom: 14 });
+      setTimeout(() => { if (tMap) tMap.invalidateSize(); }, 160);
+    } else {
+      $("#tokyoMap").innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px">🌐 離線或地圖元件載入中，請連線後重新整理；下方每間餐廳仍可直接點「Google 地圖」導航。</div>`;
+    }
+  }
+
+  function renderHeader() {
+    const chips = $("#subChips");
+    const srow = $("#searchRow");
+    srow.classList.toggle("hidden", state.tab !== "explore");
+
+    if (state.tab === "map") {
+      const regs = [["all", "全部"], ["tw", "台灣 12/19–29"], ["tokyo", "東京 12/30–1/3"], ["madarao", "斑尾 1/3–8"]];
+      chips.innerHTML = regs.map(([k, l]) => `<button class="chip" data-reg="${k}" aria-pressed="${state.region === k && !state.passesOnly}">${l}</button>`).join("")
+        + `<span class="chip-sep"></span><button class="chip spot" id="passOnlyBtn" aria-pressed="${state.passesOnly}">🎫 只看票證與住宿</button>`;
+      $$("[data-reg]", chips).forEach((b) => b.onclick = () => { state.region = b.dataset.reg; state.passesOnly = false; render(); });
+      $("#passOnlyBtn").onclick = () => { state.passesOnly = !state.passesOnly; render(); };
+    } else if (state.tab === "explore") {
+      const p1 = [["all", "全部"], ["ikebukuro", "📍 池袋周邊"], ["azabudai", "📍 麻布台·赤坂"], ["shinjuku", "📍 新宿"], ["shibuya", "📍 澀谷·惠比壽"]];
+      const p2 = [["top", "🏆 4.0+名店"], ["kids", "👨‍👩‍👦 親子首選"], ["nonsmoking", "🚭 全面禁菸"]];
+      const p3 = [["yakiniku", "🥩 燒肉"], ["sushi", "🍣 壽司"], ["teamlab", "✨ TeamLab"]];
+      const mk = (arr, cls = "") => arr.map(([k, l]) => `<button class="chip ${cls}" data-ekey="${k}" aria-pressed="${state.exploreKey === k}">${l}</button>`).join("");
+      chips.innerHTML = mk(p1, "spot") + `<span class="chip-sep"></span>` + mk(p2) + `<span class="chip-sep"></span>` + mk(p3);
+      $$("[data-ekey]", chips).forEach((b) => b.onclick = () => { state.exploreKey = b.dataset.ekey; render(); });
+    }
+  }
+
+  function render() {
+    document.documentElement.setAttribute("data-tab", state.tab);
+    updateHeroPill();
+    renderHeader();
+    if (state.tab === "map") renderMap();
+    else if (state.tab === "explore") renderExplore();
+  }
+
+  $$(".bnav button[data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.tab = btn.dataset.tab;
+      $$(".bnav button[data-tab]").forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    });
+  });
+
+  $("#searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderExplore(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+  render();
+  refreshWeather();
+  refreshFx();
+})();
+</script>
+</body>
+</html>
