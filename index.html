@@ -475,6 +475,9 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
 .nd-drawer-in{overflow:hidden}
 .nd-box{margin-top:6px;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.94);border:1px solid rgba(14,76,122,.16);box-shadow:0 8px 22px rgba(15,35,66,.10);display:grid;gap:9px}
 .nd-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.48}
+.nd-sec-hd{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:.02em;padding-bottom:4px;border-bottom:1px dashed var(--line-strong)}
+.nd-sec-hd.next{margin-top:6px;padding-top:8px;border-top:1px solid var(--line-strong);border-bottom:0;padding-bottom:0}
+html[data-sky="night"] .nd-sec-hd{color:#7dd3fc}
 .nd-k{flex:none;font-weight:800;color:var(--blue);min-width:74px}
 .nd-v{flex:1;min-width:0;color:var(--ink);font-weight:600}
 html[data-sky="night"] .nd-banner{background:rgba(15,28,50,.88);border-color:rgba(176,214,255,.26);color:#eef6ff}
@@ -2270,48 +2273,78 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     $("#ndToggleBtn").setAttribute("aria-expanded", open ? "true" : "false");
     $("#ndDrawer").setAttribute("aria-hidden", open ? "false" : "true");
   };
+  function nowHHMMForDate(dt) {
+    if (state.simDate) return "08:00";
+    const n = new Date();
+    return `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
+  }
+  function isEvUpcomingToday(ev, nowHM) {
+    if (!ev.time || !/^\d{2}:\d{2}$/.test(ev.time)) return true;
+    const ref = (ev.endTime && /^\d{2}:\d{2}$/.test(ev.endTime)) ? ev.endTime : ev.time;
+    return ref >= nowHM;
+  }
+  function buildDayBrief(dt, dayIdx, evList) {
+    const wk = ["日", "一", "二", "三", "四", "五", "六"][new Date(dt + "T12:00:00").getDay()];
+    const md = `${Number(dt.slice(5, 7))}/${Number(dt.slice(8, 10))} (${wk})`;
+    const cid = cityIdForDate(dt);
+    const city = D.cities.find((c) => c.id === cid) || D.cities[0];
+    const w = state.wx[cid];
+    const wxDay = w && w.days ? (w.days[dayIdx] || w.days[0]) : null;
+    const wxStr = wxDay ? `${city.name} ${wmoText(wxDay.code)} ${wxDay.lo}°–${wxDay.hi}°C${city.snow ? ` · ❄️ ${wxDay.snow}cm` : ""}` : `${city.name} 天氣載入中...`;
+    const flightEv = evList.find((e) => e.type === "flight");
+    const flightPass = flightEv && flightEv.passId ? D.passes.find((p) => p.id === flightEv.passId) : null;
+    const counterRow = flightPass && flightPass.details ? flightPass.details.find(([k]) => k.includes("報到櫃台")) : null;
+    const mapLinkObj = flightPass && flightPass.links ? flightPass.links.find((l) => l.top) : null;
+    const terminalHtml = flightEv
+      ? `${flightEv.title}（${flightEv.time}）<br>${counterRow ? counterRow[1] : flightEv.location}${mapLinkObj ? `<div style="margin-top:5px"><button class="btn primary" type="button" onclick="window.__openDoc('${mapLinkObj.url}','${mapLinkObj.label}',event)">${mapLinkObj.label}</button></div>` : ""}`
+      : (evList.length ? evList.map((e) => `${e.time ? e.time + " " : ""}${e.title}`).join("、") : "無固定行程，輕鬆自由活動");
+    const carryItems = NEXT_DAY_CARRY[dt] || [];
+    const carryHtml = carryItems.length ? carryItems.map((c) => `<div>• ${c}</div>`).join("") : "依日常輕裝即可，無特別必帶文件";
+    const sumParts = [wxDay ? `${city.name} ${wxDay.lo}°–${wxDay.hi}°C` : city.name];
+    if (flightEv) sumParts.push(`✈️ ${flightPass ? flightPass.badge : "航班"} 報到`);
+    else if (evList.length) sumParts.push(evList[0].title);
+    if (carryItems.length) sumParts.push(`🎒 ${carryItems.length} 項必帶`);
+    const rowsHtml = `
+      <div class="nd-row"><span class="nd-k">🌤️ 天氣</span><div class="nd-v">${wxStr}</div></div>
+      <div class="nd-row"><span class="nd-k">${flightEv ? "✈️ 航廈櫃台" : "📍 重點行程"}</span><div class="nd-v">${terminalHtml}</div></div>
+      <div class="nd-row"><span class="nd-k">🎒 重要物品</span><div class="nd-v">${carryHtml}</div></div>`;
+    return { md, sum: sumParts.join(" · "), rowsHtml };
+  }
   function renderNextDay() {
     const strip = $("#ndStrip");
     if (!strip) return;
     const today = getTodayStr();
-    if (today >= "2027-01-10" || state.tab !== "map") {
+    if (today > "2027-01-10" || state.tab !== "map") {
       strip.classList.add("hidden");
       return;
     }
-    const target = today < "2026-12-18" ? "2026-12-19" : addDaysStr(today, 1);
-    const labelPrefix = today < "2026-12-18" ? "🌙 出發預告" : "🌙 明日預告";
-    const wk = ["日", "一", "二", "三", "四", "五", "六"][new Date(target + "T12:00:00").getDay()];
-    const md = `${Number(target.slice(5, 7))}/${Number(target.slice(8, 10))} (${wk})`;
-    const cid = cityIdForDate(target);
-    const city = D.cities.find((c) => c.id === cid) || D.cities[0];
-    const w = state.wx[cid];
-    const wxDay = w && w.days ? (w.days[1] || w.days[0]) : null;
-    const wxStr = wxDay ? `${city.name} ${wmoText(wxDay.code)} ${wxDay.lo}°–${wxDay.hi}°C${city.snow ? ` · ❄️ ${wxDay.snow}cm` : ""}` : `${city.name} 天氣載入中...`;
+    const allEvs = getActiveTimeline();
+    const nowHM = nowHHMMForDate(today);
+    const todayRem = allEvs.filter((e) => e.date === today && e.status === "confirmed" && isEvUpcomingToday(e, nowHM));
+    const tomorrow = today < "2026-12-18" ? "2026-12-19" : addDaysStr(today, 1);
+    const showTom = tomorrow <= "2027-01-10";
+    const tomEvs = showTom ? allEvs.filter((e) => e.date === tomorrow && e.status === "confirmed") : [];
 
-    const evs = getActiveTimeline().filter((e) => e.date === target && e.status === "confirmed");
-    const flightEv = evs.find((e) => e.type === "flight");
-    const flightPass = flightEv && flightEv.passId ? D.passes.find((p) => p.id === flightEv.passId) : null;
-    const counterRow = flightPass && flightPass.details ? flightPass.details.find(([k]) => k.includes("報到櫃台")) : null;
-    const mapLinkObj = flightPass && flightPass.links ? flightPass.links.find((l) => l.top) : null;
-
-    const terminalHtml = flightEv
-      ? `${flightEv.title}（${flightEv.time}）<br>${counterRow ? counterRow[1] : flightEv.location}${mapLinkObj ? `<div style="margin-top:5px"><button class="btn primary" type="button" onclick="window.__openDoc('${mapLinkObj.url}','${mapLinkObj.label}',event)">${mapLinkObj.label}</button></div>` : ""}`
-      : (evs.length ? evs.map((e) => `${e.time ? e.time + " " : ""}${e.title}`).join("、") : "無固定行程，輕鬆自由活動");
-
-    const carryItems = NEXT_DAY_CARRY[target] || [];
-    const carryHtml = carryItems.length ? carryItems.map((c) => `<div>• ${c}</div>`).join("") : "依日常輕裝即可，無特別必帶文件";
-
-    const sumParts = [wxDay ? `${city.name} ${wxDay.lo}°–${wxDay.hi}°C` : city.name];
-    if (flightEv) sumParts.push(`✈️ ${flightPass ? flightPass.badge : "航班"} 報到資訊`);
-    else if (evs.length) sumParts.push(evs[0].title);
-    if (carryItems.length) sumParts.push(`🎒 ${carryItems.length} 項必帶`);
-
-    $("#ndBadge").textContent = `${labelPrefix} ${md}`;
-    $("#ndSummary").textContent = sumParts.join(" · ");
-    $("#ndBody").innerHTML = `
-      <div class="nd-row"><span class="nd-k">🌤️ 明日天氣</span><div class="nd-v">${wxStr}</div></div>
-      <div class="nd-row"><span class="nd-k">${flightEv ? "✈️ 航廈櫃台" : "📍 重點行程"}</span><div class="nd-v">${terminalHtml}</div></div>
-      <div class="nd-row"><span class="nd-k">🎒 重要物品</span><div class="nd-v">${carryHtml}</div></div>`;
+    $("#ndBadge").textContent = "✨ 近期提醒";
+    let bodyHtml = "";
+    if (todayRem.length) {
+      const tb = buildDayBrief(today, 0, todayRem);
+      $("#ndSummary").textContent = `今日 ${tb.md} · ${tb.sum}`;
+      bodyHtml += `<div class="nd-sec-hd">☀️ 今日尚未進行 · ${tb.md}</div>${tb.rowsHtml}`;
+      if (showTom) {
+        const nb = buildDayBrief(tomorrow, 1, tomEvs);
+        bodyHtml += `<div class="nd-sec-hd next">🌙 明日預告 · ${nb.md}</div>${nb.rowsHtml}`;
+      }
+    } else if (showTom) {
+      const nb = buildDayBrief(tomorrow, 1, tomEvs);
+      const tag = today < "2026-12-18" ? "出發預告" : "明日";
+      $("#ndSummary").textContent = `${tag} ${nb.md} · ${nb.sum}`;
+      bodyHtml += `<div class="nd-sec-hd">🌙 ${today < "2026-12-18" ? "出發預告" : "明日預告"} · ${nb.md}</div>${nb.rowsHtml}`;
+    } else {
+      strip.classList.add("hidden");
+      return;
+    }
+    $("#ndBody").innerHTML = bodyHtml;
     strip.classList.remove("hidden");
   }
 
