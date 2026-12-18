@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holiday-2027-v24';
+const CACHE_NAME = 'holiday-2027-v25';
 const ASSETS = [
   './',
   './index.html',
@@ -41,7 +41,13 @@ const ASSETS = [
   './img/scene-shabutsu.jpg',
   './img/banner-shabutsu.jpg',
   './img/scene-hokuto.jpg',
-  './img/banner-hokuto.jpg'
+  './img/banner-hokuto.jpg',
+  './docs/map-changi-t3.html',
+  './docs/map-tpe-t2.html',
+  './docs/map-nrt-t1.html',
+  './docs/citysuites-receipt-73602686640610.html',
+  './docs/shinkansen-receipt-E06409.html',
+  './docs/shinkansen-receipt-E66043.html'
 ];
 
 self.addEventListener('install', (e) => {

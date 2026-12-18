@@ -367,6 +367,9 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
 .wx-day{background:var(--grey-soft);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
 .fx-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .fx-row input{width:110px;font:inherit;font-weight:800;padding:6px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink)}
+.chk-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.chk-item{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:11px;border:1px solid var(--line-strong);background:var(--grey-soft);font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
+.chk-item.done{background:var(--green-soft);border-color:var(--green);color:var(--green);text-decoration:line-through}
 
 /* ====== 4-MODE SKY SYSTEM (Dawn / Day / Dusk / Night) ====== */
 html[data-sky="dawn"]{--bg:#f5e4e1;--glass:rgba(255,248,246,.86)}
@@ -727,10 +730,42 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
   };
 
   /* Quick Tools Modal (replaces the sparse Tools tab!) */
+  const PRE_CHECK_ITEMS = [
+    { id: "ck-pass", text: "🛂 護照（3 人）與電子機票" },
+    { id: "ck-mask", text: "😷 機上口罩（上飛機記得戴／帶）" },
+    { id: "ck-entry", text: "📱 Visit Japan Web QR / SG Arrival Card" },
+    { id: "ck-pay", text: "💳 Suica 西瓜卡、信用卡與現金" },
+    { id: "ck-gear", text: "🧤 保暖衣物、雪鏡手套與充電線" }
+  ];
+  function getPreChecks() { return JSON.parse(localStorage.getItem("trip_pre_checks") || "{}"); }
+  window.__togglePreCheck = (cid) => {
+    const m = getPreChecks();
+    m[cid] = !m[cid];
+    localStorage.setItem("trip_pre_checks", JSON.stringify(m));
+    const btn = document.querySelector(`[data-ckid="${cid}"]`);
+    if (btn) {
+      btn.classList.toggle("done", !!m[cid]);
+      btn.firstChild.textContent = m[cid] ? "✅" : "⬜";
+    }
+  };
+  window.__resetPreChecks = () => {
+    localStorage.removeItem("trip_pre_checks");
+    $$("[data-ckid]").forEach((b) => { b.classList.remove("done"); b.firstChild.textContent = "⬜"; });
+    showToast("已重設檢查清單");
+  };
+
   $("#quickToolBtn").onclick = () => {
+    const ck = getPreChecks();
     $("#vTitle").textContent = "🧰 隨行工具與設定";
     $("#vBody").innerHTML = `
       <div style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-weight:800;font-size:14.5px">✅ 出門前極簡 5 項檢查</div>
+          <button class="wx-del" style="color:var(--muted)" type="button" onclick="window.__resetPreChecks()">重設</button>
+        </div>
+        <div class="chk-list">${PRE_CHECK_ITEMS.map((it) => `<button class="chk-item ${ck[it.id] ? "done" : ""}" data-ckid="${it.id}" type="button" onclick="window.__togglePreCheck('${it.id}')"><span>${ck[it.id] ? "✅" : "⬜"}</span><span>${it.text}</span></button>`).join("")}</div>
+      </div>
+      <div style="margin-bottom:16px;padding-top:12px;border-top:1px solid var(--line)">
         <div style="font-weight:800;font-size:14.5px">💱 日幣即時換算（JPY）</div>
         <div class="fx-row">
           <input type="number" id="mFxIn" value="10000" min="0" step="100">
@@ -1147,6 +1182,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
           ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
           ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
           <div class="btn-row">
+            ${selPass && selPass.links ? selPass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
             ${sel.entryUrl ? `<a class="btn amber" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
             ${selPass && selPass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${selPass.id}')">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
             ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}')">🗣️ 中日英大字卡</button>` : ""}
@@ -1155,7 +1191,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
             ${sel.appLink ? `<a class="btn primary" href="${sel.appLink.url}" target="_blank" rel="noopener">${sel.appLink.label} ↗</a>` : ""}
             ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener">${sel.website.label} ↗</a>` : ""}
             ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-            ${selPass && selPass.links ? selPass.links.map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+            ${selPass && selPass.links ? selPass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
           </div>
         </div>
       </div>`;
@@ -1274,6 +1310,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
               ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
               ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR">` : ""}
               <div class="btn-row">
+                ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
                 ${ev.entryUrl ? `<a class="btn amber" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
                 ${pass && pass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${pass.id}', event)">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
                 ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
@@ -1282,7 +1319,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
                 ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener">${ev.appLink.label} ↗</a>` : ""}
                 ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
                 ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-                ${pass && pass.links ? pass.links.map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+                ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
               </div>
             </div>
             </div>
