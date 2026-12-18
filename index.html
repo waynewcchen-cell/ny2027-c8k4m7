@@ -820,23 +820,44 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   };
   const TYPE_ICON_MAP = { flight: "plane", transfer: "car", stay: "hotel", dining: "dining", ski: "ski", family: "family", medical: "hospital", civic: "gov", option: "visit" };
   function regionForDate(dt) { return dt >= "2026-12-30" && dt <= "2027-01-02" ? "tokyo" : dt >= "2027-01-03" && dt <= "2027-01-08" ? "madarao" : "tw"; }
+  function normDateStr(v) {
+    const s = String(v || "").trim();
+    if (!s) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function normTimeStr(v) {
+    const s = String(v || "").trim();
+    if (!s) return "";
+    if (/^\d{2}:\d{2}$/.test(s)) return s;
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
   function getActiveTimeline() {
     const hid = new Set(state.cloud.hidden || []);
     const ov = state.cloud.overrides || {};
     const base = D.timeline.filter((e) => !hid.has(e.id)).map((e) => {
       const o = ov[e.id];
       if (!o) return e;
-      const nd = o.date || e.date;
-      return { ...e, date: nd, time: o.time !== undefined ? o.time : e.time, endTime: o.endTime !== undefined ? o.endTime : e.endTime, tz: o.tz || e.tz, region: regionForDate(nd), origDate: e.date };
+      const nd = normDateStr(o.date) || e.date;
+      const nt = o.time !== undefined ? normTimeStr(o.time) : e.time;
+      const ne = o.endTime !== undefined ? normTimeStr(o.endTime) : e.endTime;
+      return { ...e, date: nd, time: nt, endTime: ne, tz: o.tz || e.tz, region: regionForDate(nd), origDate: e.date };
     });
-    const custom = (state.cloud.events || []).map((c) => ({
-      id: c.id, date: c.date, time: c.time || "", endTime: c.endTime || "",
-      tz: (c.date >= "2026-12-30" && c.date <= "2027-01-08") ? "JST" : "TPE",
-      title: c.title, type: c.type || "option", icon: TYPE_ICON_MAP[c.type] || "visit",
-      status: "confirmed", region: regionForDate(c.date),
-      location: c.location || "", mapQuery: c.location || "",
-      tips: Array.isArray(c.tips) ? c.tips : [], calEventId: c.calEventId || "", isCustom: true
-    }));
+    const custom = (state.cloud.events || []).map((c) => {
+      const nd = normDateStr(c.date);
+      return {
+        id: c.id, date: nd, time: normTimeStr(c.time), endTime: normTimeStr(c.endTime),
+        tz: (nd >= "2026-12-30" && nd <= "2027-01-08") ? "JST" : "TPE",
+        title: c.title, type: c.type || "option", icon: TYPE_ICON_MAP[c.type] || "visit",
+        status: "confirmed", region: regionForDate(nd),
+        location: c.location || "", mapQuery: c.location || "",
+        tips: Array.isArray(c.tips) ? c.tips : [], calEventId: c.calEventId || "", isCustom: true
+      };
+    }).filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date));
     return [...base, ...custom].sort((a, b) => (a.date + " " + (a.time || "99:99")).localeCompare(b.date + " " + (b.time || "99:99")));
   }
   function saveCloudCache(data) {
