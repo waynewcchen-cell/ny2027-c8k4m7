@@ -217,13 +217,20 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 .insp-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .insp-photo.is-contain,.mob-photo.is-contain{background:#ffffff;border-bottom:1px solid var(--line)}
 .insp-photo.is-contain img,.mob-photo.is-contain img{object-fit:contain;padding:16px 22px}
-.insp-photo.is-van-photo,.mob-photo.is-van-photo{background:transparent;border-bottom:0;overflow:visible}
+.insp-photo.is-van-photo,.mob-photo.is-van-photo,.insp-photo.is-blend-photo,.mob-photo.is-blend-photo{background:transparent;border-bottom:0;overflow:visible}
 .insp-photo.is-van-photo img,.mob-photo.is-van-photo img{object-fit:contain;padding:10px 16px;mix-blend-mode:multiply}
-.insp-photo .insp-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(12,24,44,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:800}
-.insp-photo .insp-logo{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:11px;background:rgba(12,24,44,.58);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;backdrop-filter:blur(6px)}
+.insp-photo.is-blend-photo img,.mob-photo.is-blend-photo img{object-fit:contain;padding:18px 24px;mix-blend-mode:multiply}
+.p-bg-img.is-blend-banner{top:-8%;height:116%;right:6px;mix-blend-mode:multiply;-webkit-mask-image:none;mask-image:none}
+.insp-photo .insp-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(12,24,44,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:800}
+.insp-tl-row{position:absolute;left:11px;top:11px;z-index:4;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 62px);flex-wrap:wrap}
+.edit-time-pill{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.92);color:#0e4c7a;font:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(12,24,44,.16);transition:transform .14s ease,background .14s ease}
+.edit-time-pill:hover{background:#fff;transform:translateY(-1px)}
+.edit-time-pill:active{transform:scale(.95)}
+.edit-time-pill.inline{padding:2px 8px;background:var(--blue-soft);border-color:rgba(14,76,122,.22);box-shadow:none}
+.insp-photo .insp-logo{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:11px;background:rgba(12,24,44,.58);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;backdrop-filter:blur(6px)}
 .insp-photo .insp-logo img{width:100%;height:100%;object-fit:cover}
-.insp-body-clean{padding:13px 15px 15px}
-.mob-photo{width:100%;aspect-ratio:16/9;border-radius:11px;overflow:hidden;margin:6px 0 8px;background:#dce7f2}
+.insp-body-clean{position:relative;padding:13px 15px 15px}
+.mob-photo{position:relative;width:100%;aspect-ratio:16/9;border-radius:11px;overflow:hidden;margin:6px 0 8px;background:#dce7f2}
 .mob-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .p-node:hover{z-index:4;transform:translateY(-2px) scale(1.006);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -6px 16px -4px rgba(14,34,68,.20),0 8px 20px -4px rgba(22,44,78,.20);border-color:var(--blue)}
 .p-node.is-active,.p-node.is-open{z-index:8;border:1.5px solid var(--blue);border-radius:18px !important;padding-bottom:0;margin:10px 0 !important;transform:translateY(-4px) scale(1.014);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 20px 38px -10px rgba(10,32,68,.34),0 0 0 1.5px rgba(2,132,199,.42)}
@@ -246,7 +253,7 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 .chev{flex:none;color:var(--muted);transition:transform .28s cubic-bezier(.22,1.12,.36,1)}
 .p-node.is-open .chev{transform:rotate(180deg);color:var(--blue)}
 .p-det{display:grid;grid-template-rows:0fr;opacity:0;padding:0 12px;transition:grid-template-rows .32s cubic-bezier(.22,1.08,.36,1),opacity .24s ease,padding .28s ease}
-.p-det-inner{overflow:hidden}
+.p-det-inner{position:relative;overflow:hidden}
 .p-node.is-open .p-det{grid-template-rows:1fr;opacity:1;padding:4px 12px 12px}
 .p-node.is-open .mob-photo{animation:cardDraw .32s cubic-bezier(.22,1.08,.36,1)}
 @keyframes cardDraw{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -339,9 +346,10 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
 .ec-yakiniku{background:linear-gradient(135deg,#5a1a1a 0%,#9e2b25 100%)}
 .ec-sushi{background:linear-gradient(135deg,#163252 0%,#1f5785 100%)}
 .ec-teamlab{background:linear-gradient(135deg,#3b1d6c 0%,#0e7490 100%)}
+.ec-other{background:linear-gradient(135deg,#334155 0%,#475569 100%)}
 .exp-body{padding:9px 13px 11px}
 .exp-det{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s cubic-bezier(.22,1.08,.36,1),opacity .22s ease,margin .25s ease}
-.exp-det-inner{overflow:hidden}
+.exp-det-inner{position:relative;overflow:hidden}
 .card.is-open .exp-det,.exp-item.is-open .exp-det{grid-template-rows:1fr;opacity:1;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}
 
 /* Floating 4-Tab Liquid Glass Bottom Nav (No Tools Tab -> Cleaner & Roomier!) */
@@ -476,11 +484,90 @@ html[data-sky="night"] .nd-box{background:rgba(15,28,50,.95);border-color:rgba(1
 html[data-sky="night"] .nd-k{color:#7dd3fc}
 html[data-sky="night"] .nd-v{color:#e2f0ff}
 
-/* Share Modal Styling */
+/* Share Modal Styling & 3D Ceramic Tactile Share Arrow FAB */
+.share-fab{
+  --sh-top:rgba(216,236,252,.84); --sh-bot:rgba(166,204,238,.86); --sh-rim:rgba(255,255,255,.78); --sh-sh:rgba(18,48,84,.18);
+  position:absolute;top:10px;right:10px;z-index:5;
+  width:36px;height:36px;padding:0;border-radius:11px;border:1px solid var(--sh-rim);
+  background:linear-gradient(155deg,var(--sh-top) 0%,var(--sh-bot) 100%);
+  backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.78),inset 0 -2px 4px rgba(18,44,78,.14),0 4px 12px -2px var(--sh-sh),0 1px 3px rgba(18,44,78,.10);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .18s cubic-bezier(.22,1.2,.36,1),box-shadow .18s ease,filter .18s ease;
+}
+.share-fab::before{
+  content:"";position:absolute;inset:2px 3px auto 3px;height:42%;border-radius:9px 9px 14px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,0) 100%);pointer-events:none;
+}
+.share-fab svg{position:relative;z-index:1;width:21px;height:21px;display:block}
+.share-fab:hover{transform:translateY(-1.5px) scale(1.05);box-shadow:inset 0 2px 2px rgba(255,255,255,.86),inset 0 -2px 4px rgba(18,44,78,.16),0 7px 16px -2px var(--sh-sh)}
+.share-fab:active{transform:scale(.94)}
+.share-fab.is-sm{width:32px;height:32px;border-radius:10px;top:6px;right:2px}
+.share-fab.is-sm svg{width:19px;height:19px}
+.share-fab[data-tone="flight"]{--sh-top:rgba(214,236,252,.84);--sh-bot:rgba(164,204,238,.86)}
+.share-fab[data-tone="transfer"]{--sh-top:rgba(210,242,236,.84);--sh-bot:rgba(158,214,206,.86)}
+.share-fab[data-tone="stay"]{--sh-top:rgba(216,242,226,.84);--sh-bot:rgba(166,216,186,.86)}
+.share-fab[data-tone="dining"]{--sh-top:rgba(252,232,214,.86);--sh-bot:rgba(232,194,162,.88)}
+.share-fab[data-tone="ski"]{--sh-top:rgba(222,234,254,.86);--sh-bot:rgba(176,198,242,.88)}
+.share-fab[data-tone="family"]{--sh-top:rgba(252,240,206,.86);--sh-bot:rgba(234,210,154,.88)}
+.share-fab[data-tone="medical"]{--sh-top:rgba(252,226,232,.86);--sh-bot:rgba(234,186,198,.88)}
+.share-fab[data-tone="civic"]{--sh-top:rgba(234,226,252,.86);--sh-bot:rgba(198,184,236,.88)}
+.share-fab[data-tone="option"]{--sh-top:rgba(232,238,244,.86);--sh-bot:rgba(196,208,220,.88)}
+.share-fab[data-tone="yakiniku"]{--sh-top:rgba(248,226,222,.88);--sh-bot:rgba(224,186,178,.88)}
+.share-fab[data-tone="sushi"]{--sh-top:rgba(220,236,250,.88);--sh-bot:rgba(180,208,234,.88)}
+.share-fab[data-tone="teamlab"]{--sh-top:rgba(234,226,252,.88);--sh-bot:rgba(200,186,236,.88)}
 .share-preview{background:rgba(14,76,122,.06);border:1px solid var(--line-strong);border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.58;white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow-y:auto;color:var(--ink);user-select:all}
 .btn.line{background:#06c755;border-color:#06c755;color:#fff !important}
 .btn.wa{background:#25d366;border-color:#25d366;color:#fff !important}
 html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#eef6ff;border-color:rgba(176,214,255,.24)}
+
+/* Family Notes & Cloud Add/Edit Form */
+.note-box{margin-top:9px;padding:9px 10px;border-radius:11px;background:rgba(14,76,122,.05);border:1px dashed var(--line-strong)}
+.note-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:5px}
+.note-ts{font-size:10.5px;font-weight:700;color:var(--muted)}
+.note-ta{width:100%;min-height:54px;resize:vertical;font:inherit;font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.88);color:var(--ink)}
+.note-ta:focus{outline:none;border-color:var(--blue);background:#fff}
+.note-foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:5px}
+.btn.danger{color:var(--red);border-color:rgba(196,43,43,.32)}
+.btn.danger-solid{background:#c42b2b !important;border-color:#b91c1c !important;color:#fff !important;box-shadow:0 3px 10px rgba(196,43,43,.24)}
+.btn.danger-solid:hover{background:#b91c1c !important}
+.card-danger-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:flex-end}
+
+/* 3D Dual-Wheel Time Picker */
+.tp-trig{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;font-size:14px;font-weight:800;padding:8px 11px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--surface-solid);color:var(--ink);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.tp-trig.is-on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.tp-panel{margin-top:6px;padding:10px 12px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(14,76,122,.05),rgba(14,76,122,.09));border:1px solid var(--line-strong)}
+.tp-panel-hd{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.wh-wrap{position:relative;display:grid;grid-template-columns:1fr 16px 1fr;align-items:center;height:152px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--line-strong);overflow:hidden;box-shadow:inset 0 12px 16px -8px rgba(15,35,66,.16),inset 0 -12px 16px -8px rgba(15,35,66,.16)}
+.wh-band{position:absolute;left:8px;right:8px;top:50%;height:38px;transform:translateY(-50%);border-radius:9px;background:var(--blue-soft);border:1px solid rgba(14,76,122,.22);pointer-events:none;z-index:1}
+.wh-col{position:relative;z-index:2;height:152px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:57px 0}
+.wh-col::-webkit-scrollbar{display:none}
+.wh-item{height:38px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:17px;font-weight:700;color:var(--muted);cursor:pointer;transition:transform .14s ease,color .14s ease;user-select:none}
+.wh-item.is-cur{font-size:20px;font-weight:900;color:var(--blue);transform:scale(1.08)}
+.wh-colon{position:relative;z-index:2;text-align:center;font-size:19px;font-weight:900;color:var(--blue)}
+.dur-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.dur-chip{border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer}
+.dur-chip.is-on{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-sky="night"] .card .dur-chip{background:rgba(255,255,255,.88);color:#0b1f33;border-color:rgba(14,54,84,.26)}
+html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e4c7a;color:#fff}
+.ae-sugs{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.ae-sug{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--blue-soft);color:var(--ink);font:inherit;cursor:pointer}
+.ae-sug:hover{border-color:var(--blue)}
+.ae-sug b{font-size:12.5px}
+.ae-sug span{font-size:11px;color:var(--muted)}
+.trip-route-card{margin-top:16px;padding:12px 14px 14px}
+.trip-route-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+#tripRouteMap{width:100%;height:310px;border-radius:12px;border:1px solid var(--line-strong);overflow:hidden;z-index:1}
+.del-guard{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:11px;background:var(--red-soft);border:1px solid rgba(196,43,43,.26);font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;margin:10px 0 12px}
+.del-guard input{width:17px;height:17px;accent-color:var(--red);cursor:pointer}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none !important}
+.toast-undo{margin-left:9px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(56,189,248,.24);color:#7dd3fc;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.trash-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:11px;border:1px solid var(--line-strong);background:var(--grey-soft);margin-bottom:7px}
+.f-grid{display:grid;gap:10px;margin-top:6px}
+.f-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f-lbl{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:3px}
+.f-in{width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink)}
+.f-in:focus{outline:none;border-color:var(--blue)}
 
 .hidden{display:none !important}
 .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:60;background:#10203a;color:#fff;padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:700;display:none}
@@ -497,6 +584,18 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
 <body>
 
 <div id="jpPattern"></div>
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <linearGradient id="shArrowGrad" x1="0%" y1="0%" x2="10%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#f3f7fb"/>
+      <stop offset="100%" stop-color="#dce6f0"/>
+    </linearGradient>
+    <filter id="shArrowShadow" x="-25%" y="-25%" width="150%" height="155%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1.0" flood-color="#1b3a5c" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+</svg>
 <canvas id="starCanvas"></canvas>
 <canvas id="ambientCanvas"></canvas>
 
@@ -659,7 +758,8 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     night: icoS(`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`, 14, 2),
     map: icoS(`<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>`, 15, 2),
     ticket: icoS(`<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>`, 15, 2),
-    diningSm: icoS(`<path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3M18 3v18M18 3c-2.2 0-3.5 2-3.5 5v4h3.5"/>`, 15, 2)
+    diningSm: icoS(`<path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3M18 3v18M18 3c-2.2 0-3.5 2-3.5 5v4h3.5"/>`, 15, 2),
+    share3d: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.6 5.6c0-.85 1-.12 1.4.25l5.4 4.85c.56.5.56 1.38 0 1.88l-5.4 4.85c-.4.37-1.4 1.1-1.4.25v-2.55c-3.8.1-6.75 1.35-8.95 3.65-.42.44-1.18.08-1.08-.52.95-5.65 4.45-9.45 10.03-10.12V5.6Z" fill="url(#shArrowGrad)" stroke="rgba(255,255,255,.72)" stroke-width=".55" stroke-linejoin="round" filter="url(#shArrowShadow)"/></svg>`
   };
 
   const TYPE_COLOR = {
@@ -700,8 +800,750 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     wxIdx: 0,
     wx: JSON.parse(localStorage.getItem("trip_wx_cache") || "{}"),
     customCities: JSON.parse(localStorage.getItem("trip_custom_cities") || "[]"),
-    fx: JSON.parse(localStorage.getItem("trip_fx_cache") || '{"TWD":0.212,"SGD":0.0088,"ts":0}')
+    fx: JSON.parse(localStorage.getItem("trip_fx_cache") || '{"TWD":0.212,"SGD":0.0088,"ts":0}'),
+    cloud: JSON.parse(localStorage.getItem("trip_cloud_cache") || '{"events":[],"hidden":[],"notes":{},"overrides":{}}')
   };
+
+  /* Plan B: Google Sheets + Google Calendar Two-Way Sync */
+  const SYNC_URL = "https://script.google.com/macros/s/AKfycbyuEWj0HwZ3ZLs2IcqZO3QXoH2Vv8N7ggnh3ofsVVZCLtJeKApxC9TrelNqy0Z0s0h9Wg/exec";
+  const CAL_TITLE_MAP = {
+    "ev-pickup-1219": "接機 - BR226",
+    "ev-kh-hotel": "高雄旅遊",
+    "ev-kh-notary": "高雄意定監護公證",
+    "ev-kh-hotpot": "牛老大火鍋晚餐",
+    "ev-kh-tammy-hsr": "Tammy 搭高鐵回竹北",
+    "ev-1224-dinner": "相撲",
+    "ev-1228-walter": "找董董",
+    "ev-dropoff-1230": "送機 - BR198",
+    "ev-willer": "LM8206",
+    "ev-mimaru": "Tokyo stay",
+    "ev-1231-dinner": "Dinner with John's",
+    "ev-0101-dinner": "Dinner with Madarao group",
+    "ev-hakutaka-559": "Hakutaka 559",
+    "ev-ski-lodge": "Ski trip",
+    "ev-hakutaka-560": "Hakutaka 560",
+    "ev-pickup-0108": "接機 - BR195",
+    "ev-dropoff-0110": "送機 - BR215"
+  };
+  const TYPE_ICON_MAP = { flight: "plane", transfer: "car", stay: "hotel", dining: "dining", ski: "ski", family: "family", medical: "hospital", civic: "gov", option: "visit" };
+  function regionForDate(dt) { return dt >= "2026-12-30" && dt <= "2027-01-02" ? "tokyo" : dt >= "2027-01-03" && dt <= "2027-01-08" ? "madarao" : "tw"; }
+  function getActiveTimeline() {
+    const hid = new Set(state.cloud.hidden || []);
+    const ov = state.cloud.overrides || {};
+    const base = D.timeline.filter((e) => !hid.has(e.id)).map((e) => {
+      const o = ov[e.id];
+      if (!o) return e;
+      const nd = o.date || e.date;
+      return { ...e, date: nd, time: o.time !== undefined ? o.time : e.time, endTime: o.endTime !== undefined ? o.endTime : e.endTime, tz: o.tz || e.tz, region: regionForDate(nd), origDate: e.date };
+    });
+    const custom = (state.cloud.events || []).map((c) => ({
+      id: c.id, date: c.date, time: c.time || "", endTime: c.endTime || "",
+      tz: (c.date >= "2026-12-30" && c.date <= "2027-01-08") ? "JST" : "TPE",
+      title: c.title, type: c.type || "option", icon: TYPE_ICON_MAP[c.type] || "visit",
+      status: "confirmed", region: regionForDate(c.date),
+      location: c.location || "", mapQuery: c.location || "",
+      tips: Array.isArray(c.tips) ? c.tips : [], calEventId: c.calEventId || "", isCustom: true
+    }));
+    return [...base, ...custom].sort((a, b) => (a.date + " " + (a.time || "99:99")).localeCompare(b.date + " " + (b.time || "99:99")));
+  }
+  function saveCloudCache(data) {
+    state.cloud = { events: data.events || [], hidden: data.hidden || [], notes: data.notes || {}, overrides: data.overrides || {} };
+    localStorage.setItem("trip_cloud_cache", JSON.stringify(state.cloud));
+  }
+  async function syncFromCloud(silent = true) {
+    try {
+      const r = await fetch(SYNC_URL);
+      const j = await r.json();
+      if (j && j.ok) {
+        saveCloudCache(j);
+        render();
+        if (!silent) showToast("☁️ 已同步最新雲端資料");
+      }
+    } catch (_) { if (!silent) showToast("離線中，顯示本機快取資料"); }
+  }
+  function getOrAskPin() {
+    let p = localStorage.getItem("trip_edit_pin") || "";
+    if (!p) {
+      p = window.prompt("🔒 請輸入家庭編輯 PIN 碼（正確後本機自動記住）：") || "";
+      if (p) localStorage.setItem("trip_edit_pin", p.trim());
+    }
+    return p.trim();
+  }
+  async function postCloud(payload) {
+    const pin = getOrAskPin();
+    if (!pin) return null;
+    const res = await fetch(SYNC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ ...payload, pin })
+    });
+    const j = await res.json();
+    if (j && j.error === "PIN_INVALID") {
+      localStorage.removeItem("trip_edit_pin");
+      showToast("❌ PIN 碼不正確，請重試");
+      return null;
+    }
+    if (j && j.ok) {
+      saveCloudCache(j);
+      return j;
+    }
+    showToast("雲端同步失敗：" + (j && j.error ? j.error : "未知錯誤"));
+    return null;
+  }
+  function renderNoteBlock(itemId, dateStr, titleStr, calEventId) {
+    const n = (state.cloud.notes || {})[itemId];
+    const safeText = n ? escHtml(n.text) : "";
+    const calT = CAL_TITLE_MAP[itemId] || titleStr || "";
+    return `<div class="note-box" onclick="event.stopPropagation()">
+      <div class="note-hd"><span>📝 家庭筆記（全家＋行事曆同步）</span><span class="note-ts">${n && n.updatedAt ? "更新於 " + escHtml(n.updatedAt) : ""}</span></div>
+      <textarea class="note-ta" data-noteid="${itemId}" placeholder="輸入臨時備忘、已取票、集合點或餐廳筆記...">${safeText}</textarea>
+      <div class="note-foot">
+        <button class="btn primary" type="button" onclick="window.__saveNote('${itemId}','${dateStr || ""}',decodeURIComponent('${encodeURIComponent(calT)}'),'${calEventId || ""}',this)">💾 儲存筆記</button>
+      </div>
+    </div>`;
+  }
+  window.__saveNote = async (itemId, dateStr, titleStr, calEventId, btn) => {
+    const box = btn && btn.closest(".note-box");
+    const ta = box && box.querySelector(".note-ta");
+    const text = ta ? ta.value.trim() : "";
+    if (btn) { btn.disabled = true; btn.textContent = "同步中..."; }
+    try {
+      const ok = await postCloud({ action: "saveNote", itemId, text, date: dateStr, title: titleStr, calEventId });
+      if (ok) {
+        showToast(text ? "☁️ 筆記已儲存並同步行事曆" : "☁️ 已清空筆記");
+        render();
+      }
+    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+    if (btn) { btn.disabled = false; btn.textContent = "💾 儲存筆記"; }
+  };
+  window.__closeViewer = () => $("#viewer").classList.remove("open");
+  function suggestTzForDate(dt) {
+    return (dt >= "2026-12-30" && dt <= "2027-01-08") ? "JST" : "TPE";
+  }
+  function detectDeviceTzLabel() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (tz.includes("Tokyo")) return "日本現地 (UTC+9)";
+      if (tz.includes("Taipei") || tz.includes("Singapore")) return "台灣／新加坡 (UTC+8)";
+      return tz || "本地時區";
+    } catch (_) { return "本地時區"; }
+  }
+  window.__updateAddTzHint = () => {
+    const dt = $("#addDt") ? $("#addDt").value : "";
+    const sel = $("#addTz");
+    if (!sel) return;
+    const sug = suggestTzForDate(dt);
+    sel.value = sug;
+    const hint = $("#addTzHint");
+    if (hint) hint.textContent = `💡 依所選日期建議：${sug === "JST" ? "日本時間 (UTC+9)" : "台灣時間 (UTC+8)"}（目前裝置：${detectDeviceTzLabel()}），可手動切換`;
+  };
+  function getAllExplore() {
+    let custom = [];
+    try {
+      const raw = (state.cloud.notes || {})["__custom_explore__"];
+      if (raw && raw.text) custom = JSON.parse(raw.text);
+    } catch (_) {}
+    return [...D.explore, ...(Array.isArray(custom) ? custom : [])];
+  }
+  function getCustomCats() {
+    try {
+      const raw = (state.cloud.notes || {})["__custom_cats__"];
+      if (raw && raw.text) {
+        const j = JSON.parse(raw.text);
+        return { ev: Array.isArray(j.ev) ? j.ev : [], exp: Array.isArray(j.exp) ? j.exp : [] };
+      }
+    } catch (_) {}
+    return { ev: [], exp: [] };
+  }
+  async function ensureCustomCat(kind, label) {
+    const clean = label.trim();
+    const cats = getCustomCats();
+    const list = cats[kind] || [];
+    const ex = list.find((c) => c.label === clean);
+    if (ex) return ex.id;
+    const id = (kind === "ev" ? "uc-" : "uxc-") + Date.now();
+    list.push({ id, label: clean });
+    cats[kind] = list;
+    const ok = await postCloud({ action: "saveNote", itemId: "__custom_cats__", text: JSON.stringify(cats), date: "", title: "" });
+    return ok ? id : null;
+  }
+  window.__toggleCustomCatIn = (selId, inId) => {
+    const s = document.getElementById(selId), inp = document.getElementById(inId);
+    if (!s || !inp) return;
+    const show = s.value === "__new__";
+    inp.classList.toggle("hidden", !show);
+    if (show) inp.focus();
+  };
+  let aePickedGeo = null, aeSugTimer = 0, aeLastSugs = [];
+  window.__searchExplorePlace = async () => {
+    const q = ($("#aeName") ? $("#aeName").value : "").trim();
+    const box = $("#aeSugBox");
+    if (!box) return;
+    if (q.length < 2) { box.innerHTML = ""; return; }
+    box.innerHTML = `<div style="font-size:11.5px;color:var(--muted)">🔍 搜尋地點建議中...</div>`;
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=4&accept-language=zh-TW,ja,en&q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+      clearTimeout(t);
+      const arr = await r.json();
+      aeLastSugs = Array.isArray(arr) ? arr : [];
+      if (!aeLastSugs.length) {
+        box.innerHTML = `<div style="font-size:11.5px;color:var(--muted)">找不到相符地點，可直接自行填寫即可。</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="ae-sugs">` + aeLastSugs.map((g, i) => {
+        const shortN = (g.display_name || "").split(",")[0];
+        return `<button class="ae-sug" type="button" onclick="window.__applyExploreSug(${i})"><b>📍 ${escHtml(shortN)}</b><span>${escHtml((g.display_name || "").slice(0, 88))}</span></button>`;
+      }).join("") + `</div>`;
+    } catch (_) {
+      box.innerHTML = `<div style="font-size:11.5px;color:var(--muted)">離線或查詢逾時，可直接自行填寫。</div>`;
+    }
+  };
+  window.__onAeNameInput = () => {
+    aePickedGeo = null;
+    clearTimeout(aeSugTimer);
+    aeSugTimer = setTimeout(() => window.__searchExplorePlace(), 650);
+  };
+  window.__applyExploreSug = (idx) => {
+    const g = aeLastSugs[idx];
+    if (!g) return;
+    const parts = (g.display_name || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const shortN = parts[0] || "";
+    const a = g.address || {};
+    const area = a.suburb || a.neighbourhood || a.city_district || a.ward || a.city || a.town || "";
+    if ($("#aeName") && shortN) $("#aeName").value = shortN;
+    if ($("#aeArea") && area) $("#aeArea").value = area;
+    if ($("#aeAddr")) $("#aeAddr").value = g.display_name || "";
+    const ext = g.extratags || {};
+    if ($("#aePhone") && !$("#aePhone").value && (ext.phone || ext["contact:phone"])) $("#aePhone").value = ext.phone || ext["contact:phone"];
+    if ($("#aeUrl") && !$("#aeUrl").value && (ext.website || ext["contact:website"])) $("#aeUrl").value = ext.website || ext["contact:website"];
+    aePickedGeo = { lat: parseFloat(g.lat), lon: parseFloat(g.lon) };
+    if ($("#aeSugBox")) $("#aeSugBox").innerHTML = `<div style="font-size:11.5px;color:var(--green);font-weight:700">✅ 已自動帶入地址與地圖座標</div>`;
+  };
+  window.__openAddExplore = () => {
+    aePickedGeo = null; aeLastSugs = [];
+    $("#vTitle").textContent = "＋ 新增探索卡片（全家雲端同步）";
+    $("#vBody").innerHTML = `<div class="f-grid">
+      <div>
+        <label class="f-lbl">店名／景點名稱 *（輸入關鍵字可自動搜尋帶入）</label>
+        <div style="display:flex;gap:6px">
+          <input class="f-in" type="text" id="aeName" placeholder="例如：敘敘苑 池袋、東京鐵塔、晴空塔..." oninput="window.__onAeNameInput()">
+          <button class="btn primary" style="flex:none" type="button" onclick="window.__searchExplorePlace()">🔍 帶入</button>
+        </div>
+        <div id="aeSugBox"></div>
+      </div>
+      <div class="f-row2">
+        <div><label class="f-lbl">類別</label><select class="f-in" id="aeCat" onchange="window.__toggleCustomCatIn('aeCat','aeCustomCat')">
+          <option value="yakiniku">🥩 燒肉</option>
+          <option value="sushi">🍣 壽司</option>
+          <option value="teamlab">✨ 美術館／景點</option>
+          <option value="other">📌 其他／未分類</option>
+          ${getCustomCats().exp.map((c) => `<option value="${c.id}">🏷️ ${escHtml(c.label)}</option>`).join("")}
+          <option value="__new__">＋ 自訂新類別...</option>
+        </select><input class="f-in hidden" type="text" id="aeCustomCat" placeholder="輸入新類別（如：🍜 拉麵、☕ 咖啡廳）" style="margin-top:6px"></div>
+        <div><label class="f-lbl">禁菸／規定</label><select class="f-in" id="aeSmoke">
+          <option value="不清楚／待確認">不清楚／待確認</option>
+          <option value="全面禁菸">🚭 全面禁菸</option>
+          <option value="分區禁菸">分區禁菸</option>
+          <option value="可吸菸">可吸菸</option>
+          <option value="不適用">不適用（景點／其他）</option>
+        </select></div>
+      </div>
+      <div class="f-row2">
+        <div><label class="f-lbl">區域（選填）</label><input class="f-in" type="text" id="aeArea" placeholder="例如：銀座／池袋／不清楚可留空"></div>
+        <div><label class="f-lbl">評分／特色（選填）</label><input class="f-in" type="text" id="aeScore" placeholder="例如：4.2、必訪、親子友善"></div>
+      </div>
+      <div class="f-row2">
+        <div><label class="f-lbl">電話（選填）</label><input class="f-in" type="text" id="aePhone" placeholder="不清楚可留空"></div>
+        <div><label class="f-lbl">官網連結（選填）</label><input class="f-in" type="url" id="aeUrl" placeholder="https://..."></div>
+      </div>
+      <div><label class="f-lbl">地址（選填，填入或用上方搜尋帶入即可標記地圖）</label><input class="f-in" type="text" id="aeAddr" placeholder="不清楚可留空"></div>
+      <div><label class="f-lbl">簡介與用餐／參觀建議（選填）</label><textarea class="f-in" id="aeDesc" rows="3" placeholder="必點菜色、訂位提醒或交通方式..."></textarea></div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:4px">
+        <button class="btn" type="button" onclick="window.__closeViewer()">取消</button>
+        <button class="btn primary" id="aeSaveBtn" type="button" onclick="window.__submitAddExplore()">☁️ 儲存並同步全家</button>
+      </div>
+    </div>`;
+    $("#viewer").classList.add("open");
+  };
+  window.__submitAddExplore = async () => {
+    const name = ($("#aeName").value || "").trim();
+    const addr = ($("#aeAddr").value || "").trim();
+    if (!name) return showToast("請至少填寫店名或景點名稱");
+    const btn = $("#aeSaveBtn");
+    btn.disabled = true; btn.textContent = "☁️ 定位與同步中...";
+    let lat = aePickedGeo ? aePickedGeo.lat : null;
+    let lon = aePickedGeo ? aePickedGeo.lon : null;
+    if (!lat && (addr || name)) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 3200);
+        const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(addr || name)}`, { signal: ctrl.signal });
+        clearTimeout(t);
+        const arr = await r.json();
+        if (arr && arr[0]) { lat = parseFloat(arr[0].lat); lon = parseFloat(arr[0].lon); }
+      } catch (_) {}
+    }
+    let cat = $("#aeCat").value;
+    if (cat === "__new__") {
+      const cl = ($("#aeCustomCat") ? $("#aeCustomCat").value : "").trim();
+      if (!cl) { btn.disabled = false; btn.textContent = "☁️ 儲存並同步全家"; return showToast("請輸入自訂類別名稱"); }
+      cat = await ensureCustomCat("exp", cl);
+      if (!cat) { btn.disabled = false; btn.textContent = "☁️ 儲存並同步全家"; return; }
+    }
+    const smoke = $("#aeSmoke").value;
+    const item = {
+      id: "ux-" + Date.now(), cat, isCustom: true,
+      areaLabel: ($("#aeArea").value || "").trim() || "其他",
+      lat: lat || 35.695, lon: lon || 139.735, name,
+      score: ($("#aeScore").value || "").trim() || "收藏",
+      timeFromHotel: "依地圖導航", smoking: smoke,
+      tags: smoke.includes("全面禁菸") ? ["nonsmoking"] : [],
+      address: addr || name,
+      phone: ($("#aePhone").value || "").trim(),
+      url: ($("#aeUrl").value || "").trim(),
+      desc: ($("#aeDesc").value || "").trim() || "自訂收藏探索地點。",
+      route: "", advice: ""
+    };
+    let cur = [];
+    try { const raw = (state.cloud.notes || {})["__custom_explore__"]; if (raw && raw.text) cur = JSON.parse(raw.text); } catch (_) {}
+    cur.push(item);
+    try {
+      const ok = await postCloud({ action: "saveNote", itemId: "__custom_explore__", text: JSON.stringify(cur), date: "", title: "" });
+      if (ok) {
+        $("#viewer").classList.remove("open");
+        showToast("✅ 已新增探索卡片並同步全家");
+        render();
+      }
+    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+    btn.disabled = false; btn.textContent = "☁️ 儲存並同步全家";
+  };
+  window.__deleteCustomExplore = async (id, ev) => {
+    if (ev) ev.stopPropagation();
+    if (!window.confirm("確定移除這張自訂探索卡片？")) return;
+    let cur = [];
+    try { const raw = (state.cloud.notes || {})["__custom_explore__"]; if (raw && raw.text) cur = JSON.parse(raw.text); } catch (_) {}
+    const next = cur.filter((x) => x.id !== id);
+    try {
+      const ok = await postCloud({ action: "saveNote", itemId: "__custom_explore__", text: next.length ? JSON.stringify(next) : "", date: "", title: "" });
+      if (ok) { showToast("🗑️ 已移除探索卡片"); render(); }
+    } catch (_) { showToast("網路連線失敗"); }
+  };
+
+  /* Interactive 3D Dual-Wheel Time Picker (Default 1 Hour + Quick Chips) */
+  let tpState = { target: "start", start: "", end: "", dur: 60, autoEnd: true, prevStart: "", prevEnd: "", prevAutoEnd: true };
+  function addMinsToHHMM(hhmm, mins) {
+    if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return "";
+    const [h, m] = hhmm.split(":").map(Number);
+    const tot = Math.min(23 * 60 + 55, h * 60 + m + mins);
+    return `${String(Math.floor(tot / 60)).padStart(2, "0")}:${String(tot % 60).padStart(2, "0")}`;
+  }
+  function buildWheelShellHtml(durHint) {
+    return `<div class="f-row2">
+        <div>
+          <label class="f-lbl">開始時間（點時鐘旋轉）</label>
+          <button class="tp-trig" id="tpStartBtn" type="button" onclick="window.__openWheel('start')"><span id="tpStartLbl">${tpState.start || "全天（未設）"}</span><span>🕒</span></button>
+        </div>
+        <div>
+          <label class="f-lbl">結束時間（自動建議）</label>
+          <button class="tp-trig" id="tpEndBtn" type="button" onclick="window.__openWheel('end')"><span id="tpEndLbl">${tpState.end || "—"}</span><span>🕒</span></button>
+        </div>
+      </div>
+      <div class="dur-chips" id="tpDurChips">
+        <span style="font-size:11px;font-weight:800;color:var(--muted);align-self:center" id="tpDurHint">${durHint || ""}</span>
+        ${[[60, "+1h"], [90, "+1.5h"], [120, "+2h"], [180, "+3h"]].map(([m, l]) => `<button class="dur-chip ${tpState.dur === m ? "is-on" : ""}" data-dm="${m}" type="button" onclick="window.__pickDur(${m})">${l}</button>`).join("")}
+      </div>
+      <div class="tp-panel hidden" id="tpPanel">
+        <div class="tp-panel-hd">
+          <span id="tpPanelTitle">🎡 旋轉選擇開始時間</span>
+          <div style="display:flex;gap:8px">
+            <button class="wx-del" style="color:var(--red)" type="button" onclick="window.__cancelWheel()">取消</button>
+            <button class="wx-del" style="color:var(--muted)" type="button" onclick="window.__clearWheelTime()">改全天</button>
+            <button class="wx-del" style="color:var(--blue)" type="button" onclick="window.__closeWheel()">完成 ✓</button>
+          </div>
+        </div>
+        <div class="wh-wrap">
+          <div class="wh-band"></div>
+          <div class="wh-col tnum" id="whHour"></div>
+          <div class="wh-colon">:</div>
+          <div class="wh-col tnum" id="whMin"></div>
+        </div>
+      </div>`;
+  }
+  function syncTpLabels() {
+    const sl = $("#tpStartLbl"), el = $("#tpEndLbl");
+    if (sl) sl.textContent = tpState.start || "全天（未設）";
+    if (el) el.textContent = tpState.end || "—";
+    const sb = $("#tpStartBtn"), eb = $("#tpEndBtn");
+    const open = $("#tpPanel") && !$("#tpPanel").classList.contains("hidden");
+    if (sb) sb.classList.toggle("is-on", open && tpState.target === "start");
+    if (eb) eb.classList.toggle("is-on", open && tpState.target === "end");
+    $$("#tpDurChips .dur-chip").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.dm) === tpState.dur));
+  }
+  function initWheelDom() {
+    const hc = $("#whHour"), mc = $("#whMin");
+    if (!hc || !mc) return;
+    hc.innerHTML = Array.from({ length: 24 }, (_, i) => `<div class="wh-item" data-v="${String(i).padStart(2, "0")}">${String(i).padStart(2, "0")}</div>`).join("");
+    mc.innerHTML = Array.from({ length: 12 }, (_, i) => `<div class="wh-item" data-v="${String(i * 5).padStart(2, "0")}">${String(i * 5).padStart(2, "0")}</div>`).join("");
+    const bindCol = (col) => {
+      let tm;
+      const readCur = () => {
+        const idx = Math.max(0, Math.min(col.children.length - 1, Math.round(col.scrollTop / 38)));
+        [...col.children].forEach((c, i) => c.classList.toggle("is-cur", i === idx));
+        const hIdx = Math.max(0, Math.min(23, Math.round(hc.scrollTop / 38)));
+        const mIdx = Math.max(0, Math.min(11, Math.round(mc.scrollTop / 38)));
+        const val = `${String(hIdx).padStart(2, "0")}:${String(mIdx * 5).padStart(2, "0")}`;
+        if (tpState.target === "start") {
+          tpState.start = val;
+          if (tpState.autoEnd) tpState.end = addMinsToHHMM(val, tpState.dur);
+        } else {
+          tpState.end = val;
+          tpState.autoEnd = false;
+        }
+        syncTpLabels();
+      };
+      col.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(readCur, 60); }, { passive: true });
+      col.addEventListener("click", (e) => {
+        const it = e.target.closest(".wh-item");
+        if (!it) return;
+        const idx = [...col.children].indexOf(it);
+        col.scrollTo({ top: idx * 38, behavior: "smooth" });
+      });
+    };
+    bindCol(hc); bindCol(mc);
+  }
+  function scrollWheelTo(hhmm) {
+    const hc = $("#whHour"), mc = $("#whMin");
+    if (!hc || !mc) return;
+    const def = hhmm && /^\d{2}:\d{2}$/.test(hhmm) ? hhmm : "12:00";
+    const [h, m] = def.split(":").map(Number);
+    const mi = Math.min(11, Math.round(m / 5));
+    hc.scrollTop = h * 38;
+    mc.scrollTop = mi * 38;
+    [...hc.children].forEach((c, i) => c.classList.toggle("is-cur", i === h));
+    [...mc.children].forEach((c, i) => c.classList.toggle("is-cur", i === mi));
+  }
+  window.__openWheel = (target) => {
+    const pnl = $("#tpPanel");
+    if (!pnl) return;
+    if (pnl.classList.contains("hidden")) {
+      tpState.prevStart = tpState.start;
+      tpState.prevEnd = tpState.end;
+      tpState.prevAutoEnd = tpState.autoEnd;
+    }
+    tpState.target = target;
+    pnl.classList.remove("hidden");
+    $("#tpPanelTitle").textContent = target === "start" ? "🎡 旋轉選擇開始時間" : "🎡 旋轉選擇結束時間";
+    if (target === "start" && !tpState.start) {
+      tpState.start = "12:00";
+      if (tpState.autoEnd) tpState.end = addMinsToHHMM("12:00", tpState.dur);
+    } else if (target === "end" && !tpState.end) {
+      tpState.end = tpState.start ? addMinsToHHMM(tpState.start, tpState.dur) : "13:00";
+    }
+    scrollWheelTo(target === "start" ? tpState.start : tpState.end);
+    syncTpLabels();
+  };
+  window.__closeWheel = () => { const p = $("#tpPanel"); if (p) p.classList.add("hidden"); syncTpLabels(); };
+  window.__cancelWheel = () => {
+    tpState.start = tpState.prevStart;
+    tpState.end = tpState.prevEnd;
+    tpState.autoEnd = tpState.prevAutoEnd;
+    window.__closeWheel();
+  };
+  $("#viewer").addEventListener("click", (e) => {
+    const pnl = $("#tpPanel");
+    if (!pnl || pnl.classList.contains("hidden")) return;
+    if (e.target.closest("#tpPanel, #tpStartBtn, #tpEndBtn, #tpDurChips")) return;
+    window.__closeWheel();
+  });
+  window.__clearWheelTime = () => {
+    if (tpState.target === "start") { tpState.start = ""; tpState.end = ""; tpState.autoEnd = true; }
+    else { tpState.end = ""; }
+    window.__closeWheel();
+  };
+  window.__pickDur = (mins) => {
+    tpState.dur = mins;
+    tpState.autoEnd = true;
+    if (tpState.start) tpState.end = addMinsToHHMM(tpState.start, mins);
+    syncTpLabels();
+  };
+  window.__fillFromExploreSelect = () => {
+    const id = $("#addExpSel") ? $("#addExpSel").value : "";
+    if (!id) return;
+    const x = getAllExplore().find((p) => p.id === id);
+    if (!x) return;
+    if ($("#addTitle")) $("#addTitle").value = x.name.replace(/^\d+｜/, "");
+    if ($("#addType")) $("#addType").value = (x.cat === "yakiniku" || x.cat === "sushi") ? "dining" : "option";
+    if ($("#addLoc")) $("#addLoc").value = x.address || "";
+    if ($("#addTips")) $("#addTips").value = [x.route ? "交通：" + x.route : "", x.advice || ""].filter(Boolean).join("\n");
+    if ($("#addDt") && ($("#addDt").value < "2026-12-30" || $("#addDt").value > "2027-01-02")) {
+      $("#addDt").value = "2026-12-31";
+      window.__updateAddTzHint();
+    }
+    showToast("已帶入：" + x.name.replace(/^\d+｜/, ""));
+  };
+  window.__addFromExplore = (expId, ev) => {
+    if (ev) ev.stopPropagation();
+    const x = getAllExplore().find((p) => p.id === expId);
+    if (!x) return;
+    window.__openAddEvent({
+      date: "2026-12-31",
+      type: (x.cat === "yakiniku" || x.cat === "sushi") ? "dining" : "option",
+      title: x.name.replace(/^\d+｜/, ""),
+      location: x.address || "",
+      tips: [x.route ? "交通：" + x.route : "", x.advice || ""].filter(Boolean).join("\n"),
+      expId: x.id
+    });
+  };
+  window.__openAddEvent = (prefill = {}) => {
+    const defDate = prefill.date || (getTodayStr() >= "2026-12-19" && getTodayStr() <= "2027-01-10" ? getTodayStr() : "2026-12-21");
+    const defType = prefill.type || "dining";
+    const defTz = suggestTzForDate(defDate);
+    tpState = { target: "start", start: prefill.time || "", end: prefill.endTime || "", dur: 60, autoEnd: true, prevStart: "", prevEnd: "", prevAutoEnd: true };
+    const allEx = getAllExplore();
+    const expCustomCats = getCustomCats().exp;
+    const expOpts = [
+      { grp: "🥩 燒肉精選", items: allEx.filter((x) => x.cat === "yakiniku") },
+      { grp: "🍣 壽司名店", items: allEx.filter((x) => x.cat === "sushi") },
+      { grp: "✨ TeamLab 美術館", items: allEx.filter((x) => x.cat === "teamlab") },
+      { grp: "📌 其他探索收藏", items: allEx.filter((x) => x.cat === "other") },
+      ...expCustomCats.map((c) => ({ grp: "🏷️ " + c.label, items: allEx.filter((x) => x.cat === c.id) }))
+    ].filter((g) => g.items.length).map((g) => `<optgroup label="${g.grp}">${g.items.map((x) => `<option value="${x.id}"${prefill.expId === x.id ? " selected" : ""}>${escHtml(x.name)}（${escHtml(x.areaLabel || "")}）</option>`).join("")}</optgroup>`).join("");
+    $("#vTitle").textContent = "＋ 新增家庭行程（同步 Google 行事曆）";
+    $("#vBody").innerHTML = `<div class="f-grid">
+      <div>
+        <label class="f-lbl">✨ 從探索卡片快速帶入（選填）</label>
+        <select class="f-in" id="addExpSel" onchange="window.__fillFromExploreSelect()">
+          <option value="">— 自行輸入，或點此挑選已收錄探索卡片 —</option>
+          ${expOpts}
+        </select>
+      </div>
+      <div class="f-row2">
+        <div><label class="f-lbl">日期 *</label><input class="f-in" type="date" id="addDt" value="${defDate}" min="2026-12-18" max="2027-01-11" onchange="window.__updateAddTzHint()"></div>
+        <div><label class="f-lbl">類別</label><select class="f-in" id="addType" onchange="window.__toggleCustomCatIn('addType','addCustomType')">
+          <option value="dining"${defType === "dining" ? " selected" : ""}>🍽️ 餐飲</option>
+          <option value="transfer"${defType === "transfer" ? " selected" : ""}>🚗 交通／接送</option>
+          <option value="ski"${defType === "ski" ? " selected" : ""}>⛷️ 滑雪</option>
+          <option value="family"${defType === "family" ? " selected" : ""}>👨‍👩‍👦 家庭／拜訪</option>
+          <option value="stay"${defType === "stay" ? " selected" : ""}>🏨 住宿</option>
+          <option value="medical"${defType === "medical" ? " selected" : ""}>🏥 醫療</option>
+          <option value="option"${defType === "option" ? " selected" : ""}>📌 其他／彈性</option>
+          ${getCustomCats().ev.map((c) => `<option value="${c.id}"${defType === c.id ? " selected" : ""}>🏷️ ${escHtml(c.label)}</option>`).join("")}
+          <option value="__new__">＋ 自訂新類別...</option>
+        </select><input class="f-in hidden" type="text" id="addCustomType" placeholder="輸入新類別（如：購物、咖啡）" style="margin-top:6px"></div>
+      </div>
+      ${buildWheelShellHtml("時長快捷：")}
+      <div>
+        <label class="f-lbl">時區</label>
+        <select class="f-in" id="addTz">
+          <option value="TPE"${defTz === "TPE" ? " selected" : ""}>🇹🇼 台灣時間 (UTC+8)</option>
+          <option value="JST"${defTz === "JST" ? " selected" : ""}>🇯🇵 日本時間 (UTC+9)</option>
+        </select>
+        <div id="addTzHint" style="font-size:11.5px;color:var(--muted);margin-top:4px">💡 依所選日期建議：${defTz === "JST" ? "日本時間 (UTC+9)" : "台灣時間 (UTC+8)"}（目前裝置：${detectDeviceTzLabel()}），可手動切換</div>
+      </div>
+      <div><label class="f-lbl">行程標題 *</label><input class="f-in" type="text" id="addTitle" value="${escHtml(prefill.title || "")}" placeholder="例如：池袋無敵家拉麵"></div>
+      <div><label class="f-lbl">地點（填入後自動產生 Google 地圖按鈕）</label><input class="f-in" type="text" id="addLoc" value="${escHtml(prefill.location || "")}" placeholder="店名或地址"></div>
+      <div><label class="f-lbl">備註／必帶物品（每行一點）</label><textarea class="f-in" id="addTips" rows="3" placeholder="例如：提前 15 分鐘排隊">${escHtml(prefill.tips || "")}</textarea></div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:4px">
+        <button class="btn" type="button" onclick="window.__closeViewer()">取消</button>
+        <button class="btn primary" id="addSaveBtn" type="button" onclick="window.__submitAddEvent()">☁️ 儲存並同步行事曆</button>
+      </div>
+    </div>`;
+    initWheelDom();
+    syncTpLabels();
+    $("#viewer").classList.add("open");
+  };
+  window.__submitAddEvent = async () => {
+    const dt = $("#addDt").value;
+    const title = ($("#addTitle").value || "").trim();
+    if (!dt || !title) return showToast("請填寫日期與行程標題");
+    const btn = $("#addSaveBtn");
+    btn.disabled = true; btn.textContent = "☁️ 同步中...";
+    const tz = $("#addTz") ? $("#addTz").value : suggestTzForDate(dt);
+    let evType = $("#addType").value;
+    if (evType === "__new__") {
+      const cl = ($("#addCustomType") ? $("#addCustomType").value : "").trim();
+      if (!cl) { btn.disabled = false; btn.textContent = "☁️ 儲存並同步行事曆"; return showToast("請輸入自訂類別名稱"); }
+      evType = await ensureCustomCat("ev", cl);
+      if (!evType) { btn.disabled = false; btn.textContent = "☁️ 儲存並同步行事曆"; return; }
+    }
+    const tips = ($("#addTips").value || "").split("\n").map((s) => s.trim()).filter(Boolean);
+    if (tpState.start) tips.unshift(`🕒 時區：${tz === "JST" ? "日本時間 (UTC+9)" : "台灣時間 (UTC+8)"}`);
+    try {
+      const ok = await postCloud({
+        action: "addEvent",
+        event: { id: "u-" + Date.now(), date: dt, time: tpState.start || "", endTime: tpState.end || "", tz, title, type: evType, location: ($("#addLoc").value || "").trim(), tips }
+      });
+      if (ok) {
+        $("#viewer").classList.remove("open");
+        showToast("✅ 已新增行程並同步 Google 行事曆");
+        render();
+      }
+    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+    btn.disabled = false; btn.textContent = "☁️ 儲存並同步行事曆";
+  };
+
+  /* Edit Event Date & Time Modal (Top-Left ✏️ 修訂) */
+  window.__openEditTime = (id, ev) => {
+    if (ev) ev.stopPropagation();
+    const item = getActiveTimeline().find((x) => x.id === id);
+    if (!item) return;
+    const defTz = (item.tz && item.tz.includes("JST")) ? "JST" : suggestTzForDate(item.date);
+    const stInit = /^\d{2}:\d{2}$/.test(item.time || "") ? item.time : "";
+    const enInit = /^\d{2}:\d{2}$/.test(item.endTime || "") ? item.endTime : "";
+    tpState = { target: "start", start: stInit, end: enInit, dur: 60, autoEnd: !enInit, prevStart: stInit, prevEnd: enInit, prevAutoEnd: !enInit };
+    $("#vTitle").textContent = "✏️ 修訂日期與時間";
+    $("#vBody").innerHTML = `<div class="f-grid">
+      <div style="padding:9px 12px;border-radius:11px;background:var(--grey-soft);border:1px solid var(--line-strong);font-weight:900;font-size:14.5px">${escHtml(item.title)}</div>
+      <div><label class="f-lbl">日期 *</label><input class="f-in" type="date" id="edDt" value="${item.date}" min="2026-12-18" max="2027-01-11" onchange="const s=document.getElementById('edTz');if(s)s.value=(this.value>='2026-12-30'&&this.value<='2027-01-08')?'JST':'TPE'"></div>
+      ${buildWheelShellHtml("時長快捷：")}
+      <div>
+        <label class="f-lbl">時區</label>
+        <select class="f-in" id="edTz">
+          <option value="TPE"${defTz === "TPE" ? " selected" : ""}>🇹🇼 台灣時間 (UTC+8)</option>
+          <option value="JST"${defTz === "JST" ? " selected" : ""}>🇯🇵 日本時間 (UTC+9)</option>
+        </select>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:4px">
+        <button class="btn" type="button" onclick="window.__closeViewer()">取消</button>
+        <button class="btn primary" id="edSaveBtn" type="button" onclick="window.__submitEditTime('${item.id}')">☁️ 儲存修訂並同步行事曆</button>
+      </div>
+    </div>`;
+    initWheelDom();
+    syncTpLabels();
+    $("#viewer").classList.add("open");
+  };
+  window.__submitEditTime = async (id) => {
+    const item = getActiveTimeline().find((x) => x.id === id);
+    if (!item) return;
+    const nd = $("#edDt").value;
+    if (!nd) return showToast("請選擇日期");
+    const tz = $("#edTz") ? $("#edTz").value : suggestTzForDate(nd);
+    const btn = $("#edSaveBtn");
+    btn.disabled = true; btn.textContent = "☁️ 同步中...";
+    const calT = CAL_TITLE_MAP[item.id] || item.title;
+    try {
+      const ok = await postCloud({
+        action: "updateEvent",
+        id: item.id, date: nd, time: tpState.start || "", endTime: tpState.end || "", tz,
+        oldDate: item.origDate || item.date, title: calT, calEventId: item.calEventId || ""
+      });
+      if (ok) {
+        $("#viewer").classList.remove("open");
+        showToast("✅ 已修訂日期時間並同步 Google 行事曆");
+        render();
+      }
+    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+    btn.disabled = false; btn.textContent = "☁️ 儲存修訂並同步行事曆";
+  };
+  function getTrashBin() { return JSON.parse(localStorage.getItem("trip_trash_bin") || "[]"); }
+  function saveTrashBin(arr) { localStorage.setItem("trip_trash_bin", JSON.stringify(arr.slice(0, 20))); }
+  window.__deleteEvPrompt = (id, ev) => {
+    if (ev) ev.stopPropagation();
+    const item = getActiveTimeline().find((x) => x.id === id);
+    if (!item) return;
+    const calT = CAL_TITLE_MAP[item.id] || item.title;
+    const isCustom = !!item.isCustom;
+    $("#vTitle").textContent = "🗑️ 移除行程確認";
+    $("#vBody").innerHTML = `
+      <div style="padding:10px 12px;border-radius:11px;background:var(--grey-soft);border:1px solid var(--line-strong);margin-bottom:8px">
+        <div style="font-size:11.5px;font-weight:800;color:var(--blue)">${item.date.replace(/-/g, "/")} ${item.time || "全天"}</div>
+        <div style="font-size:15px;font-weight:900;margin-top:2px">${escHtml(item.title)}</div>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.5">
+        ${isCustom ? "移除後將先保留於本機回收桶，8 秒內可直接點「立即復原」，或隨時至 🧰 工具箱的回收桶一鍵救回並重建行事曆。" : "這是預設行程，移除後可於 8 秒內按「立即復原」，或隨時至 🧰 工具箱的回收桶恢復顯示。"}
+      </div>
+      <label class="del-guard">
+        <input type="checkbox" id="delGuardChk">
+        <span>我確認要移除「${escHtml(item.title)}」</span>
+      </label>
+      <div class="btn-row">
+        ${isCustom
+          ? `<button class="btn danger" id="delBtnCal" type="button" disabled onclick="window.__execDeleteEv('${item.id}',true,'${item.date}',decodeURIComponent('${encodeURIComponent(calT)}'))">🗑️ 移至回收桶並移除行事曆</button>`
+          : `<button class="btn primary" id="delBtnKeep" type="button" disabled onclick="window.__execDeleteEv('${item.id}',false,'${item.date}',decodeURIComponent('${encodeURIComponent(calT)}'))">🙈 僅隱藏卡片（保留行事曆）</button>
+             <button class="btn danger" id="delBtnCal" type="button" disabled onclick="window.__execDeleteEv('${item.id}',true,'${item.date}',decodeURIComponent('${encodeURIComponent(calT)}'))">🗑️ 隱藏卡片並刪除 Google 行事曆</button>`}
+        <button class="btn" type="button" onclick="window.__closeViewer()">取消</button>
+      </div>`;
+    $("#viewer").classList.add("open");
+    const chk = $("#delGuardChk");
+    if (chk) chk.onchange = () => {
+      const k = $("#delBtnKeep"), c = $("#delBtnCal");
+      if (k) k.disabled = !chk.checked;
+      if (c) c.disabled = !chk.checked;
+    };
+  };
+  window.__execDeleteEv = async (id, delCal, dateStr, titleStr) => {
+    const target = getActiveTimeline().find((x) => x.id === id);
+    try {
+      const ok = await postCloud({ action: "deleteEvent", id, deleteCalendar: delCal, date: dateStr, title: titleStr });
+      if (ok) {
+        $("#viewer").classList.remove("open");
+        if (target && target.isCustom) {
+          const bin = getTrashBin().filter((x) => x.id !== target.id);
+          bin.unshift({ id: target.id, date: target.date, time: target.time || "", endTime: target.endTime || "", title: target.title, type: target.type || "option", location: target.location || "", tips: target.tips || [], deletedAt: new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }) });
+          saveTrashBin(bin);
+          render();
+          showToast(`已移至回收桶：${target.title}`, "↩️ 立即復原", () => window.__restoreCustomEv(target.id));
+        } else {
+          render();
+          showToast(delCal ? `已隱藏並移除行事曆：${target ? target.title : ""}` : `已隱藏卡片：${target ? target.title : ""}`, "↩️ 立即復原", () => window.__restoreHidden(id));
+        }
+      }
+    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+  };
+  window.__restoreHidden = async (id) => {
+    try {
+      const ok = await postCloud({ action: "restoreHidden", id: id || "" });
+      if (ok) { $("#viewer").classList.remove("open"); showToast("♻️ 已復原行程卡片"); render(); }
+    } catch (_) { showToast("網路連線失敗"); }
+  };
+  window.__restoreCustomEv = async (id) => {
+    const bin = getTrashBin();
+    const rec = bin.find((x) => x.id === id);
+    if (!rec) return;
+    try {
+      const ok = await postCloud({
+        action: "addEvent",
+        event: { id: "u-" + Date.now(), date: rec.date, time: rec.time || "", endTime: rec.endTime || "", title: rec.title, type: rec.type || "option", location: rec.location || "", tips: rec.tips || [] }
+      });
+      if (ok) {
+        saveTrashBin(bin.filter((x) => x.id !== id));
+        $("#viewer").classList.remove("open");
+        showToast("♻️ 已復原自訂行程並重建 Google 行事曆");
+        render();
+      }
+    } catch (_) { showToast("網路連線失敗"); }
+  };
+  window.__openTrashBin = () => {
+    const hiddenIds = state.cloud.hidden || [];
+    const customBin = getTrashBin();
+    $("#vTitle").textContent = "♻️ 回收桶與復原行程";
+    let html = "";
+    if (!hiddenIds.length && !customBin.length) {
+      html = `<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:13.5px">回收桶目前是空的，沒有可復原的行程。</div>`;
+    } else {
+      if (hiddenIds.length) {
+        html += `<div style="font-weight:800;font-size:13px;margin-bottom:6px">🙈 已隱藏的預設行程（${hiddenIds.length}）</div>`;
+        hiddenIds.forEach((hid) => {
+          const ev = D.timeline.find((x) => x.id === hid);
+          if (!ev) return;
+          html += `<div class="trash-item"><div><div style="font-size:11px;color:var(--muted)">${ev.date.replace(/-/g, "/")} ${ev.time || ""}</div><div style="font-weight:800;font-size:13.5px">${escHtml(ev.title)}</div></div><button class="btn primary" type="button" onclick="window.__restoreHidden('${hid}')">↩️ 復原</button></div>`;
+        });
+        if (hiddenIds.length > 1) html += `<div style="margin-bottom:12px"><button class="btn amber" type="button" onclick="window.__restoreHidden()">♻️ 全部復原預設行程</button></div>`;
+      }
+      if (customBin.length) {
+        html += `<div style="font-weight:800;font-size:13px;margin:10px 0 6px">🗑️ 最近刪除的自訂行程（${customBin.length}）</div>`;
+        customBin.forEach((c) => {
+          html += `<div class="trash-item"><div><div style="font-size:11px;color:var(--muted)">${c.date.replace(/-/g, "/")} ${c.time || "全天"} · 刪除於 ${c.deletedAt || ""}</div><div style="font-weight:800;font-size:13.5px">${escHtml(c.title)}</div></div><button class="btn primary" type="button" onclick="window.__restoreCustomEv('${c.id}')">↩️ 復原</button></div>`;
+        });
+      }
+    }
+    $("#vBody").innerHTML = html;
+    $("#viewer").classList.add("open");
+  };
+  window.__syncNow = () => syncFromCloud(false);
+  window.__resetPin = () => { localStorage.removeItem("trip_edit_pin"); showToast("已清除本機 PIN 碼，下次編輯時重新輸入"); };
 
   if (state.calm) document.body.classList.add("calm");
 
@@ -717,12 +1559,21 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
   }
 
-  function showToast(msg) {
+  function showToast(msg, undoLabel, undoFn) {
     const t = $("#toast");
-    t.textContent = msg;
+    t.innerHTML = "";
+    t.appendChild(document.createTextNode(msg));
+    if (undoLabel && typeof undoFn === "function") {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "toast-undo";
+      b.textContent = undoLabel;
+      b.onclick = () => { t.classList.remove("show"); undoFn(); };
+      t.appendChild(b);
+    }
     t.classList.add("show");
     clearTimeout(t._tm);
-    t._tm = setTimeout(() => t.classList.remove("show"), 2000);
+    t._tm = setTimeout(() => t.classList.remove("show"), undoFn ? 8000 : 2200);
   }
   window.__copy = (txt) => navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast("已複製：" + txt));
   function mapLink(q) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`; }
@@ -853,6 +1704,9 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
         </div>
         <div class="btn-row">
           <button class="btn" id="mCalmBtn" type="button">${state.calm ? "✨ 恢復動態背景" : "🌿 開啟極簡省電（暫停飄雪動畫）"}</button>
+          <button class="btn primary" type="button" onclick="window.__syncNow()">🔄 立即雲端同步</button>
+          <button class="btn ${(state.cloud.hidden || []).length + getTrashBin().length ? "amber" : ""}" type="button" onclick="window.__openTrashBin()">♻️ 回收桶／復原行程${(state.cloud.hidden || []).length + getTrashBin().length ? `（${(state.cloud.hidden || []).length + getTrashBin().length}）` : ""}</button>
+          <button class="btn" type="button" onclick="window.__resetPin()">🔑 重設編輯 PIN 碼</button>
         </div>
       </div>`;
     $("#viewer").classList.add("open");
@@ -1219,7 +2073,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
   };
   window.__shareEv = (id, ev) => {
     if (ev) ev.stopPropagation();
-    const item = D.timeline.find((x) => x.id === id);
+    const item = getActiveTimeline().find((x) => x.id === id);
     if (!item) return;
     const pass = item.passId ? D.passes.find((p) => p.id === item.passId) : null;
     const lines = [`📅 【2027新年假期】${item.title}`];
@@ -1235,13 +2089,15 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
       lines.push("", "⚠️ 注意事項：");
       item.tips.forEach((t) => lines.push(`• ${t}`));
     }
+    const n = (state.cloud.notes || {})[item.id];
+    if (n && n.text) lines.push("", `📝 家庭筆記：${n.text}`);
     if (item.mapQuery) lines.push("", `🗺️ Google 地圖：${mapLink(item.mapQuery)}`);
     if (item.website) lines.push(`🌐 官網：${item.website.url}`);
     openShareSheet(`2027新年假期｜${item.title}`, lines.join("\n"));
   };
   window.__shareExplore = (id, ev) => {
     if (ev) ev.stopPropagation();
-    const x = D.explore.find((p) => p.id === id);
+    const x = getAllExplore().find((p) => p.id === id);
     if (!x) return;
     const lines = [
       `🍽️ 【東京探索】${x.name}（★ ${x.score}）`,
@@ -1251,6 +2107,8 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     if (x.phone) lines.push(`📞 電話：${x.phone}`);
     if (x.route) lines.push("", `🚇 交通：${x.route}`);
     if (x.advice) lines.push("", `💡 用餐／參觀建議：${x.advice}`);
+    const n = (state.cloud.notes || {})["exp_" + x.id];
+    if (n && n.text) lines.push("", `📝 家庭筆記：${n.text}`);
     lines.push("", `🗺️ Google 地圖：${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}`);
     if (x.url) lines.push(`🌐 官網：${x.url}`);
     openShareSheet(`東京探索｜${x.name}`, lines.join("\n"));
@@ -1305,7 +2163,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     const wxDay = w && w.days ? (w.days[1] || w.days[0]) : null;
     const wxStr = wxDay ? `${city.name} ${wmoText(wxDay.code)} ${wxDay.lo}°–${wxDay.hi}°C${city.snow ? ` · ❄️ ${wxDay.snow}cm` : ""}` : `${city.name} 天氣載入中...`;
 
-    const evs = D.timeline.filter((e) => e.date === target && e.status === "confirmed");
+    const evs = getActiveTimeline().filter((e) => e.date === target && e.status === "confirmed");
     const flightEv = evs.find((e) => e.type === "flight");
     const flightPass = flightEv && flightEv.passId ? D.passes.find((p) => p.id === flightEv.passId) : null;
     const counterRow = flightPass && flightPass.details ? flightPass.details.find(([k]) => k.includes("報到櫃台")) : null;
@@ -1352,7 +2210,8 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     const selPass = sel && sel.passId ? D.passes.find((p) => p.id === sel.passId) : null;
     const selImg = (selPass && selPass.bgImg) || (sel && sel.sceneImg) || "";
     const selVan = !!(sel && sel.rowStyle === "van");
-    const selContain = !!(sel && sel.sceneFit === "contain" && !selVan);
+    const selBlend = !!(sel && sel.sceneBlend === "multiply" && !selVan);
+    const selContain = !!(sel && sel.sceneFit === "contain" && !selVan && !selBlend);
     const selPos = (sel && sel.scenePos) || (selPass && selPass.bgPos) || "center";
     let rightHtml = "";
     if (sel) {
@@ -1360,16 +2219,21 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
       const col = TYPE_COLOR[sel.type] || "var(--blue)";
       const logoHtml = selPass && selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
       rightHtml += `<div class="card">
-        ${selImg ? `<div class="insp-photo ${selVan ? "is-van-photo" : selContain ? "is-contain" : ""}" data-type="${sel.type}">
-          <img src="${selImg}" alt="${sel.title}" style="${selContain || selVan ? "" : `object-position:${selPos}`}">
-          <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
+        ${selImg ? `<div class="insp-photo ${selVan ? "is-van-photo" : selBlend ? "is-blend-photo" : selContain ? "is-contain" : ""}" data-type="${sel.type}">
+          <img src="${selImg}" alt="${sel.title}" style="${selContain || selVan || selBlend ? "" : `object-position:${selPos}`}">
+          <div class="insp-tl-row">
+            <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
+            <button class="edit-time-pill" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button>
+          </div>
+          <button class="share-fab" data-tone="${sel.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${sel.id}', event)">${UI.share3d}</button>
           ${logoHtml ? `<div class="insp-logo">${logoHtml}</div>` : ""}
         </div>` : ""}
         <div class="insp-body-clean">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          ${!selImg ? `<button class="share-fab is-sm" style="top:12px;right:12px" data-tone="${sel.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${sel.id}', event)">${UI.share3d}</button>` : ""}
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px${!selImg ? ";padding-right:40px" : ""}">
             <div class="c-ico-clean" style="color:${col}">${ic}</div>
             <div style="min-width:0">
-              ${!selImg ? `<div style="font-size:12px;font-weight:800;color:var(--blue)">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</div>` : ""}
+              ${!selImg ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--blue)"><span>${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button></div>` : ""}
               <div style="font-size:15.5px;font-weight:900">${sel.title}</div>
             </div>
           </div>
@@ -1377,6 +2241,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
           ${selPass && selPass.details ? `<div style="margin-top:8px;display:grid;gap:5px;font-size:12.5px">${selPass.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:4px"><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
           ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
           ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
+          ${renderNoteBlock(sel.id, sel.date, sel.title, sel.calEventId)}
           <div class="btn-row">
             ${selPass && selPass.links ? selPass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
             ${sel.entryUrl ? `<a class="btn amber" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
@@ -1388,8 +2253,8 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
             ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener">${sel.website.label} ↗</a>` : ""}
             ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
             ${selPass && selPass.links ? selPass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
-            <button class="btn" type="button" onclick="window.__shareEv('${sel.id}', event)">📤 分享</button>
           </div>
+          <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${sel.id}', event)">🗑️ 移除此行程</button></div>
         </div>
       </div>`;
     }
@@ -1422,7 +2287,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
   function renderInspector() {
     const box = $("#deskInspector");
     if (!box) return;
-    const sel = D.timeline.find((x) => x.id === state.selectedEvId);
+    const sel = getActiveTimeline().find((x) => x.id === state.selectedEvId);
     box.innerHTML = buildInspectorHtml(sel);
     bindDeskFx();
   }
@@ -1430,7 +2295,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
   /* 1. Unified One-Page Visual Trip Map (with Seamless Scenic Passes Merged In!) */
   function renderMap() {
     const today = getTodayStr();
-    let items = D.timeline.filter((e) => state.region === "all" || e.region === state.region);
+    let items = getActiveTimeline().filter((e) => state.region === "all" || e.region === state.region);
     if (state.passesOnly) items = items.filter((e) => !!e.passId);
     if (!state.showOpt) items = items.filter((e) => e.status === "confirmed");
 
@@ -1472,12 +2337,13 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
         const isVan = rStyle === "van";
         const isBungalow = rStyle === "bungalow";
         const isSign = rStyle === "sign";
-        const isContain = ev.sceneFit === "contain" && !isVan;
+        const isBlend = ev.sceneBlend === "multiply" && !isVan;
+        const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
         const isOpen = state.openCards.has(ev.id);
         const isActive = state.selectedEvId === ev.id;
         const isOpt = ev.status === "optional";
         const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
-        const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
+        const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
         const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt=""${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""}>` : "";
 
         leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}')">${bgDiv}
@@ -1494,6 +2360,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
                 ${ev.entryUrl ? `<span class="mpill amber">🛂 需填入境卡</span>` : ""}
                 ${ev.passId === "bus-willer" ? `<span class="mpill ice">QR 乘車碼</span>` : ""}
                 ${ev.passId && ev.passId.startsWith("shinkansen") ? `<span class="mpill amber">需綁IC卡</span>` : ""}
+                ${(() => { const cc = getCustomCats().ev.find((c) => c.id === ev.type); return cc ? `<span class="mpill blue">🏷️ ${escHtml(cc.label)}</span>` : ""; })()}
               </div>
             </div>
             <span class="chev">${UI.chev}</span>
@@ -1501,11 +2368,12 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
           <div class="p-det" onclick="event.stopPropagation()">
             <div class="p-det-inner">
             <div class="${scenicImg ? "p-det-glass" : ""}">
-              ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan ? "" : `object-position:${bgPos}`}" loading="lazy"></div>` : ""}
-              ${ev.location ? `<div class="det-loc">${UI.pin}<span>${ev.location}</span></div>` : ""}
+              ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" loading="lazy"><div class="insp-tl-row"><span class="insp-badge">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;padding-right:40px"><span style="font-size:12px;font-weight:800;color:var(--blue)">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
+              ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
               ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
               ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
               ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR">` : ""}
+              ${renderNoteBlock(ev.id, ev.date, ev.title, ev.calEventId)}
               <div class="btn-row">
                 ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
                 ${ev.entryUrl ? `<a class="btn amber" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
@@ -1517,8 +2385,8 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
                 ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
                 ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
                 ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
-                <button class="btn" type="button" onclick="window.__shareEv('${ev.id}', event)">📤 分享</button>
               </div>
+              <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${ev.id}', event)">🗑️ 移除此行程</button></div>
             </div>
             </div>
           </div>
@@ -1528,14 +2396,82 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     });
 
     const sel = visible.find((x) => x.id === state.selectedEvId);
+    const twDirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("桃園國際機場第二航廈")}&destination=${encodeURIComponent("城市商旅 高雄真愛館")}&waypoints=${encodeURIComponent("新竹縣竹北市光明六路東二段460號|嘉義民雄鵝肉亭|岡山德昌羊肉")}&travelmode=driving`;
+    const jpDirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Narita International Airport Terminal 1")}&destination=${encodeURIComponent("Japan Snowsports Madarao")}&waypoints=${encodeURIComponent("MIMARU Tokyo Ikebukuro|Tokyo Station|Iiyama Station")}&travelmode=driving`;
+    if (rMap) { try { rMap.remove(); } catch (_) {} rMap = null; }
     $("#appMain").innerHTML = `<div class="map-layout">
       <div>${leftHtml || `<div class="card" style="padding:18px;text-align:center">目前沒有符合篩選的行程</div>`}</div>
       <aside class="desk-inspector" id="deskInspector">${buildInspectorHtml(sel)}</aside>
-    </div>`;
+    </div>
+    <section class="card trip-route-card">
+      <div class="trip-route-hd">
+        <div style="font-weight:900;font-size:14.5px">🗺️ 2027 新年假期・旅程路線與地點地圖</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="dur-chip is-on" data-rz="all" type="button" onclick="window.__zoomRoute('all',this)">🌏 全程</button>
+          <button class="dur-chip" data-rz="tw" type="button" onclick="window.__zoomRoute('tw',this)">🇹🇼 台灣段</button>
+          <button class="dur-chip" data-rz="jp" type="button" onclick="window.__zoomRoute('jp',this)">🇯🇵 東京・斑尾</button>
+        </div>
+      </div>
+      <div id="tripRouteMap"></div>
+      <div class="btn-row" style="margin-top:9px">
+        <a class="btn primary" href="${twDirUrl}" target="_blank" rel="noopener">🧭 Google 地圖：台灣段路線 ↗</a>
+        <a class="btn ice" href="${jpDirUrl}" target="_blank" rel="noopener">🧭 Google 地圖：日本段路線 ↗</a>
+      </div>
+    </section>`;
 
     const pb = $("#togglePastBtn");
     if (pb) pb.onclick = () => { state.showPast = !state.showPast; render(); };
     bindDeskFx();
+    initTripRouteMap();
+  }
+
+  let rMap = null;
+  const ROUTE_STOPS = [
+    { n: 1, seg: "sg", lat: 1.3592, lon: 103.9894, name: "🇸🇬 新加坡樟宜機場 T3", dt: "12/19 出發 · 1/10 返抵", q: "Singapore Changi Airport Terminal 3" },
+    { n: 2, seg: "tw", lat: 25.0777, lon: 121.2328, name: "✈️ 桃園國際機場 T2", dt: "12/19・12/30・1/8・1/10", q: "Taoyuan International Airport Terminal 2" },
+    { n: 3, seg: "tw", lat: 24.8087, lon: 121.0398, name: "🏠 竹北家（捷寶新世紀）", dt: "12/19–21・12/23–30・1/8–10", q: "新竹縣竹北市光明六路東二段460號" },
+    { n: 4, seg: "tw", lat: 23.5553, lon: 120.4292, name: "🍽️ 嘉義民雄鵝肉亭", dt: "12/21 南下順遊", q: "嘉義民雄鵝肉亭" },
+    { n: 5, seg: "tw", lat: 22.7966, lon: 120.2966, name: "🍽️ 岡山德昌羊肉", dt: "12/21 晚餐", q: "岡山德昌羊肉" },
+    { n: 6, seg: "tw", lat: 22.6203, lon: 120.2818, name: "🏨 高雄城市商旅真愛館", dt: "12/21–12/23（含公證／牛老大／翠園）", q: "城市商旅 高雄真愛館" },
+    { n: 7, seg: "tw", lat: 25.0558, lon: 121.5303, name: "🏦 台北兆豐銀行（找董董）", dt: "12/28 台北市中山區吉林路100號", q: "兆豐銀行 台北市中山區吉林路100號" },
+    { n: 8, seg: "jp", lat: 35.7647, lon: 140.3863, name: "✈️ 東京成田機場 T1", dt: "12/30 抵達 · 1/8 返台", q: "Narita International Airport Terminal 1" },
+    { n: 9, seg: "jp", lat: 35.7336, lon: 139.7076, name: "🏨 MIMARU 東京池袋", dt: "12/30–1/3 東京住宿", q: "MIMARU Tokyo Ikebukuro" },
+    { n: 10, seg: "jp", lat: 35.6703, lon: 139.7623, name: "🍽️ 銀座晚餐（しゃぶ通／北斗）", dt: "12/31・1/1 晚間聚餐", q: "Ginza Shabu-tsu" },
+    { n: 11, seg: "jp", lat: 35.6812, lon: 139.7671, name: "🚄 東京站（北陸新幹線）", dt: "1/3 去程 · 1/8 回程轉 N'EX", q: "Tokyo Station" },
+    { n: 12, seg: "jp", lat: 36.8454, lon: 138.3586, name: "🚄 JR 飯山站", dt: "1/3・1/8 接駁轉乘", q: "Iiyama Station" },
+    { n: 13, seg: "jp", lat: 36.8467, lon: 138.2886, name: "⛷️ 斑尾高原 Japan Snowsports", dt: "1/3–1/8 滑雪住宿與課程", q: "Japan Snowsports Madarao" }
+  ];
+  window.__zoomRoute = (seg, btn) => {
+    $$("[data-rz]").forEach((b) => b.classList.toggle("is-on", b === btn));
+    if (!rMap) return;
+    const pts = (seg === "all" ? ROUTE_STOPS : ROUTE_STOPS.filter((s) => s.seg === seg)).map((s) => [s.lat, s.lon]);
+    if (pts.length) rMap.fitBounds(pts, { padding: [28, 28], maxZoom: 11 });
+  };
+  function initTripRouteMap() {
+    const el = $("#tripRouteMap");
+    if (!el) return;
+    if (typeof L === "undefined") {
+      el.innerHTML = `<div style="padding:36px 14px;text-align:center;color:var(--muted);font-size:13px">🌐 離線中，可直接點擊下方 Google 地圖路線按鈕。</div>`;
+      return;
+    }
+    rMap = L.map("tripRouteMap", { scrollWheelZoom: false }).setView([25, 125], 4);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles &copy; Esri", maxZoom: 18
+    }).addTo(rMap);
+    const coords = ROUTE_STOPS.map((s) => [s.lat, s.lon]);
+    L.polyline(coords, { color: "#0284c7", weight: 2.6, dashArray: "6 6", opacity: 0.8 }).addTo(rMap);
+    ROUTE_STOPS.forEach((s) => {
+      const bg = s.seg === "sg" ? "#0f766e" : s.seg === "tw" ? "#0e4c7a" : "#c42b2b";
+      const ic = L.divIcon({
+        className: "",
+        html: `<div style="background:${bg};color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${s.n}</div>`,
+        iconSize: [22, 22], iconAnchor: [11, 11]
+      });
+      L.marker([s.lat, s.lon], { icon: ic }).addTo(rMap)
+        .bindPopup(`<b>${s.n}. ${s.name}</b><br><span style="font-size:12px">${s.dt}</span><br><a href="${mapLink(s.q)}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>`);
+    });
+    rMap.fitBounds(coords, { padding: [26, 26], maxZoom: 10 });
+    setTimeout(() => { if (rMap) rMap.invalidateSize(); }, 160);
   }
 
   /* 2. Chronological Apple-Wallet Branded Passes */
@@ -1589,10 +2525,10 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
 
   function getFilteredExplore() {
     const q = state.search.trim().toLowerCase();
-    return D.explore.filter((x) => {
+    return getAllExplore().filter((x) => {
       if (state.exploreKey !== "all") {
         const k = state.exploreKey;
-        if (["yakiniku", "sushi", "teamlab"].includes(k)) { if (x.cat !== k) return false; }
+        if (["yakiniku", "sushi", "teamlab", "other"].includes(k) || k.startsWith("uxc-")) { if (x.cat !== k) return false; }
         else if (!(x.tags || []).includes(k)) return false;
       }
       if (q && !(x.name + x.desc + x.address + (x.award || "") + (x.areaLabel || "")).toLowerCase().includes(q)) return false;
@@ -1630,7 +2566,9 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     const groups = [
       { cat: "yakiniku", label: "🥩 東京燒肉精選", unit: "選", cls: "ec-yakiniku" },
       { cat: "sushi", label: "🍣 東京壽司名店", unit: "選", cls: "ec-sushi" },
-      { cat: "teamlab", label: "✨ TeamLab 美術館", unit: "館", cls: "ec-teamlab" }
+      { cat: "teamlab", label: "✨ TeamLab 美術館", unit: "館", cls: "ec-teamlab" },
+      { cat: "other", label: "📌 其他探索收藏", unit: "處", cls: "ec-other" },
+      ...getCustomCats().exp.map((c) => ({ cat: c.id, label: "🏷️ " + c.label, unit: "處", cls: "ec-other" }))
     ];
     let listHtml = `<div class="det-tips warn" style="margin-bottom:2px">⚠️ 12/30–1/3 年末年始多有公休，訂位前請先確認；未滿 20 歲不可入吸菸區。</div>`;
     groups.forEach((g, gIdx) => {
@@ -1663,16 +2601,19 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
           </div>
           <div class="exp-det" onclick="event.stopPropagation()">
             <div class="exp-det-inner">
-            <div style="font-size:13.5px;line-height:1.5">${x.desc}</div>
+            <button class="share-fab is-sm" data-tone="${x.cat}" type="button" title="分享餐廳與資訊" aria-label="分享餐廳與資訊" onclick="window.__shareExplore('${x.id}', event)">${UI.share3d}</button>
+            <div style="font-size:13.5px;line-height:1.5;padding-right:40px">${x.desc}</div>
             ${x.route ? `<div class="det-tips" style="margin-top:7px"><div><b>🚇 從 MIMARU 出發：</b>${x.route}</div></div>` : ""}
             ${x.advice ? `<div class="det-tips warn" style="margin-top:6px"><div><b>💡 用餐／參觀建議：</b>${x.advice}</div></div>` : ""}
             <div class="det-loc">${UI.pin}<span>${x.address}</span></div>
+            ${renderNoteBlock("exp_" + x.id, "", "", "")}
             <div class="btn-row">
               <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>
+              <button class="btn ice" type="button" onclick="window.__addFromExplore('${x.id}', event)">📅 加入行程</button>
               ${x.phone ? `<a class="btn" href="tel:${x.phone}">${UI.phone}<span>${x.phone}</span></a>` : ""}
               ${x.url ? `<a class="btn" href="${x.url}" target="_blank" rel="noopener">官網 ↗</a>` : ""}
-              <button class="btn" type="button" onclick="window.__shareExplore('${x.id}', event)">📤 分享</button>
             </div>
+            ${x.isCustom ? `<div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteCustomExplore('${x.id}', event)">🗑️ 移除此探索卡片</button></div>` : ""}
             </div>
           </div>
         </div>`;
@@ -1746,16 +2687,20 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
     if (state.tab === "map") {
       const regs = [["all", "全部"], ["tw", "台灣 12/19–29"], ["tokyo", "東京 12/30–1/3"], ["madarao", "斑尾 1/3–8"]];
       chips.innerHTML = regs.map(([k, l]) => `<button class="chip" data-reg="${k}" aria-pressed="${state.region === k && !state.passesOnly}">${l}</button>`).join("")
-        + `<span class="chip-sep"></span><button class="chip spot" id="passOnlyBtn" aria-pressed="${state.passesOnly}">🎫 只看票證與住宿</button>`;
+        + `<span class="chip-sep"></span><button class="chip spot" id="passOnlyBtn" aria-pressed="${state.passesOnly}">🎫 只看票證與住宿</button>`
+        + `<button class="chip spot" id="addEvBtn" type="button">＋ 新增行程</button>`;
       $$("[data-reg]", chips).forEach((b) => b.onclick = () => { state.region = b.dataset.reg; state.passesOnly = false; render(); });
       $("#passOnlyBtn").onclick = () => { state.passesOnly = !state.passesOnly; render(); };
+      $("#addEvBtn").onclick = () => window.__openAddEvent();
     } else if (state.tab === "explore") {
       const p1 = [["all", "全部"], ["ikebukuro", "📍 池袋周邊"], ["azabudai", "📍 麻布台·赤坂"], ["shinjuku", "📍 新宿"], ["shibuya", "📍 澀谷·惠比壽"]];
       const p2 = [["top", "🏆 4.0+名店"], ["kids", "👨‍👩‍👦 親子首選"], ["nonsmoking", "🚭 全面禁菸"]];
-      const p3 = [["yakiniku", "🥩 燒肉"], ["sushi", "🍣 壽司"], ["teamlab", "✨ TeamLab"]];
+      const p3 = [["yakiniku", "🥩 燒肉"], ["sushi", "🍣 壽司"], ["teamlab", "✨ TeamLab"], ...getCustomCats().exp.map((c) => [c.id, "🏷️ " + c.label])];
       const mk = (arr, cls = "") => arr.map(([k, l]) => `<button class="chip ${cls}" data-ekey="${k}" aria-pressed="${state.exploreKey === k}">${l}</button>`).join("");
-      chips.innerHTML = mk(p1, "spot") + `<span class="chip-sep"></span>` + mk(p2) + `<span class="chip-sep"></span>` + mk(p3);
+      chips.innerHTML = mk(p1, "spot") + `<span class="chip-sep"></span>` + mk(p2) + `<span class="chip-sep"></span>` + mk(p3)
+        + `<span class="chip-sep"></span><button class="chip spot" id="addExpBtn" type="button">＋ 新增探索</button>`;
       $$("[data-ekey]", chips).forEach((b) => b.onclick = () => { state.exploreKey = b.dataset.ekey; render(); });
+      $("#addExpBtn").onclick = () => window.__openAddExplore();
     }
   }
 
@@ -1800,6 +2745,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
   }, { passive: true });
 
   render();
+  syncFromCloud(true);
   refreshWeather();
   refreshFx();
 })();
