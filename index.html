@@ -167,10 +167,15 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
   .exp-det{font-size:14px}
 }
 
-.puzzle-stack{border-radius:16px;overflow:visible;display:flex;flex-direction:column;gap:0;box-shadow:0 6px 18px -4px rgba(22,44,78,.16)}
-.p-node{--gdir:135deg;position:relative;max-width:100%;min-height:52px;background:linear-gradient(var(--gdir),rgba(255,255,255,.97) 0%,rgba(247,250,254,.93) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(135,165,198,.48);border-left:5px solid var(--blue);border-top-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(20,40,70,.10);cursor:pointer;transition:transform .28s cubic-bezier(.22,1.12,.36,1),margin .28s cubic-bezier(.22,1.12,.36,1),box-shadow .28s ease,border-radius .24s ease,border-color .18s ease,opacity .22s ease;overflow:hidden}
+.puzzle-stack{border-radius:18px;overflow:visible;display:flex;flex-direction:column;gap:0;padding-top:2px}
+.p-node{--gdir:135deg;position:relative;max-width:100%;min-height:54px;border-radius:16px 16px 6px 6px;padding-bottom:6px;background:linear-gradient(var(--gdir),rgba(255,255,255,.98) 0%,rgba(246,250,255,.94) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(135,165,198,.46);border-left:5px solid var(--blue);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 14px -4px rgba(14,34,68,.16),0 2px 6px rgba(14,34,68,.06);cursor:pointer;transition:transform .34s cubic-bezier(.18,1.15,.32,1),margin .34s cubic-bezier(.18,1.15,.32,1),box-shadow .3s ease,border-radius .26s ease,border-color .2s ease,opacity .26s ease;overflow:hidden;will-change:transform}
 .p-node:nth-child(even){--gdir:315deg}
-.p-node + .p-node{margin-top:-1px}
+.p-node + .p-node{margin-top:-8px}
+.p-node:last-child{border-radius:16px;padding-bottom:0;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 14px -4px rgba(14,34,68,.16),0 8px 20px -6px rgba(14,34,68,.16)}
+.p-node:active{transform:scale(.984);transition-duration:.08s}
+.p-node::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(108deg,transparent 25%,rgba(255,255,255,.52) 48%,transparent 70%);transform:translateX(-120%);opacity:0}
+.p-node.is-open::after{animation:walletSheen .65s cubic-bezier(.22,1,.36,1)}
+@keyframes walletSheen{0%{transform:translateX(-110%);opacity:.9}100%{transform:translateX(120%);opacity:0}}
 /* Wide-Spectrum Bright High-Contrast Category Gradients */
 .p-node[data-type="flight"]{border-left-color:var(--ic-flight);background:linear-gradient(var(--gdir),#d8f0ff 0%,#ffffff 66%)}
 .p-node[data-type="transfer"]{border-left-color:var(--ic-trans);background:linear-gradient(var(--gdir),#ccf7f1 0%,#ffffff 66%)}
@@ -186,6 +191,7 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 .p-bg-img.is-cover{inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.06) 28%,rgba(0,0,0,.38) 48%,rgba(0,0,0,.88) 68%,#000 82%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.06) 28%,rgba(0,0,0,.38) 48%,rgba(0,0,0,.88) 68%,#000 82%,#000 100%)}
 .p-bg-img.is-right{right:0;top:-8%;width:auto;max-width:60%;height:116%;object-fit:contain;object-position:right center;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%)}
 .p-bg-img.is-contain-bg{top:-8%;height:116%;right:0}
+.p-bg-img.is-eva-banner{top:-6%;height:112%;right:0;max-width:65%}
 .p-bg-img.is-van-banner{top:auto;bottom:-2px;height:104%;right:-4px}
 .p-bg-img.is-bungalow-banner{top:-11%;height:122%;right:0}
 .p-bg-img.is-sign-banner{top:-11%;height:122%;right:0}
@@ -203,11 +209,9 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 .insp-body-clean{padding:13px 15px 15px}
 .mob-photo{width:100%;aspect-ratio:16/9;border-radius:11px;overflow:hidden;margin:6px 0 8px;background:#dce7f2}
 .mob-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.p-node:first-child{border-top-width:1px;border-top-left-radius:16px;border-top-right-radius:16px}
-.p-node:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
-.p-node:hover{z-index:4;transform:translateX(3px) scale(1.007);box-shadow:0 8px 20px -4px rgba(22,44,78,.22);border-color:var(--blue)}
-.p-node.is-active,.p-node.is-open{z-index:6;border:1.5px solid var(--blue);border-radius:16px !important;margin:8px 0 !important;transform:translateY(-3px) scale(1.012);box-shadow:0 14px 30px -6px rgba(16,40,76,.28)}
-.puzzle-stack:has(.p-node.is-open) .p-node:not(.is-open){opacity:.84}
+.p-node:hover{z-index:4;transform:translateY(-2px) scale(1.006);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -6px 16px -4px rgba(14,34,68,.20),0 8px 20px -4px rgba(22,44,78,.20);border-color:var(--blue)}
+.p-node.is-active,.p-node.is-open{z-index:8;border:1.5px solid var(--blue);border-radius:18px !important;padding-bottom:0;margin:10px 0 !important;transform:translateY(-4px) scale(1.014);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 20px 38px -10px rgba(10,32,68,.34),0 0 0 1.5px rgba(2,132,199,.42)}
+.puzzle-stack:has(.p-node.is-open) .p-node:not(.is-open){transform:scale(.984);opacity:.78}
 .p-node.is-opt{opacity:.82}
 .p-hd{display:flex;align-items:center;gap:10px;padding:9px 12px}
 /* No-background crisp enlarged SVG icon */
@@ -290,15 +294,20 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
   #tokyoMap{height:560px}
 }
 .exp-list{display:flex;flex-direction:column;gap:8px}
-.exp-folder{border-radius:16px;overflow:hidden;box-shadow:0 6px 18px -4px rgba(22,44,78,.16);border:1px solid rgba(135,165,198,.45);background:var(--surface-solid)}
-.exp-folder-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;color:#fff;cursor:pointer;font-weight:900;font-size:14.5px;user-select:none}
-.exp-folder-hd .exp-fchev{display:inline-flex;transition:transform .2s ease}
+.exp-folder{border-radius:18px;overflow:visible;background:transparent}
+.exp-folder-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;color:#fff;cursor:pointer;font-weight:900;font-size:14.5px;user-select:none;border-radius:16px 16px 8px 8px;box-shadow:0 4px 12px rgba(14,34,68,.16);position:relative;z-index:1}
+.exp-folder.is-collapsed .exp-folder-hd{border-radius:16px}
+.exp-folder-hd .exp-fchev{display:inline-flex;transition:transform .24s cubic-bezier(.22,1.12,.36,1)}
+.exp-folder-body{display:flex;flex-direction:column;margin-top:-6px;padding-top:0}
 .exp-folder.is-collapsed .exp-folder-body{display:none}
 .exp-folder.is-collapsed .exp-fchev{transform:rotate(-90deg)}
-.exp-item{border-top:1px solid var(--line);padding:9px 13px;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.97) 0%,rgba(247,250,254,.93) 100%);transition:transform .26s cubic-bezier(.22,1.12,.36,1),box-shadow .26s ease,background .18s}
-.exp-item:nth-child(even){background:linear-gradient(315deg,rgba(244,248,255,.95) 0%,rgba(255,255,255,.98) 100%)}
-.exp-item:first-child{border-top:0}
-.exp-item.is-open{background:#fff;box-shadow:inset 4px 0 0 var(--blue),0 8px 20px -6px rgba(16,40,76,.18);position:relative;z-index:3}
+.exp-item{position:relative;border-radius:15px 15px 6px 6px;padding:10px 13px 14px;margin-top:-7px;cursor:pointer;border:1px solid rgba(135,165,198,.42);background:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(246,250,255,.94) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 12px -4px rgba(14,34,68,.14);transition:transform .34s cubic-bezier(.18,1.15,.32,1),margin .34s cubic-bezier(.18,1.15,.32,1),box-shadow .3s ease,border-radius .26s ease,opacity .26s ease;overflow:hidden;will-change:transform}
+.exp-item:nth-child(even){background:linear-gradient(315deg,rgba(243,248,255,.96) 0%,rgba(255,255,255,.99) 100%)}
+.exp-item:first-child{margin-top:0}
+.exp-item:last-child{border-radius:15px;padding-bottom:10px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 -5px 12px -4px rgba(14,34,68,.14),0 8px 18px -6px rgba(14,34,68,.15)}
+.exp-item:active{transform:scale(.984);transition-duration:.08s}
+.exp-item.is-open{background:#fff;border:1.5px solid var(--blue);border-radius:17px !important;padding-bottom:11px;margin:9px 0 !important;transform:translateY(-3px) scale(1.012);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 18px 34px -8px rgba(10,32,68,.28),0 0 0 1.5px rgba(2,132,199,.38);z-index:6}
+.exp-folder-body:has(.exp-item.is-open) .exp-item:not(.is-open){transform:scale(.985);opacity:.80}
 .exp-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .exp-row-title{font-size:14.5px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exp-row-sub{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px}
@@ -986,15 +995,17 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
         const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
         const scenicImg = (pass && pass.bgImg) || ev.sceneImg || "";
         const rowBanner = ev.rowImg || (pass && pass.rowImg) || scenicImg;
-        const isVan = ev.rowStyle === "van";
-        const isBungalow = ev.rowStyle === "bungalow";
-        const isSign = ev.rowStyle === "sign";
+        const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
+        const isEva = rStyle === "eva";
+        const isVan = rStyle === "van";
+        const isBungalow = rStyle === "bungalow";
+        const isSign = rStyle === "sign";
         const isContain = ev.sceneFit === "contain" && !isVan;
         const isOpen = state.openCards.has(ev.id);
         const isActive = state.selectedEvId === ev.id;
         const isOpt = ev.status === "optional";
-        const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 52%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
-        const rowCls = isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
+        const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
+        const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
         const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt=""${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""}>` : "";
 
         leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}')">${bgDiv}
