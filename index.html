@@ -354,7 +354,7 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
 .viewer.open{display:flex}
 .cdrawer{position:fixed;inset:0;z-index:55;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .22s ease}
 .cdrawer.open{transform:translateY(0);opacity:1;pointer-events:auto}
-#couponFrame{flex:1;width:100%;border:0;background:#fff}
+#couponFrame,#docFrame{flex:1;width:100%;border:0;background:#fff}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--surface-solid);border-bottom:1px solid var(--line)}
 .vbar b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vscroll{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
@@ -533,6 +533,15 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     <a class="btn" href="https://waynewcchen-cell.github.io/japan-coupons/" target="_blank" rel="noopener">↗ 另開</a>
   </div>
   <iframe id="couponFrame" title="日本優惠券夾" allow="clipboard-write"></iframe>
+</div>
+
+<div class="cdrawer" id="docDrawer" role="dialog" aria-modal="true" aria-label="票證與收據預覽">
+  <div class="vbar">
+    <button class="btn primary" id="dBackBtn" type="button">← 返回行程</button>
+    <b id="dTitle" style="flex:1;text-align:center">📄 文件預覽</b>
+    <a class="btn" id="dExtLink" href="#" target="_blank" rel="noopener">↗ 另開</a>
+  </div>
+  <iframe id="docFrame" title="票證與收據預覽"></iframe>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1004,9 +1013,18 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
     $("#couponDrawer").classList.add("open");
   };
   $("#cBackBtn").onclick = () => $("#couponDrawer").classList.remove("open");
+  window.__openDoc = (url, title, ev) => {
+    if (ev) ev.preventDefault();
+    $("#dTitle").textContent = title || "📄 文件預覽";
+    $("#dExtLink").href = url;
+    $("#docFrame").src = url;
+    $("#docDrawer").classList.add("open");
+  };
+  $("#dBackBtn").onclick = () => { $("#docDrawer").classList.remove("open"); };
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       $("#couponDrawer").classList.remove("open");
+      $("#docDrawer").classList.remove("open");
       $("#viewer").classList.remove("open");
     }
   });
@@ -1137,7 +1155,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
             ${sel.appLink ? `<a class="btn primary" href="${sel.appLink.url}" target="_blank" rel="noopener">${sel.appLink.label} ↗</a>` : ""}
             ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener">${sel.website.label} ↗</a>` : ""}
             ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-            ${selPass && selPass.links ? selPass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+            ${selPass && selPass.links ? selPass.links.map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
           </div>
         </div>
       </div>`;
@@ -1264,7 +1282,7 @@ html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;col
                 ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener">${ev.appLink.label} ↗</a>` : ""}
                 ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
                 ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-                ${pass && pass.links ? pass.links.map((l) => `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+                ${pass && pass.links ? pass.links.map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
               </div>
             </div>
             </div>
