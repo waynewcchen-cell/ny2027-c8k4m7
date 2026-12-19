@@ -352,6 +352,19 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
 .exp-det-inner{position:relative;overflow:hidden}
 .card.is-open .exp-det,.exp-item.is-open .exp-det{grid-template-rows:1fr;opacity:1;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}
 
+.mob-photo.is-auto-fallback,.insp-photo.is-auto-fallback{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f294a 0%,#1e4e79 48%,#38bdf8 100%);color:#fff}
+.mob-photo.is-auto-fallback[data-type="dining"],.insp-photo.is-auto-fallback[data-type="dining"]{background:linear-gradient(135deg,#7c2d12 0%,#c2410c 52%,#fdba74 100%)}
+.mob-photo.is-auto-fallback[data-type="stay"],.insp-photo.is-auto-fallback[data-type="stay"]{background:linear-gradient(135deg,#14532d 0%,#15803d 55%,#86efac 100%)}
+.mob-photo.is-auto-fallback[data-type="transfer"],.insp-photo.is-auto-fallback[data-type="transfer"]{background:linear-gradient(135deg,#134e4a 0%,#0d9488 55%,#5eead4 100%)}
+.mob-photo.is-auto-fallback[data-type="ski"],.insp-photo.is-auto-fallback[data-type="ski"]{background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#a5b4fc 100%)}
+.mob-photo.is-auto-fallback[data-type="family"],.insp-photo.is-auto-fallback[data-type="family"]{background:linear-gradient(135deg,#713f12 0%,#ca8a04 55%,#fde68a 100%)}
+.mob-photo.is-auto-fallback[data-type="medical"],.insp-photo.is-auto-fallback[data-type="medical"]{background:linear-gradient(135deg,#881337 0%,#e11d48 55%,#fda4af 100%)}
+.mob-photo.is-auto-fallback[data-type="civic"],.insp-photo.is-auto-fallback[data-type="civic"]{background:linear-gradient(135deg,#3b0764 0%,#7c3aed 55%,#c4b5fd 100%)}
+.mob-photo.is-auto-fallback::after,.insp-photo.is-auto-fallback::after{content:attr(data-fb-label);font-size:13px;font-weight:800;letter-spacing:.04em;opacity:.92;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.28)}
+.pass-gallery.is-auto-fallback{display:flex;align-items:center;justify-content:center;min-height:110px;border-radius:12px;background:linear-gradient(135deg,#0f294a 0%,#1e4e79 55%,#38bdf8 100%);color:#fff;font-size:12.5px;font-weight:800}
+.p-det,.exp-det,.pass-body{cursor:pointer}
+.btn-row a,.btn-row button{cursor:pointer}
+
 /* Floating 4-Tab Liquid Glass Bottom Nav (No Tools Tab -> Cleaner & Roomier!) */
 .bnav{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,253,250,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(24,36,54,.18),0 0 0 1px rgba(68,52,38,.08);max-width:calc(100vw - 16px)}
 .bnav button,.bnav a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
@@ -1711,6 +1724,80 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   window.__copy = (txt) => navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast("已複製：" + txt));
   function mapLink(q) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`; }
 
+  /* Origin / Destination Dual Google Maps Links for Flight & Transfer Cards */
+  function cleanLocPart(raw) {
+    return String(raw || "")
+      .replace(/（[^）]*(?:抵達|接駁|西口步行|Check-in|已付清|自由座)[^）]*）/gi, "")
+      .replace(/\([^)]*(?:JST|TPE|SIN|arrival)[^)]*\)/gi, "")
+      .trim();
+  }
+  function getRouteMapQueries(ev) {
+    if (!ev) return null;
+    if (ev.originMapQuery && ev.destMapQuery) {
+      return {
+        originQuery: ev.originMapQuery,
+        destQuery: ev.destMapQuery,
+        originLabel: ev.originLabel || "出發地地圖",
+        destLabel: ev.destLabel || "目的地地圖"
+      };
+    }
+    const isRouteType = ev.type === "flight" || ev.type === "transfer" || ev.type === "transport"
+      || ["plane", "car", "bus", "shinkansen"].includes(ev.icon);
+    if (!isRouteType || !ev.location || !ev.location.includes("→")) return null;
+    const parts = ev.location.split("→").map(cleanLocPart).filter(Boolean);
+    if (parts.length < 2) return null;
+    return {
+      originQuery: parts[0],
+      destQuery: parts[parts.length - 1],
+      originLabel: "出發地地圖",
+      destLabel: "目的地地圖"
+    };
+  }
+  function renderMapButtonsHtml(ev, singleLabel = "Google 地圖") {
+    const rq = getRouteMapQueries(ev);
+    if (rq) {
+      return `<a class="btn" href="${mapLink(rq.originQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.originLabel}</span></a>`
+        + `<a class="btn" href="${mapLink(rq.destQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.destLabel}</span></a>`;
+    }
+    return ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${singleLabel}</span></a>` : "";
+  }
+
+  /* Auto Keyword Image Resolver + Safe Gradient Fallback (Zero Broken Images) */
+  function resolveAutoImg(ev) {
+    if (!ev) return "";
+    const hay = `${ev.title || ""} ${ev.location || ""} ${ev.type || ""} ${(ev.keywords || []).join(" ")}`.toLowerCase();
+    if (/ski|snow|滑雪|斑尾|madarao|雪場/.test(hay)) return "img/pass-madarao.jpg";
+    if (/flight|長榮|eva|br\d|機場|airport|narita|changi|taoyuan/.test(hay)) return "img/pass-eva.jpg";
+    if (/新幹線|shinkansen|hakutaka|n'ex|nex/.test(hay)) return "img/scene-nex.jpg";
+    if (/高鐵|thsr|hsr/.test(hay)) return "img/scene-thsr.jpg";
+    if (/willer|巴士|bus/.test(hay)) return "img/pass-willer.jpg";
+    if (/接機|送機|uber|vito|包車|transfer|接送/.test(hay)) return "img/scene-van.jpg";
+    if (/mimaru|池袋|hotel|飯店|住宿|stay/.test(hay)) return "img/pass-mimaru.jpg";
+    if (/診所|牙醫|疫苗|門診|醫院|clinic|medical/.test(hay)) return "img/scene-clinic.jpg";
+    if (/北埔|南埔|家族|聚會|family/.test(hay)) return "img/scene-family.jpg";
+    if (/竹北|家|home/.test(hay)) return "img/scene-zhubei.jpg";
+    if (/銀座|東京|壽司|燒肉|拉麵|すき焼き|しゃぶ通|jp|tokyo|japan/.test(hay) || ev.region === "tokyo" || ev.region === "madarao") {
+      return ev.type === "dining" ? "img/scene-dining-jp.jpg" : "img/pass-mimaru.jpg";
+    }
+    if (ev.type === "dining") return "img/scene-dining-tw.jpg";
+    return "img/bg-ski.jpg";
+  }
+  window.__imgFallback = (imgEl, type, label) => {
+    if (!imgEl || imgEl.dataset.fbDone) return;
+    imgEl.dataset.fbDone = "1";
+    const box = imgEl.parentElement;
+    if (imgEl.classList.contains("p-bg-img")) {
+      imgEl.style.display = "none";
+      return;
+    }
+    imgEl.style.display = "none";
+    if (box) {
+      box.classList.add("is-auto-fallback");
+      box.setAttribute("data-type", type || "option");
+      box.setAttribute("data-fb-label", label ? String(label).slice(0, 14) : "2027 新年假期");
+    }
+  };
+
   /* 4-Mode Sky Engine */
   function drawStars() {
     const isMob = window.innerWidth < 860;
@@ -2202,7 +2289,37 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     setTimeout(go, 340);
   }
 
-  window.__selectEv = (id) => {
+  /* Unified Click-Anywhere-to-Collapse for Expanded Cards (Mobile & iPad Touch Friendly) */
+  function collapseAllOpenCards() {
+    if (!state.openCards.size) return;
+    state.openCards.clear();
+    $$("[data-evid].is-open").forEach((el) => {
+      el.classList.remove("is-open", "is-active");
+      const inner = el.querySelector(".p-det-inner");
+      if (inner) inner.innerHTML = "";
+    });
+    $$("[data-cid].is-open").forEach((el) => {
+      el.classList.remove("is-open");
+      if (el.dataset.cid && el.dataset.cid.startsWith("x_")) {
+        const inner = el.querySelector(".exp-det-inner");
+        if (inner) inner.innerHTML = "";
+      }
+    });
+  }
+  document.addEventListener("click", (e) => {
+    if (!state.openCards.size) return;
+    const t = e.target;
+    if (!t || !t.closest) return;
+    // Do not collapse when clicking interactive controls, links, inputs, modals, or nav
+    if (t.closest("a, button, input, textarea, select, label, iframe, .note-box, .carry-box, .near-cpn, .bnav, .sticky-hd, .viewer, .cdrawer, .wx-drawer, .nd-strip, #tripRouteMap, #tokyoMap, .leaflet-container")) return;
+    // Card headers/rows already handle their own toggle logic
+    if (t.closest(".p-hd, .brand-hd, .exp-row-top, .exp-folder-hd")) return;
+    // Clicking blank background, overlay, or non-interactive card body collapses the open card
+    collapseAllOpenCards();
+  });
+
+  window.__selectEv = (id, ev) => {
+    if (ev && ev.target && ev.target.closest("a, button, input, textarea, select, label, .note-box, .carry-box, .near-cpn")) return;
     state.selectedEvId = id;
     if (window.innerWidth < 860) {
       const clickedEl = document.querySelector(`[data-evid="${id}"]`);
@@ -2230,7 +2347,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     renderInspector();
   };
 
-  window.__toggleCard = (id) => {
+  window.__toggleCard = (id, ev) => {
+    if (ev && ev.target && ev.target.closest("a, button, input, textarea, select, label, .note-box, .carry-box, .near-cpn")) return;
     const clickedEl = document.querySelector(`[data-cid="${id}"]`);
     const beforeTop = clickedEl ? clickedEl.getBoundingClientRect().top : null;
     const wasOpen = state.openCards.has(id);
@@ -2501,7 +2619,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
   function buildInspectorHtml(sel) {
     const selPass = sel && sel.passId ? D.passes.find((p) => p.id === sel.passId) : null;
-    const selImg = (selPass && selPass.bgImg) || (sel && sel.sceneImg) || "";
+    const selImg = (selPass && selPass.bgImg) || (sel && sel.sceneImg) || resolveAutoImg(sel);
     const selVan = !!(sel && sel.rowStyle === "van");
     const selBlend = !!(sel && sel.sceneBlend === "multiply" && !selVan);
     const selContain = !!(sel && sel.sceneFit === "contain" && !selVan && !selBlend);
@@ -2513,7 +2631,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       const logoHtml = selPass && selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
       rightHtml += `<div class="card">
         ${selImg ? `<div class="insp-photo ${selVan ? "is-van-photo" : selBlend ? "is-blend-photo" : selContain ? "is-contain" : ""}" data-type="${sel.type}">
-          <img src="${selImg}" alt="${sel.title}" style="${selContain || selVan || selBlend ? "" : `object-position:${selPos}`}">
+          <img src="${selImg}" alt="${escHtml(sel.title)}" style="${selContain || selVan || selBlend ? "" : `object-position:${selPos}`}" onerror="window.__imgFallback(this,'${sel.type}',decodeURIComponent('${encodeURIComponent(sel.title)}'))">
           <div class="insp-tl-row">
             <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
             <button class="edit-time-pill" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button>
@@ -2541,13 +2659,13 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             ${selPass && selPass.links ? selPass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
             ${sel.entryUrl ? `<a class="btn amber" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
             ${selPass && selPass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${selPass.id}')">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
-            ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}')">🗣️ 中日英大字卡</button>` : ""}
-            ${sel.mapQuery ? `<a class="btn" href="${mapLink(sel.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>` : ""}
-            ${sel.phone ? `<a class="btn" href="tel:${sel.phone}">${UI.phone}<span>${sel.phone}</span></a>` : ""}
-            ${sel.appLink ? `<a class="btn primary" href="${sel.appLink.url}" target="_blank" rel="noopener">${sel.appLink.label} ↗</a>` : ""}
-            ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener">${sel.website.label} ↗</a>` : ""}
-            ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-            ${selPass && selPass.links ? selPass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+            ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
+            ${renderMapButtonsHtml(sel, "Google 地圖")}
+            ${sel.phone ? `<a class="btn" href="tel:${sel.phone}" onclick="event.stopPropagation()">${UI.phone}<span>${sel.phone}</span></a>` : ""}
+            ${sel.appLink ? `<a class="btn primary" href="${sel.appLink.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${sel.appLink.label} ↗</a>` : ""}
+            ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${sel.website.label} ↗</a>` : ""}
+            ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="event.stopPropagation();window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
+            ${selPass && selPass.links ? selPass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="event.stopPropagation();window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("") : ""}
           </div>
           <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${sel.id}', event)">🗑️ 移除此行程</button></div>
         </div>
@@ -2590,14 +2708,14 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
   function buildMobileEvDetHtml(ev) {
     const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
-    const scenicImg = (pass && pass.bgImg) || ev.sceneImg || "";
+    const scenicImg = (pass && pass.bgImg) || ev.sceneImg || resolveAutoImg(ev);
     const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
     const isVan = rStyle === "van";
     const isBlend = ev.sceneBlend === "multiply" && !isVan;
     const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
     const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
     return `<div class="${scenicImg ? "p-det-glass" : ""}">
-      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
+      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${escHtml(ev.title)}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async" onerror="window.__imgFallback(this,'${ev.type}',decodeURIComponent('${encodeURIComponent(ev.title)}'))"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
       ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
       ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
       ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
@@ -2610,12 +2728,12 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         ${ev.entryUrl ? `<a class="btn amber" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
         ${pass && pass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${pass.id}', event)">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
         ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
-        ${ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener">${UI.pin}<span>地圖</span></a>` : ""}
-        ${ev.phone ? `<a class="btn" href="tel:${ev.phone}">${UI.phone}<span>${ev.phone}</span></a>` : ""}
-        ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener">${ev.appLink.label} ↗</a>` : ""}
-        ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener">${ev.website.label} ↗</a>` : ""}
-        ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-        ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") : ""}
+        ${renderMapButtonsHtml(ev, "地圖")}
+        ${ev.phone ? `<a class="btn" href="tel:${ev.phone}" onclick="event.stopPropagation()">${UI.phone}<span>${ev.phone}</span></a>` : ""}
+        ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ev.appLink.label} ↗</a>` : ""}
+        ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ev.website.label} ↗</a>` : ""}
+        ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="event.stopPropagation();window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
+        ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="event.stopPropagation();window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("") : ""}
       </div>
       <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${ev.id}', event)">🗑️ 移除此行程</button></div>
     </div>`;
@@ -2673,9 +2791,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         const isOpt = ev.status === "optional";
         const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
         const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
-        const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt="" loading="lazy" decoding="async"${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""}>` : "";
+        const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt="" loading="lazy" decoding="async"${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""} onerror="window.__imgFallback(this,'${ev.type}','')">` : "";
 
-        leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}')">${bgDiv}
+        leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}', event)">${bgDiv}
           <div class="p-hd">
             <div class="c-ico-clean" style="color:${col}">${ic}</div>
             <div class="c-main">
@@ -2694,7 +2812,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             </div>
             <span class="chev">${UI.chev}</span>
           </div>
-          <div class="p-det" onclick="event.stopPropagation()">
+          <div class="p-det">
             <div class="p-det-inner">${isOpen ? buildMobileEvDetHtml(ev) : ""}</div>
           </div>
         </div>`;
@@ -2830,8 +2948,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             </div>
             <span class="mpill" style="position:relative;z-index:1;background:rgba(15,28,48,.66);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);color:#fff">${p.badge}</span>
           </div>
-          <div class="pass-body">
-            <div class="pass-gallery"><img src="${p.bgImg || "img/pass-madarao.jpg"}" alt="${p.title}" loading="lazy"></div>
+          <div class="pass-body" onclick="window.__toggleCard('${cid}', event)">
+            <div class="pass-gallery"><img src="${p.bgImg || "img/pass-madarao.jpg"}" alt="${escHtml(p.title)}" loading="lazy" onerror="window.__imgFallback(this,'${p.category}',decodeURIComponent('${encodeURIComponent(p.title)}'))"></div>
             <div class="pass-content">
               <div style="font-size:13.5px;font-weight:800">${p.summary}</div>
               <div style="font-size:12px;color:var(--muted);margin-top:2px">${p.subtitle}</div>
@@ -2839,7 +2957,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
               <div class="btn-row">
                 <button class="btn primary" type="button" onclick="window.__openPass('${p.id}', event)">${UI.qr}<span>全螢幕詳情／亮碼</span></button>
                 ${p.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${p.id}', event)">🗣️ 中日英大字卡</button>` : ""}
-                ${(p.links || []).map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}
+                ${(p.links || []).map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("")}
               </div>
             </div>
           </div>
@@ -2867,9 +2985,10 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     });
   }
 
-  window.__focusExplore = (id) => {
-    window.__toggleCard("x_" + id);
-    if (tMap && tMarkers[id]) {
+  window.__focusExplore = (id, ev) => {
+    if (ev && ev.target && ev.target.closest("a, button, input, textarea, select, label, .note-box, .carry-box, .near-cpn")) return;
+    window.__toggleCard("x_" + id, ev);
+    if (tMap && tMarkers[id] && state.openCards.has("x_" + id)) {
       const m = tMarkers[id];
       tMap.setView(m.getLatLng(), 14, { animate: true });
       m.openPopup();
@@ -2901,10 +3020,10 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       ${renderNearbyCouponsHtml(nearbyCouponsForExplore(x))}
       ${renderNoteBlock("exp_" + x.id, "", "", "")}
       <div class="btn-row">
-        <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener">${UI.pin}<span>Google 地圖</span></a>
+        <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>Google 地圖</span></a>
         <button class="btn ice" type="button" onclick="window.__addFromExplore('${x.id}', event)">📅 加入行程</button>
-        ${x.phone ? `<a class="btn" href="tel:${x.phone}">${UI.phone}<span>${x.phone}</span></a>` : ""}
-        ${x.url ? `<a class="btn" href="${x.url}" target="_blank" rel="noopener">官網 ↗</a>` : ""}
+        ${x.phone ? `<a class="btn" href="tel:${x.phone}" onclick="event.stopPropagation()">${UI.phone}<span>${x.phone}</span></a>` : ""}
+        ${x.url ? `<a class="btn" href="${x.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">官網 ↗</a>` : ""}
       </div>
       ${x.isCustom ? `<div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteCustomExplore('${x.id}', event)">🗑️ 移除此探索卡片</button></div>` : ""}`;
   }
@@ -2935,7 +3054,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       gItems.forEach((x) => {
         const cid = "x_" + x.id;
         const isOpen = state.openCards.has(cid);
-        listHtml += `<div class="exp-item ${isOpen ? "is-open" : ""}" data-cid="${cid}" data-cat="${x.cat}" onclick="window.__focusExplore('${x.id}')">
+        listHtml += `<div class="exp-item ${isOpen ? "is-open" : ""}" data-cid="${cid}" data-cat="${x.cat}" onclick="window.__focusExplore('${x.id}', event)">
           <div class="exp-row-top">
             <div style="min-width:0;flex:1">
               <div class="exp-row-title">${x.name}</div>
@@ -2947,7 +3066,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             ${x.award ? `<span class="mpill amber">${x.award}</span>` : ""}
             <span class="mpill ${x.smoking.includes("全面禁菸") ? "green" : "red"}">${x.smoking.includes("全面禁菸") ? "🚭 禁菸" : x.smoking}</span>
           </div>
-          <div class="exp-det" onclick="event.stopPropagation()">
+          <div class="exp-det">
             <div class="exp-det-inner">${isOpen ? buildExploreDetHtml(x) : ""}</div>
           </div>
         </div>`;
