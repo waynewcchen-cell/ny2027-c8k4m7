@@ -530,7 +530,7 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
 .note-box{margin-top:9px;padding:9px 10px;border-radius:11px;background:rgba(14,76,122,.05);border:1px dashed var(--line-strong)}
 .note-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:5px}
 .note-ts{font-size:10.5px;font-weight:700;color:var(--muted)}
-.note-ta{width:100%;min-height:54px;resize:vertical;font:inherit;font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.88);color:var(--ink)}
+.note-ta{width:100%;min-height:76px;resize:none;overflow:hidden;font:inherit;font-size:13.5px;line-height:1.58;padding:8px 10px;border-radius:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink)}
 .note-ta:focus{outline:none;border-color:var(--blue);background:#fff}
 .note-foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:5px}
 .btn.danger{color:var(--red);border-color:rgba(196,43,43,.32)}
@@ -910,13 +910,30 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     showToast("雲端同步失敗：" + (j && j.error ? j.error : "未知錯誤"));
     return null;
   }
+  window.__autoGrowTa = (el) => {
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = Math.max(76, el.scrollHeight + 4) + "px";
+  };
+  function growAllNotes(root = document) {
+    requestAnimationFrame(() => $$(".note-ta", root).forEach((el) => window.__autoGrowTa(el)));
+  }
+  function fmtNoteTs(v) {
+    const s = String(v || "").trim();
+    if (!s) return "";
+    if (/^\d{2}\/\d{2}\s+\d{2}:\d{2}$/.test(s)) return s;
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
   function renderNoteBlock(itemId, dateStr, titleStr, calEventId) {
     const n = (state.cloud.notes || {})[itemId];
     const safeText = n ? escHtml(n.text) : "";
     const calT = CAL_TITLE_MAP[itemId] || titleStr || "";
+    const ts = n && n.updatedAt ? fmtNoteTs(n.updatedAt) : "";
     return `<div class="note-box" onclick="event.stopPropagation()">
-      <div class="note-hd"><span>📝 家庭筆記（全家＋行事曆同步）</span><span class="note-ts">${n && n.updatedAt ? "更新於 " + escHtml(n.updatedAt) : ""}</span></div>
-      <textarea class="note-ta" data-noteid="${itemId}" placeholder="輸入臨時備忘、已取票、集合點或餐廳筆記...">${safeText}</textarea>
+      <div class="note-hd"><span>📝 家庭筆記（全家＋行事曆同步）</span><span class="note-ts">${ts ? "更新於 " + escHtml(ts) : ""}</span></div>
+      <textarea class="note-ta" data-noteid="${itemId}" oninput="window.__autoGrowTa(this)" placeholder="輸入臨時備忘、已取票、集合點或餐廳筆記...">${safeText}</textarea>
       <div class="note-foot">
         <button class="btn primary" type="button" onclick="window.__saveNote('${itemId}','${dateStr || ""}',decodeURIComponent('${encodeURIComponent(calT)}'),'${calEventId || ""}',this)">💾 儲存筆記</button>
       </div>
@@ -2109,7 +2126,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       if (clickedEl && beforeTop !== null) {
         const delta = clickedEl.getBoundingClientRect().top - beforeTop;
         if (Math.abs(delta) > 1) window.scrollBy(0, delta);
-        if (!wasOpen) alignCardToTop(clickedEl, 36);
+        if (!wasOpen) { growAllNotes(clickedEl); alignCardToTop(clickedEl, 36); }
       }
       return;
     }
@@ -2135,7 +2152,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     if (clickedEl && beforeTop !== null) {
       const delta = clickedEl.getBoundingClientRect().top - beforeTop;
       if (Math.abs(delta) > 1) window.scrollBy(0, delta);
-      if (!wasOpen) alignCardToTop(clickedEl, 14);
+      if (!wasOpen) { growAllNotes(clickedEl); alignCardToTop(clickedEl, 14); }
     }
   };
 
@@ -2465,6 +2482,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const sel = getActiveTimeline().find((x) => x.id === state.selectedEvId);
     box.innerHTML = buildInspectorHtml(sel);
     bindDeskFx();
+    growAllNotes(box);
   }
 
   function buildMobileEvDetHtml(ev) {
@@ -2601,6 +2619,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const pb = $("#togglePastBtn");
     if (pb) pb.onclick = () => { state.showPast = !state.showPast; render(); };
     bindDeskFx();
+    growAllNotes($("#appMain"));
     const mapEl = $("#tripRouteMap");
     if (mapEl) {
       if ("IntersectionObserver" in window) {
