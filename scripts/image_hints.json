@@ -1,0 +1,21 @@
+{
+  "_readme": "Per-event semantic hints for scripts/fetch_images.py. queries = precise English scene descriptions (tried in order); prefer = words that should appear in the photo description/tags; avoid = words that disqualify a photo; ogUrl = official page whose og:image is used first.",
+  "ev-kh-household": {
+    "queries": [
+      "government office service counter documents application",
+      "applying official documents stamp seal paperwork",
+      "identity card documents desk office"
+    ],
+    "prefer": ["document", "documents", "paper", "papers", "paperwork", "stamp", "seal", "office", "counter", "passport", "identity", "id card", "government", "form", "signing", "application", "desk"],
+    "avoid": ["temple", "shrine", "pagoda", "fuji", "mountain", "beach", "food", "building exterior", "church"]
+  },
+  "ev-1224-errand": {
+    "queries": [
+      "scooters parked in a row taiwan street",
+      "motorcycle scooter parked city street asia",
+      "driver license card documents"
+    ],
+    "prefer": ["scooter", "scooters", "motorcycle", "motorbike", "moped", "license", "licence", "driver", "parked", "taiwan", "street"],
+    "avoid": ["temple", "shrine", "pagoda", "fuji", "mountain", "snow", "beach", "food"]
+  }
+}

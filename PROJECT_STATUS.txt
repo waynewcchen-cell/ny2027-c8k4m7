@@ -1,0 +1,152 @@
+# PROJECT_STATUS — 2027新年假期（家族旅遊 App）
+
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v43`；折價券 App `japan-coupons-shell-v99`）
+> 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
+
+---
+
+## 0. 目前線上版本與環境狀態
+
+| 項目 | 狀態 |
+| :--- | :--- |
+| 旅遊 App 線上版本 | `v43`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 折價券 App 線上版本 | `v99`（https://waynewcchen-cell.github.io/japan-coupons/） |
+| Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
+| Pexels API | ⏸ 未設定（選用備援） |
+| Synology DS923+ Cloud Sync / Tailscale 跨國隨身環境 | ✅ 就緒（由使用者完成設定） |
+| GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
+| 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
+| 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v43 / v99 修正（2026-12-20）
+- **旅遊 App v43**：
+  - `scripts/fetch_images.py` 升級為智慧語意選圖（優先抓取官網 `og:image`，搭配 `scripts/image_hints.json` 的精準英文場景描述與 `prefer`/`avoid` 評分篩選），並以 **Pillow** 依卡片圖框 `16:9` 比例（`1200x675`）做智慧置中裁切與 JPEG 最佳化。
+  - 已重新抓取並裁切 `ev-kh-household`（文件檔案畫面，132 KB）與 `ev-1224-errand`（街邊整排機車畫面，212 KB）。
+  - `sw.js` 升級至 `holiday-2027-v43` 強制更新快取。
+- **折價券 App v99**：
+  - 全螢幕檢視器新增「縮小定位關閉」動畫：開啟時記錄來源卡片標題座標（`getBoundingClientRect()`），關閉時（點空白處、非互動區或返回鍵）播放 `240ms` `scale + translate3d + opacity` 過渡動畫朝原卡片標題收合，支援 `prefers-reduced-motion`。
+  - `sw.js` 升級至 `japan-coupons-shell-v99`。
+- **進度檔雙格式**：同步輸出 `PROJECT_STATUS.md` 與 `PROJECT_STATUS.txt`（方便手機 Google Drive 直接預覽）。
+
+### v42 / v98 增補（2026-12-20）
+- **旅遊 App v42**：`fetch_images.py` 新增「關鍵字無結果 → 自動改用城市／景點通用英文關鍵字重試」；已為 `ev-kh-household`、`ev-1224-errand` 抓圖並回填；`sw.js` 預先快取 `img/auto/`。
+- **折價券 App v98**：檢視器（卡片展開後的全螢幕畫面）點擊空白或非互動區即可收合；內部按鈕／連結／筆記／地圖皆不會誤觸；券面圖片與 Logo 載入失敗時自動改用品牌漸層封面（防破圖）。
+
+---
+
+## 1. 專案基本資訊
+- **線上站點（旅遊 App）**：https://waynewcchen-cell.github.io/ny2027-c8k4m7/
+- **線上站點（折價券 App）**：https://waynewcchen-cell.github.io/japan-coupons/
+- **GitHub Repos**：
+  - `waynewcchen-cell/ny2027-c8k4m7`（v40 → 本次本機更新至 v41）
+  - `waynewcchen-cell/japan-coupons`（v97）
+- **架構定位**：純靜態 PWA（HTML / CSS / JS），無建置流程，針對 **iOS Safari / PWA** 效能與記憶體優化。
+- **隱私設定**：`robots.txt` + `<meta name="robots" content="noindex, nofollow, noarchive">` 避免搜尋引擎索引。
+
+---
+
+## 2. 本次更新（v41）完成項目
+
+1. **卡片展開「點擊任意處收合」互動優化**
+   - 覆蓋全站可展開卡片：主行程卡片（`.p-node`）、票證卡片（`.pass-wrap`）與探索卡片（`.exp-item`）。
+   - 移除 `.p-det` 與 `.exp-det` 上阻擋收合的 `onclick="event.stopPropagation()"`。
+   - 新增全域點擊監聽器 `collapseAllOpenCards()`：點擊空白背景或卡片非互動文字區即可收合。
+   - 所有卡片內互動按鈕、連結（地圖、電話、官網、複製代號、文件預覽、筆記區、必帶物品、附近折價券）皆確保 `event.stopPropagation()`，避免誤觸收合。
+2. **飛航與接送卡片「出發地／目的地」Google Maps 雙連結**
+   - 新增 `getRouteMapQueries(ev)` 與 `renderMapButtonsHtml(ev)`，同時套用於手機版展開卡片（`buildMobileEvDetHtml`）與桌機版側邊檢視器（`buildInspectorHtml`）。
+   - 支援手動欄位 `originMapQuery` / `destMapQuery`，亦會自動從 `flight` / `transfer` / `transport`（或交通圖示）的 `location`（`A → B`）拆解清理括號附註後產生 `[📍 出發地地圖]` 與 `[📍 目的地地圖]` 兩個獨立按鈕。
+3. **標題橫幅與卡片內容自動配圖機制**
+   - **(a) 本機腳本**：新增 `scripts/fetch_images.py`（支援 Unsplash / Pexels API，從 `.env` 讀取金鑰，自動下載並壓縮至 `img/auto/`，支援 `--dry-run`、`--write-data`、`--query` / `--name`）與 `.env.example`。
+   - **(b) 前端零破圖 Fallback**：新增 `resolveAutoImg(ev)`（依標題、地點、類型、關鍵字對應現有本機圖片，完全離線可用、無防盜連風險）與 `window.__imgFallback(...)`（`onerror` 失敗時隱藏破圖並套用依類別配色的漸層預設底圖）。
+4. **隨身協作與自動部署**
+   - 新增 `.github/workflows/deploy-pages.yml`：推送至 `main` 分支後自動發布 GitHub Pages。
+   - 新增 `.gitignore`：避免 `.env`、Python 快取與系統暫存檔誤推至 GitHub。
+   - 新增本檔案 `PROJECT_STATUS.md`。
+   - 遞增 `sw.js` 快取版本：`holiday-2027-v40` → `holiday-2027-v41`。
+
+---
+
+## 3. 完整目錄結構
+
+```text
+2027新年假期/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml       # GitHub Pages 自動部署工作流
+├── docs/                          # 機票、住宿、新幹線、巴士憑證與航廈平面圖
+│   ├── citysuites-receipt-73602686640610.html
+│   ├── eva-eticket-linus-DL9GSQ.pdf
+│   ├── eva-eticket-tammy-594PWM.pdf
+│   ├── eva-eticket-wayne-DL9GSQ.pdf
+│   ├── map-changi-t3.html
+│   ├── map-nrt-t1.html
+│   ├── map-tpe-t2.html
+│   ├── mimaru-confirmation-T84DDD460DA5D.pdf
+│   ├── shinkansen-receipt-E06409.html
+│   ├── shinkansen-receipt-E66043.html
+│   ├── snowsports-invoice-01936.pdf
+│   └── willer-confirmation-45188422.pdf
+├── img/                           # 手動精選與最佳化圖片（含 bg / banner / pass / scene / mask）
+│   └── auto/                      # （執行 fetch_images.py 後自動建立與存放）
+├── scripts/
+│   ├── fetch_images.py            # 智慧語意抓圖 + og:image + Pillow 16:9 裁切腳本
+│   └── image_hints.json           # 各行程語意關鍵字與 prefer/avoid 篩選提示
+├── .env.example                   # 環境變數範本（不含真實金鑰）
+├── .gitignore                     # Git 忽略規則（保護 .env）
+├── PROJECT_STATUS.md              # 隨身開發進度與第二階段藍圖備忘
+├── PROJECT_STATUS.txt             # 同內容純文字版（手機 Google Drive 預覽用）
+├── data.js                        # 行程主資料、票證、探索清單與城市設定
+├── icon-192.png                   # PWA 圖示 (192x192)
+├── icon-512.png                   # PWA 圖示 (512x512)
+├── index.html                     # 主應用程式（樣式、版面、互動與離線邏輯）
+├── manifest.json                  # PWA 設定檔
+├── robots.txt                     # 禁止搜尋引擎收錄
+└── sw.js                          # Service Worker 離線快取（v43）
+```
+
+---
+
+## 4. 環境變數需求（敏感金鑰已遮蔽）
+
+請將 `.env.example` 複製為 `.env`（已被 `.gitignore` 排除，**切勿提交至 GitHub**）：
+
+| 變數名稱 | 狀態 | 用途 |
+| :--- | :--- | :--- |
+| `UNSPLASH_ACCESS_KEY` | `********`（已設定） | `scripts/fetch_images.py` 呼叫 Unsplash API 抓圖 |
+| `PEXELS_API_KEY` | `********`（未設定） | `scripts/fetch_images.py` 呼叫 Pexels API 抓圖（備援／優先可調） |
+
+> 至少填入其中一組免費 API Key 即可執行；未執行腳本時，前端仍會以 `resolveAutoImg()` 與 `onerror` 漸層底圖正常顯示。
+
+---
+
+## 5. 跨國隨身開發協作流程
+
+- **同步鏈路**：本機電腦 / NAS（Synology DS923+）⇄ Synology Drive ⇄ Google Drive ⇄ 手機／iPad 檢視 `PROJECT_STATUS.md` 與快速編輯 `data.js`。
+- **部署流程**：
+  1. 在 GitHub Repo Settings → Pages → Source 選擇 **GitHub Actions**（搭配 `.github/workflows/deploy-pages.yml`）。
+  2. 日後修改完成並推送至 `main`（無論是桌機、iPad 或 NAS 網頁版 IDE），GitHub Actions 即自動更新上線。
+  3. 每次更新前端檔案後記得遞增 `sw.js` 的 `CACHE_NAME`（如 `v41` → `v42`），手機端 PWA 會自動偵測更新。
+
+> 提醒：目前此本機資料夾（SynologyDrive）尚未綁定 `.git` 倉庫；如需從這台電腦直接 `git push`，請先安裝 `git` 與 `gh` CLI 並初始化／連結 `waynewcchen-cell/ny2027-c8k4m7`。
+
+---
+
+## 6. 第二階段規劃備忘（待本次旅程實戰驗證後啟動）
+
+目標：重構為 **「核心行程主軸 ＋ 可插拔模組 ＋ 依旅程產出精簡版」** 的通用家族旅遊框架。
+
+- **核心行程主軸（Core Shell）**：
+  - 共用冬日／主題四模式天空（晝／晨／昏／夜）與設計 tokens。
+  - 時間軸、票證卡、Google Maps 雙連結、提醒條、必帶物品擷取、雲端筆記、自動配圖與 PWA 離線快取。
+- **可插拔模組（Pluggable Modules）**：
+  - `modules/coupons/`：折價券夾（與主程式透過統一 `postMessage` 契約連動，支援獨立部署與嵌入）。
+  - `modules/explore/`：美食與景點探索（地圖圖層、評分／禁菸篩選、自訂分類）。
+  - `modules/weather-fx/`：天氣／雪況與匯率模組。
+  - 透過 `trip.config.json` 以開關旗標（如 `modules.coupons: true/false`）自由啟停，模組升級可自動同步至多趟旅程。
+- **精簡版建置器（Lean Trip Builder）**：
+  - 依單一旅程的 `config + data.js` 只打包該趟所需的模組、圖片與文件（避免未用到的資源拖慢手機載入與佔用快取空間）。
+- **待旅程後回顧的實戰問題（預留記錄區）**：
+  - [ ] iOS PWA 在弱網／地鐵站內的快取更新與 Google Sheets 同步體感
+  - [ ] 飛航與接送雙地圖連結在實際轉乘時是否需要「路線規劃（dir）」模式
+  - [ ] `fetch_images.py` 抓圖品質與人工替換需求
+  - [ ] 折價券 APP 是否需獨立補上卡片點擊任意處關閉與 `deploy-pages.yml`
