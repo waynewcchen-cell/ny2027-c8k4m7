@@ -530,6 +530,14 @@ html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#ee
 .note-ta{width:100%;min-height:76px;resize:none;overflow:hidden;font:inherit;font-size:13.5px;line-height:1.58;padding:8px 10px;border-radius:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink)}
 .note-ta:focus{outline:none;border-color:var(--blue);background:#fff}
 .note-foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:5px}
+.carry-box{margin-top:8px;padding:8px 10px;border-radius:11px;background:rgba(13,148,136,.07);border:1px dashed rgba(15,118,110,.28)}
+.carry-hd{font-size:11.5px;font-weight:800;color:#0f766e;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
+.carry-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.carry-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 9px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(15,118,110,.26);color:#0f4c45;font-size:12px;font-weight:800}
+.carry-del{border:0;background:rgba(15,118,110,.12);color:#0f766e;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.carry-del:hover{background:#c42b2b;color:#fff}
+.carry-add-row{display:flex;gap:5px}
+.carry-add-row input{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink)}
 .btn.danger{color:var(--red);border-color:rgba(196,43,43,.32)}
 .btn.danger-solid{background:#c42b2b !important;border-color:#b91c1c !important;color:#fff !important;box-shadow:0 3px 10px rgba(196,43,43,.24)}
 .btn.danger-solid:hover{background:#b91c1c !important}
@@ -907,6 +915,97 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     showToast("雲端同步失敗：" + (j && j.error ? j.error : "未知錯誤"));
     return null;
   }
+  /* Auto-Extract Carry Items from Notes + Cloud-Synced Manual Add/Delete */
+  function getCarryOverrides() {
+    try {
+      const raw = (state.cloud.notes || {})["__custom_carry__"];
+      if (raw && raw.text) return JSON.parse(raw.text) || {};
+    } catch (_) {}
+    return {};
+  }
+  function extractCarryFromNote(text) {
+    if (!text) return [];
+    const lines = String(text).split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    const found = [];
+    const addClean = (raw) => {
+      let s = String(raw || "").replace(/^[•\-*·\d+.\s、]+/, "").replace(/[。！!；;]+$/, "").trim();
+      if (!s || s.length < 2 || s.length > 32) return;
+      if (/(不需要|不用帶|不需|免帶|無需|不必帶|無法使用|分開申請)/.test(s)) return;
+      if (found.some((x) => x === s || x.includes(s))) return;
+      const idx = found.findIndex((x) => s.includes(x));
+      if (idx >= 0) found[idx] = s; else found.push(s);
+    };
+    let inList = false;
+    for (const line of lines) {
+      if (/(?:要帶這些|要帶|必帶|需帶|記得帶|攜帶|請帶|準備物品|必備物品)[：:]\s*$/.test(line)) {
+        inList = true; continue;
+      }
+      if (/^(?:如果|若|單純|本人辦理不需要|台灣)/.test(line)) { inList = false; continue; }
+      const inlineM = line.match(/(?:要帶|必帶|記得帶|需帶|攜帶|請帶)[：:\s]*([^。；;]+)/);
+      if (inlineM && !/^(?:如果|若)/.test(line) && !/(不需要|不用|免帶)/.test(line)) {
+        inList = false;
+        inlineM[1].split(/[、,，/／]/).forEach((p) => addClean(p));
+        continue;
+      }
+      if (inList) {
+        const firstSent = line.split("。")[0].trim();
+        if (/(不需要|不用|免帶|無法使用|分開申請|如果)/.test(firstSent)) { inList = false; continue; }
+        const firstClause = firstSent.split(/[，,]/)[0].trim();
+        if (firstClause.length >= 2 && firstClause.length <= 24 && (/[正影]本|規費|現金|元|片|張|份|條|個|本|卡|照|證|章|禮物|口罩|毛巾|牙刷|牙膏|護照|駕照|車牌|行照|錢/.test(firstClause) || /^[•\-*·]/.test(line))) {
+          addClean(firstClause);
+        } else {
+          inList = false;
+        }
+      }
+    }
+    return found;
+  }
+  function getCarryItemsForEv(evId) {
+    const n = (state.cloud.notes || {})[evId];
+    const auto = n && n.text ? extractCarryFromNote(n.text) : [];
+    const ov = getCarryOverrides()[evId] || { add: [], del: [] };
+    const delSet = new Set(ov.del || []);
+    const res = auto.filter((x) => !delSet.has(x));
+    (ov.add || []).forEach((x) => { if (!res.includes(x)) res.push(x); });
+    return res;
+  }
+  function renderCarryBlock(evId) {
+    const items = getCarryItemsForEv(evId);
+    return `<div class="carry-box" onclick="event.stopPropagation()">
+      <div class="carry-hd"><span>🎒 必帶／準備物品${items.length ? `（${items.length}）` : ""}</span><span style="font-size:10.5px;color:var(--muted);font-weight:700">自動抓筆記・可手動增刪</span></div>
+      ${items.length ? `<div class="carry-chips">${items.map((it) => `<span class="carry-chip"><span>${escHtml(it)}</span><button class="carry-del" type="button" title="移除" onclick="window.__delCarry('${evId}',decodeURIComponent('${encodeURIComponent(it)}'))">✕</button></span>`).join("")}</div>` : ""}
+      <div class="carry-add-row">
+        <input type="text" id="carryIn_${evId}" placeholder="手動新增必帶物品（如：行動電源、雨傘）" onkeydown="if(event.key==='Enter')window.__addCarry('${evId}')">
+        <button class="btn primary" style="padding:4px 10px;font-size:12px" type="button" onclick="window.__addCarry('${evId}')">＋ 新增</button>
+      </div>
+    </div>`;
+  }
+  window.__addCarry = async (evId) => {
+    const inp = document.getElementById("carryIn_" + evId);
+    const val = (inp ? inp.value : "").trim();
+    if (!val) return;
+    const all = getCarryOverrides();
+    const cur = all[evId] || { add: [], del: [] };
+    cur.del = (cur.del || []).filter((x) => x !== val);
+    if (!(cur.add || []).includes(val)) (cur.add = cur.add || []).push(val);
+    all[evId] = cur;
+    try {
+      const ok = await postCloud({ action: "saveNote", itemId: "__custom_carry__", text: JSON.stringify(all), date: "", title: "" });
+      if (ok) { showToast(`🎒 已加入必帶：${val}`); render(); }
+    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+  };
+  window.__delCarry = async (evId, itemText) => {
+    const all = getCarryOverrides();
+    const cur = all[evId] || { add: [], del: [] };
+    cur.add = (cur.add || []).filter((x) => x !== itemText);
+    if (!(cur.del || []).includes(itemText)) (cur.del = cur.del || []).push(itemText);
+    all[evId] = cur;
+    try {
+      const ok = await postCloud({ action: "saveNote", itemId: "__custom_carry__", text: JSON.stringify(all), date: "", title: "" });
+      if (ok) { showToast(`已從必帶移除：${itemText}`); render(); }
+    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+  };
+
   window.__autoGrowTa = (el) => {
     if (!el) return;
     el.style.height = "auto";
@@ -2328,8 +2427,14 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const terminalHtml = flightEv
       ? `${flightEv.title}（${flightEv.time}）<br>${counterRow ? counterRow[1] : flightEv.location}${mapLinkObj ? `<div style="margin-top:5px"><button class="btn primary" type="button" onclick="window.__openDoc('${mapLinkObj.url}','${mapLinkObj.label}',event)">${mapLinkObj.label}</button></div>` : ""}`
       : (evList.length ? evList.map((e) => `${e.time ? e.time + " " : ""}${e.title}`).join("、") : "無固定行程，輕鬆自由活動");
-    const carryItems = NEXT_DAY_CARRY[dt] || [];
-    const carryHtml = carryItems.length ? carryItems.map((c) => `<div>• ${c}</div>`).join("") : "依日常輕裝即可，無特別必帶文件";
+    const carryItems = [...(NEXT_DAY_CARRY[dt] || [])];
+    getActiveTimeline().filter((e) => e.date === dt).forEach((e) => {
+      getCarryItemsForEv(e.id).forEach((ci) => {
+        const lbl = `${ci}（${e.title.replace(/^Wayne[：:]/, "").slice(0, 10)}）`;
+        if (!carryItems.some((x) => x.includes(ci))) carryItems.push(lbl);
+      });
+    });
+    const carryHtml = carryItems.length ? carryItems.map((c) => `<div>• ${escHtml(c)}</div>`).join("") : "依日常輕裝即可，無特別必帶文件";
     const sumParts = [wxDay ? `${city.name} ${wxDay.lo}°–${wxDay.hi}°C` : city.name];
     if (flightEv) sumParts.push(`✈️ ${flightPass ? flightPass.badge : "航班"} 報到`);
     else if (evList.length) sumParts.push(evList[0].title);
@@ -2430,6 +2535,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
           ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
           ${renderNearbyCouponsHtml(nearbyCouponsForEv(sel))}
+          ${renderCarryBlock(sel.id)}
           ${renderNoteBlock(sel.id, sel.date, sel.title, sel.calEventId)}
           <div class="btn-row">
             ${selPass && selPass.links ? selPass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
@@ -2497,6 +2603,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
       ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR" decoding="async">` : ""}
       ${renderNearbyCouponsHtml(nearbyCouponsForEv(ev))}
+      ${renderCarryBlock(ev.id)}
       ${renderNoteBlock(ev.id, ev.date, ev.title, ev.calEventId)}
       <div class="btn-row">
         ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
