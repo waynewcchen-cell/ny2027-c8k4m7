@@ -168,8 +168,11 @@ body.calm .day-block,body.calm .exp-folder{animation:none !important}
   .puzzle-stack{padding-top:0}
   .p-hd{padding:10px 10px;gap:8px}
   .p-node:first-child .p-hd{padding-top:15px}
-  .c-time{font-size:13px}
-  .c-title{font-size:15.5px}
+  .c-time{font-size:14px;padding:1.5px 7px}
+  .c-title{font-size:17.5px}
+  .insp-photo .insp-badge,.mob-photo .insp-badge{font-size:15.5px;padding:5px 12px}
+  .p-bg-img.is-cover,.p-bg-img.is-right{-webkit-mask-image:none !important;mask-image:none !important;opacity:.24}
+  .p-bg-img.is-van-banner{opacity:.42}
   .mpill{font-size:11.5px;padding:2px 7px}
   .det-loc,.det-tips{font-size:14px;line-height:1.5}
   .btn{font-size:13.5px;padding:7px 12px}
@@ -220,7 +223,8 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 .insp-photo.is-van-photo img,.mob-photo.is-van-photo img{object-fit:contain;padding:10px 16px;mix-blend-mode:multiply}
 .insp-photo.is-blend-photo img,.mob-photo.is-blend-photo img{object-fit:contain;padding:18px 24px;mix-blend-mode:multiply}
 .p-bg-img.is-blend-banner{top:-8%;height:116%;right:6px;mix-blend-mode:multiply;-webkit-mask-image:none;mask-image:none}
-.insp-photo .insp-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(12,24,44,.78);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:800}
+.insp-photo .insp-badge,.mob-photo .insp-badge{display:inline-flex;align-items:center;gap:6px;padding:4.5px 11px;border-radius:999px;background:rgba(10,25,47,.90);border:1px solid rgba(253,230,138,.42);color:#fde68a;font-size:15px;font-weight:900;letter-spacing:.01em;box-shadow:0 2px 8px rgba(8,18,36,.28)}
+.card-time-hl{display:inline-flex;align-items:center;padding:2px 9px;border-radius:8px;background:rgba(2,132,199,.12);color:#0369a1;font-size:15px;font-weight:900}
 .insp-tl-row{position:absolute;left:11px;top:11px;z-index:4;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 62px);flex-wrap:wrap}
 .edit-time-pill{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.96);color:#0e4c7a;font:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(12,24,44,.16);transition:transform .14s ease,background .14s ease}
 .edit-time-pill:hover{background:#fff;transform:translateY(-1px)}
@@ -240,8 +244,8 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 .c-ico-clean{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:none}
 .c-main{flex:1;min-width:0}
 .c-top{display:flex;align-items:center;gap:6px;min-width:0}
-.c-time{font-size:12px;font-weight:900;color:var(--blue);flex:none}
-.c-title{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.c-time{font-size:13px;font-weight:900;color:#9a3412;background:rgba(180,83,9,.12);padding:1px 6px;border-radius:6px;flex:none;letter-spacing:.01em}
+.c-title{font-size:15.5px;font-weight:900;color:#0c2d54;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .c-pills{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px}
 .mpill{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--grey-soft);color:var(--ink-2)}
 .mpill.blue{background:var(--blue-soft);color:var(--blue)}
@@ -1810,9 +1814,12 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const count = amb.w < 860 ? 22 : Math.min(48, Math.max(30, Math.floor(amb.w / 16)));
     amb.flakes = Array.from({ length: count }, () => makeFlake(true));
   }
-  function tickAmbient() {
+  let lastAmbTs = 0;
+  function tickAmbient(ts) {
     requestAnimationFrame(tickAmbient);
     if (document.hidden || state.calm || !amb.ctx) return;
+    if (amb.w < 860 && ts - lastAmbTs < 40) return;
+    lastAmbTs = ts;
     amb.tick += 0.007;
     const ctx = amb.ctx;
     ctx.clearRect(0, 0, amb.w, amb.h);
@@ -2016,7 +2023,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const base = getCouponBaseUrl();
     const qStr = query ? `&q=${encodeURIComponent(query)}` : "";
     if (fr) {
-      if (!fr.getAttribute("src")) {
+      const curSrc = fr.getAttribute("src") || "";
+      if (!curSrc || curSrc === "about:blank") {
         fr.src = `${base}?embed=1${qStr}`;
       } else if (query) {
         try { fr.contentWindow.postMessage({ type: "filterCoupon", q: query }, "*"); }
@@ -2043,7 +2051,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       tips
     });
   });
-  $("#cBackBtn").onclick = () => $("#couponDrawer").classList.remove("open");
+  $("#cBackBtn").onclick = () => {
+    $("#couponDrawer").classList.remove("open");
+    const fr = $("#couponFrame");
+    if (fr) { fr.removeAttribute("src"); fr.src = "about:blank"; }
+  };
   window.__openDoc = (url, title, ev) => {
     if (ev) ev.preventDefault();
     $("#dTitle").textContent = title || "📄 文件預覽";
@@ -2051,7 +2063,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     $("#docFrame").src = url;
     $("#docDrawer").classList.add("open");
   };
-  $("#dBackBtn").onclick = () => { $("#docDrawer").classList.remove("open"); };
+  $("#dBackBtn").onclick = () => {
+    $("#docDrawer").classList.remove("open");
+    const fr = $("#docFrame");
+    if (fr) fr.src = "about:blank";
+  };
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       $("#couponDrawer").classList.remove("open");
@@ -2391,7 +2407,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px${!selImg ? ";padding-right:40px" : ""}">
             <div class="c-ico-clean" style="color:${col}">${ic}</div>
             <div style="min-width:0">
-              ${!selImg ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--blue)"><span>${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button></div>` : ""}
+              ${!selImg ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px"><span class="card-time-hl tnum">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button></div>` : ""}
               <div style="font-size:15.5px;font-weight:900">${sel.title}</div>
             </div>
           </div>
@@ -2460,7 +2476,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
     const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
     return `<div class="${scenicImg ? "p-det-glass" : ""}">
-      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async"><div class="insp-tl-row"><span class="insp-badge">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;padding-right:40px"><span style="font-size:12px;font-weight:800;color:var(--blue)">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
+      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${ev.title}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
       ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
       ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
       ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
@@ -2535,7 +2551,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         const isOpt = ev.status === "optional";
         const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
         const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
-        const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt="" decoding="async"${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""}>` : "";
+        const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt="" loading="lazy" decoding="async"${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""}>` : "";
 
         leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}')">${bgDiv}
           <div class="p-hd">
