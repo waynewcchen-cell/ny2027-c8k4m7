@@ -148,11 +148,8 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 
 /* Interlocked Same-Day Folder Stack + Mobile Floating Sticky Date Pill */
 .past-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 6px;padding:7px 12px;border-radius:12px;background:rgba(255,253,250,.78);border:1px dashed var(--line-strong);font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
-.day-block{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;margin-bottom:5px;align-items:stretch;animation:cardStagger .32s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--si,0) * 28ms)}
-.exp-folder{animation:cardStagger .32s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--si,0) * 45ms)}
-@keyframes cardStagger{from{opacity:0;transform:translateY(10px) scale(.988)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.day-block,.exp-folder{animation:none !important}}
-body.calm .day-block,body.calm .exp-folder{animation:none !important}
+.day-block{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;margin-bottom:5px;align-items:stretch}
+.exp-folder{display:block}
 .day-gutter{padding:6px 4px;text-align:center;border-radius:12px;background:rgba(255,253,250,.90);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
 .day-gutter.is-today{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 12px rgba(30,78,121,.28)}
 .dg-md{font-size:13px;font-weight:900;line-height:1.1}
