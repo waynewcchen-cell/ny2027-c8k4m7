@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v44`；折價券 App `japan-coupons-shell-v99`）
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v45`；折價券 App `japan-coupons-shell-v99`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v44`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v45`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v99`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,13 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v45 視覺微調（2026-12-20）
+- **旅遊 App v45**：
+  - 替換 `img/auto/costco-hsinchu.jpg` 為 **`COSTCO WHOLESALE` 招牌近拍特寫**（`1200×675`，95 KB），紅藍品牌大字清晰置中。
+  - 替換 `img/auto/hotel-royal-hsinchu.jpg` 為 **精緻下午茶點心與花茶壺特寫**（`1200×675`，137 KB），取代原本無關下午茶的建築遠景。
+  - 同步更新 `scripts/image_hints.json`、`scripts/fetch_images.py` 與 `img/auto/manifest.json` 關鍵字與篩選規則。
+  - `sw.js` 升級至 `holiday-2027-v45` 強制更新手機端快取。
 
 ### v44 精準修訂（2026-12-20）
 - **旅遊 App v44**：
@@ -110,7 +117,7 @@
 ├── index.html                     # 主應用程式（樣式、版面、互動與離線邏輯）
 ├── manifest.json                  # PWA 設定檔
 ├── robots.txt                     # 禁止搜尋引擎收錄
-└── sw.js                          # Service Worker 離線快取（v44）
+└── sw.js                          # Service Worker 離線快取（v45）
 ```
 
 ---

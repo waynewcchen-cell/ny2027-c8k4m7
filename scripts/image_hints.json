@@ -20,19 +20,18 @@
   },
   "costco-hsinchu": {
     "queries": [
-      "costco store sign exterior",
-      "costco wholesale storefront"
+      "costco wholesale sign",
+      "costco sign close up"
     ],
-    "prefer": ["costco", "sign", "warehouse", "store", "red", "logo"],
-    "avoid": ["interior", "cart", "food", "pizza"]
+    "prefer": ["costco", "wholesale", "sign", "wall", "close up", "red", "logo"],
+    "avoid": ["parking lot", "aerial", "distant", "interior", "cart", "pizza"]
   },
   "hotel-royal-hsinchu": {
-    "ogUrl": "https://www.hotelroyal.com.tw/zh-tw/hsinchu/dining",
     "queries": [
-      "luxury hotel building exterior facade",
-      "hotel afternoon tea cafe lounge"
+      "afternoon tea cake pastries tea set close up",
+      "english afternoon tea tiered tray teapot"
     ],
-    "prefer": ["hotel", "building", "facade", "lounge", "cafe"],
-    "avoid": ["beach", "pool", "mountain"]
+    "prefer": ["afternoon tea", "pastry", "pastries", "cake", "teapot", "tiered", "tea"],
+    "avoid": ["exterior", "building", "skyline", "tower", "beach"]
   }
 }

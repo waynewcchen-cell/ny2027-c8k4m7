@@ -68,9 +68,10 @@ KEYWORD_MAP = {
     "診所": "medical clinic interior",
     "北埔": "taiwan old street village",
     "家族": "family dinner warm table",
-    "好市多": "costco store sign exterior",
-    "costco": "costco store sign exterior",
-    "新竹老爺": "luxury hotel building exterior facade",
+    "好市多": "costco wholesale sign",
+    "costco": "costco wholesale sign",
+    "新竹老爺": "afternoon tea cake pastries tea set close up",
+    "下午茶": "afternoon tea cake pastries tea set close up",
 }
 TYPE_QUERY = {
     "flight": "airplane travel sky",
