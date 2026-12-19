@@ -1766,6 +1766,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   function resolveAutoImg(ev) {
     if (!ev) return "";
     const hay = `${ev.title || ""} ${ev.location || ""} ${ev.type || ""} ${(ev.keywords || []).join(" ")}`.toLowerCase();
+    if (Array.isArray(D.autoImages)) {
+      for (const rule of D.autoImages) {
+        if (rule && rule.match && rule.img && new RegExp(rule.match, "i").test(hay)) return rule.img;
+      }
+    }
     if (/ski|snow|滑雪|斑尾|madarao|雪場/.test(hay)) return "img/pass-madarao.jpg";
     if (/flight|長榮|eva|br\d|機場|airport|narita|changi|taoyuan/.test(hay)) return "img/pass-eva.jpg";
     if (/新幹線|shinkansen|hakutaka|n'ex|nex/.test(hay)) return "img/scene-nex.jpg";
@@ -2651,7 +2656,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           ${sel.location ? `<div class="det-loc">${UI.pin}<span>${sel.location}</span></div>` : ""}
           ${selPass && selPass.details ? `<div style="margin-top:8px;display:grid;gap:5px;font-size:12.5px">${selPass.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:4px"><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
           ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
-          ${selPass && selPass.qrImage ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
+          ${selPass && selPass.qrImage && selPass.id !== "bus-willer" ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
           ${renderNearbyCouponsHtml(nearbyCouponsForEv(sel))}
           ${renderCarryBlock(sel.id)}
           ${renderNoteBlock(sel.id, sel.date, sel.title, sel.calEventId)}
@@ -2719,7 +2724,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
       ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
       ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
-      ${pass && pass.qrImage ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR" decoding="async">` : ""}
+      ${pass && pass.qrImage && pass.id !== "bus-willer" ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR" decoding="async">` : ""}
       ${renderNearbyCouponsHtml(nearbyCouponsForEv(ev))}
       ${renderCarryBlock(ev.id)}
       ${renderNoteBlock(ev.id, ev.date, ev.title, ev.calEventId)}
@@ -2778,7 +2783,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         const col = TYPE_COLOR[ev.type] || "var(--blue)";
         const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
         const scenicImg = (pass && pass.bgImg) || ev.sceneImg || "";
-        const rowBanner = ev.rowImg || (pass && pass.rowImg) || scenicImg;
+        const rowBanner = ev.rowImg || (pass && pass.rowImg) || scenicImg || resolveAutoImg(ev);
         const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
         const isEva = rStyle === "eva";
         const isVan = rStyle === "van";
@@ -2953,7 +2958,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             <div class="pass-content">
               <div style="font-size:13.5px;font-weight:800">${p.summary}</div>
               <div style="font-size:12px;color:var(--muted);margin-top:2px">${p.subtitle}</div>
-              ${p.qrImage ? `<img class="pass-qr-thumb" src="${p.qrImage}" alt="QR">` : ""}
+              ${p.qrImage && p.id !== "bus-willer" ? `<img class="pass-qr-thumb" src="${p.qrImage}" alt="QR">` : ""}
               <div class="btn-row">
                 <button class="btn primary" type="button" onclick="window.__openPass('${p.id}', event)">${UI.qr}<span>全螢幕詳情／亮碼</span></button>
                 ${p.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${p.id}', event)">🗣️ 中日英大字卡</button>` : ""}

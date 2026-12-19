@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holiday-2027-v43';
+const CACHE_NAME = 'holiday-2027-v44';
 const ASSETS = [
   './',
   './index.html',
@@ -44,6 +44,8 @@ const ASSETS = [
   './img/banner-hokuto.jpg',
   './img/auto/ev-kh-household.jpg',
   './img/auto/ev-1224-errand.jpg',
+  './img/auto/costco-hsinchu.jpg',
+  './img/auto/hotel-royal-hsinchu.jpg',
   './docs/map-changi-t3.html',
   './docs/map-tpe-t2.html',
   './docs/map-nrt-t1.html',

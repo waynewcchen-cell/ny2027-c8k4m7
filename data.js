@@ -17,6 +17,11 @@ window.TRIP_DATA = {
     { id: "madarao", name: "斑尾高原", lat: 36.8467, lon: 138.2886, snow: true }
   ],
 
+  autoImages: [
+    { match: "好市多|costco", img: "img/auto/costco-hsinchu.jpg" },
+    { match: "新竹老爺|hotel royal|le caf[eé]", img: "img/auto/hotel-royal-hsinchu.jpg" }
+  ],
+
   mapAnchors: [
     { id: "a-mimaru", kind: "hotel", name: "🏨 MIMARU 東京池袋（我們的飯店）", desc: "12/30–1/3 住宿 · 豊島区池袋 2-61-1", lat: 35.7336, lon: 139.7076 },
     { id: "a-shabutsu", kind: "booked", name: "⭐ 12/31 已訂｜銀座しゃぶ通", desc: "18:30–20:30 · Dinner with John's", lat: 35.6698, lon: 139.7634 },

@@ -16,5 +16,20 @@
     "link": "https://unsplash.com/photos/a-person-walks-past-parked-scooters-W-k5m6hPbVQ",
     "description": "A person walks past parked scooters",
     "query": "scooters parked in a row taiwan street"
+  },
+  "costco-hsinchu": {
+    "path": "img/auto/costco-hsinchu.jpg",
+    "title": "好市多購物（新竹好市多）",
+    "source": "unsplash",
+    "author": "Zion C",
+    "link": "https://unsplash.com/photos/costco-store-and-parking-lot-at-dusk-with-city-lights-mVtOY0HSKms",
+    "description": "Costco store and parking lot at dusk with city lights",
+    "query": "costco store sign exterior"
+  },
+  "hotel-royal-hsinchu": {
+    "path": "img/auto/hotel-royal-hsinchu.jpg",
+    "title": "新竹老爺下午茶w/小阿姨（新竹老爺酒店）",
+    "source": "og:image",
+    "link": "https://www.hotelroyal.com.tw/zh-tw/hsinchu/dining"
   }
 }

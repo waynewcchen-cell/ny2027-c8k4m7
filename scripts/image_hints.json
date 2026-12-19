@@ -17,5 +17,22 @@
     ],
     "prefer": ["scooter", "scooters", "motorcycle", "motorbike", "moped", "license", "licence", "driver", "parked", "taiwan", "street"],
     "avoid": ["temple", "shrine", "pagoda", "fuji", "mountain", "snow", "beach", "food"]
+  },
+  "costco-hsinchu": {
+    "queries": [
+      "costco store sign exterior",
+      "costco wholesale storefront"
+    ],
+    "prefer": ["costco", "sign", "warehouse", "store", "red", "logo"],
+    "avoid": ["interior", "cart", "food", "pizza"]
+  },
+  "hotel-royal-hsinchu": {
+    "ogUrl": "https://www.hotelroyal.com.tw/zh-tw/hsinchu/dining",
+    "queries": [
+      "luxury hotel building exterior facade",
+      "hotel afternoon tea cafe lounge"
+    ],
+    "prefer": ["hotel", "building", "facade", "lounge", "cafe"],
+    "avoid": ["beach", "pool", "mountain"]
   }
 }

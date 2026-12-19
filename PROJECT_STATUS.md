@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v43`；折價券 App `japan-coupons-shell-v99`）
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v44`；折價券 App `japan-coupons-shell-v99`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v43`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v44`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v99`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,15 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v44 精準修訂（2026-12-20）
+- **旅遊 App v44**：
+  - 為 12/24「好市多購物」與 12/26「新竹老爺下午茶 w/ 小阿姨」（雲端同步行程）建立品牌／建築實體照片並以 Pillow 裁切為 `1200×675`（16:9）：
+    - `img/auto/costco-hsinchu.jpg`（含清晰 `COSTCO WHOLESALE` 招牌，99 KB）
+    - `img/auto/hotel-royal-hsinchu.jpg`（擷取自新竹老爺酒店官網 `og:image`，297 KB）
+  - 於 `data.js` 新增 `autoImages` 規則並於 `index.html` 的 `resolveAutoImg()` / `renderMap()` 優先套用，同時更新 `scripts/image_hints.json` 與 `scripts/fetch_images.py` 避免被通用關鍵字覆蓋。
+  - 移除 12/30 14:40 **Willer 巴士** 展開卡片內文中的行內 QR Code 圖片（`.pass-qr-thumb`），保留下方「全螢幕亮碼」按鈕與 `img/willer-ticket.png`。
+  - `sw.js` 升級至 `holiday-2027-v44` 並將兩張新圖加入預先快取。
 
 ### v43 / v99 修正（2026-12-20）
 - **旅遊 App v43**：
@@ -101,7 +110,7 @@
 ├── index.html                     # 主應用程式（樣式、版面、互動與離線邏輯）
 ├── manifest.json                  # PWA 設定檔
 ├── robots.txt                     # 禁止搜尋引擎收錄
-└── sw.js                          # Service Worker 離線快取（v43）
+└── sw.js                          # Service Worker 離線快取（v44）
 ```
 
 ---
