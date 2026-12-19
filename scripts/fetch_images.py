@@ -101,6 +101,26 @@ def build_query(item: dict) -> str:
     return fallback_by_type.get(t, "japan winter travel landscape")
 
 
+def fallback_queries(item: dict) -> list[str]:
+    """Progressively more generic English queries, so every card ends up with an image."""
+    loc = f"{item.get('title', '')} {item.get('location', '')}"
+    region = item.get("region", "")
+    qs: list[str] = []
+    if any(k in loc for k in ("高雄", "鼓山", "左營", "鹽埕")):
+        qs += ["kaohsiung city taiwan", "kaohsiung harbor"]
+    if any(k in loc for k in ("新竹", "竹北", "監理所")):
+        qs += ["hsinchu taiwan city", "taiwan street"]
+    if any(k in loc for k in ("桃園", "台北", "臺北")):
+        qs += ["taipei city skyline", "taiwan street"]
+    if region == "tokyo" or any(k in loc for k in ("東京", "池袋", "銀座")):
+        qs += ["tokyo city street winter", "tokyo skyline"]
+    if region == "madarao" or "斑尾" in loc:
+        qs += ["japan ski resort snow", "snowy mountain japan"]
+    qs += ["taiwan city street", "japan winter travel landscape", "travel winter landscape"]
+    seen: set[str] = set()
+    return [q for q in qs if not (q in seen or seen.add(q))]
+
+
 def fetch_json(url: str, headers: dict[str, str]) -> dict:
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -182,6 +202,7 @@ def find_missing_timeline_items(data_text: str) -> list[dict]:
         title_m = re.search(r'title\s*:\s*"([^"]+)"', s)
         loc_m = re.search(r'location\s*:\s*"([^"]+)"', s)
         type_m = re.search(r'type\s*:\s*"([^"]+)"', s)
+        reg_m = re.search(r'region\s*:\s*"([^"]+)"', s)
         if id_m and title_m:
             items.append(
                 {
@@ -189,6 +210,7 @@ def find_missing_timeline_items(data_text: str) -> list[dict]:
                     "title": title_m.group(1),
                     "location": loc_m.group(1) if loc_m else "",
                     "type": type_m.group(1) if type_m else "",
+                    "region": reg_m.group(1) if reg_m else "",
                 }
             )
     return items
@@ -275,7 +297,13 @@ def main() -> int:
         else:
             hit = search(q)
             if not hit:
-                print(f"  [MISS] {item['id']}: no image for '{q}'")
+                for fq in fallback_queries(item):
+                    print(f"  [RETRY] {item['id']}: '{q}' had no result -> trying '{fq}'")
+                    hit = search(fq)
+                    if hit:
+                        break
+            if not hit:
+                print(f"  [MISS] {item['id']}: no image found even with fallback queries")
                 continue
             img_url, meta = hit
             optimize_to_jpeg(download_bytes(img_url), out_path)

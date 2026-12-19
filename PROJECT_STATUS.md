@@ -1,7 +1,26 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（對應快取版本 `holiday-2027-v41`）
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v42`；折價券 App `japan-coupons-shell-v98`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
+
+---
+
+## 0. 目前線上版本與環境狀態
+
+| 項目 | 狀態 |
+| :--- | :--- |
+| 旅遊 App 線上版本 | `v42`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 折價券 App 線上版本 | `v98`（https://waynewcchen-cell.github.io/japan-coupons/） |
+| Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
+| Pexels API | ⏸ 未設定（選用備援） |
+| Synology DS923+ Cloud Sync / Tailscale 跨國隨身環境 | ✅ 就緒（由使用者完成設定） |
+| GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
+| 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
+| 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v42 / v98 增補（2026-12-20）
+- **旅遊 App v42**：`fetch_images.py` 新增「關鍵字無結果 → 自動改用城市／景點通用英文關鍵字重試」；已為 `ev-kh-household`、`ev-1224-errand` 抓圖並回填；`sw.js` 預先快取 `img/auto/`。
+- **折價券 App v98**：檢視器（卡片展開後的全螢幕畫面）點擊空白或非互動區即可收合；內部按鈕／連結／筆記／地圖皆不會誤觸；券面圖片與 Logo 載入失敗時自動改用品牌漸層封面（防破圖）。
 
 ---
 
@@ -70,7 +89,7 @@
 ├── index.html                     # 主應用程式（樣式、版面、互動與離線邏輯）
 ├── manifest.json                  # PWA 設定檔
 ├── robots.txt                     # 禁止搜尋引擎收錄
-└── sw.js                          # Service Worker 離線快取（v41）
+└── sw.js                          # Service Worker 離線快取（v42）
 ```
 
 ---
@@ -81,7 +100,7 @@
 
 | 變數名稱 | 狀態 | 用途 |
 | :--- | :--- | :--- |
-| `UNSPLASH_ACCESS_KEY` | `********`（未設定） | `scripts/fetch_images.py` 呼叫 Unsplash API 抓圖 |
+| `UNSPLASH_ACCESS_KEY` | `********`（已設定） | `scripts/fetch_images.py` 呼叫 Unsplash API 抓圖 |
 | `PEXELS_API_KEY` | `********`（未設定） | `scripts/fetch_images.py` 呼叫 Pexels API 抓圖（備援／優先可調） |
 
 > 至少填入其中一組免費 API Key 即可執行；未執行腳本時，前端仍會以 `resolveAutoImg()` 與 `onerror` 漸層底圖正常顯示。
