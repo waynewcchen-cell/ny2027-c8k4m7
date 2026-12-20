@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v46`；折價券 App `japan-coupons-shell-v99`）
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v47`；折價券 App `japan-coupons-shell-v99`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v46`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v47`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v99`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,11 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v47 探索卡片展開遮擋修復（2026-12-20）
+- **旅遊 App v47**（最小必要修復，收合邏輯不變）：
+  - 層級檢查：`.exp-map-box`（sticky、`z-index:9`）自成 stacking context；`.exp-item.is-open` 因 `transform` 建立層級但 `z-index:auto`，與同層卡片續排易被相鄰卡片覆蓋。新增 `.exp-item.is-open{z-index:8}`：高於其他卡片、低於漂浮地圖（9）與頁首（12），檢視器（`.viewer` z50）不受影響。
+  - 捲動：`alignCardToTop` 在捲動當下（rAF 與 340ms 兩次）重新讀取 `--explore-map-offset` 並加 8px 安全間距（含展開卡片 `translateY(-4px)` 上浮），展開後卡片頂端停在地圖下緣下方；地圖收合／縮放後仍正確。
 
 ### v46 框架模組接入（2026-12-20）
 - **旅遊 App v46**：
