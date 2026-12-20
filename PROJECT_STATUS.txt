@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v47`；折價券 App `japan-coupons-shell-v99`）
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v48`；折價券 App `japan-coupons-shell-v99`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v47`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v48`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v99`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,13 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v48 滾輪修正與頁尾版本標示（2026-12-20）
+- **旅遊 App v48**：
+  - 3D 雙滾輪時間選擇器：`scrollWheelTo()` 加入程式捲動保護旗標 `isSyncingWheel`（定位後 220ms 釋放），`initWheelDom()` 的 scroll 監聽與 `readCur()` 在旗標開啟時直接略過，避免開啟／定位滾輪的非同步 scroll 事件改寫 `tpState.start / end`；使用者手動滾動與點選行為不變。
+  - 頁尾低調版本標示（`<footer class="app-ver">`，例：`v48 · 2026-12-20 12:36`），以 `<!--APP_VERSION_START/END-->` 標記包住。
+  - `travel-kit-framework/tools/publish.py` 新增 `stamp_footer_version()`，發布時自動刷新頁尾版號與時間；根目錄 `GEMINI.md` 同步加註此規範。
+  - 未動 Apps Script、行程資料與探索卡片。
 
 ### v47 探索卡片展開遮擋修復（2026-12-20）
 - **旅遊 App v47**（最小必要修復，收合邏輯不變）：

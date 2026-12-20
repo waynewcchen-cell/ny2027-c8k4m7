@@ -320,6 +320,7 @@ html[data-tab="explore"]{scroll-padding-top:var(--explore-map-offset,0px)}
 .exp-item.is-open{z-index:8}
 .exp-photo{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:0 0 8px;background:var(--grey-soft)}
 .exp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.app-ver{text-align:center;font-size:10.5px;letter-spacing:.04em;color:var(--muted);opacity:.55;padding:14px 0 4px;user-select:none}
 @media(min-width:860px){
   .exp-layout{grid-template-columns:minmax(0,1.05fr) minmax(380px,1.05fr);align-items:start}
   .exp-map-box{top:64px;order:2}
@@ -687,6 +688,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 </header>
 
 <main class="wrap" id="appMain"></main>
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v48 · 2026-12-20 12:39</footer><!--APP_VERSION_END-->
 
 <!-- Streamlined 3-Tab Bottom Navigation (Passes Merged into Itinerary!) -->
 <nav class="bnav" aria-label="主導覽">
@@ -1334,6 +1336,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     if (eb) eb.classList.toggle("is-on", open && tpState.target === "end");
     $$("#tpDurChips .dur-chip").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.dm) === tpState.dur));
   }
+  let wheelSyncTimer = 0;
+  let isSyncingWheel = false; // programmatic scroll guard: ignore async scroll events from scrollWheelTo()
   function initWheelDom() {
     const hc = $("#whHour"), mc = $("#whMin");
     if (!hc || !mc) return;
@@ -1342,6 +1346,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const bindCol = (col) => {
       let tm;
       const readCur = () => {
+        if (isSyncingWheel) return;
         const idx = Math.max(0, Math.min(col.children.length - 1, Math.round(col.scrollTop / 38)));
         [...col.children].forEach((c, i) => c.classList.toggle("is-cur", i === idx));
         const hIdx = Math.max(0, Math.min(23, Math.round(hc.scrollTop / 38)));
@@ -1356,7 +1361,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         }
         syncTpLabels();
       };
-      col.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(readCur, 60); }, { passive: true });
+      col.addEventListener("scroll", () => { if (isSyncingWheel) return; clearTimeout(tm); tm = setTimeout(readCur, 60); }, { passive: true });
       col.addEventListener("click", (e) => {
         const it = e.target.closest(".wh-item");
         if (!it) return;
@@ -1372,10 +1377,14 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const def = hhmm && /^\d{2}:\d{2}$/.test(hhmm) ? hhmm : "12:00";
     const [h, m] = def.split(":").map(Number);
     const mi = Math.min(11, Math.round(m / 5));
+    isSyncingWheel = true;
+    clearTimeout(wheelSyncTimer);
     hc.scrollTop = h * 38;
     mc.scrollTop = mi * 38;
     [...hc.children].forEach((c, i) => c.classList.toggle("is-cur", i === h));
     [...mc.children].forEach((c, i) => c.classList.toggle("is-cur", i === mi));
+    // Release after async scroll events have flushed (two frames + debounce margin)
+    wheelSyncTimer = setTimeout(() => { isSyncingWheel = false; }, 220);
   }
   window.__openWheel = (target) => {
     const pnl = $("#tpPanel");

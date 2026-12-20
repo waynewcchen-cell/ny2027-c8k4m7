@@ -1,5 +1,5 @@
 importScripts('./core/sw-cache-template.js');
-const CACHE_NAME = 'holiday-2027-v47';
+const CACHE_NAME = 'holiday-2027-v48';
 const ASSETS = [
   './',
   './index.html',
