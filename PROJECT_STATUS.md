@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v48`；折價券 App `japan-coupons-shell-v99`）
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v49`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,14 +9,25 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v48`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
-| 折價券 App 線上版本 | `v99`（https://waynewcchen-cell.github.io/japan-coupons/） |
+| 旅遊 App 線上版本 | `v49`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
 | Synology DS923+ Cloud Sync / Tailscale 跨國隨身環境 | ✅ 就緒（由使用者完成設定） |
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v49 / v100 系統穩定度與雙向回流修復（2026-12-20）
+- **旅遊 App v49（`ny2027-c8k4m7`）**：
+  - 卸載 `#couponDrawer` / `#couponFrame` 雙重 WebView 疊加，改以獨立分頁開啟 `https://waynewcchen-cell.github.io/japan-coupons/?from=ny2027`。
+  - 飄雪動畫監聽 `document.visibilitychange` 與 `saveData`，背景分頁／省流模式暫停 `requestAnimationFrame`，切回前景恢復。
+  - 移除 `controllerchange` 自動 `location.reload()`，斷絕連環重載。
+  - `dynamic-media-cache` LRU 上限下修至 **25 張**。
+- **折價券 App v100（`japan-coupons`）**：
+  - 偵測網址參數 `?from=ny2027` 時顯示低調「← 返回行程」按鈕；無參數直接開啟時完全隱藏。
+  - 星空／飄雪動畫於背景分頁／`saveData` 時暫停 `requestAnimationFrame`。
+  - 接入 `core/sw-cache-template.js`（`dynamic-media-cache` 上限 **25 張**）與頁尾版本標示（`v100`）。
 
 ### v48 滾輪修正與頁尾版本標示（2026-12-20）
 - **旅遊 App v48**：
