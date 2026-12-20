@@ -313,6 +313,11 @@ html[data-sky="night"] .pass-gallery::after{background:linear-gradient(180deg,tr
 .exp-map-box.is-mini #tokyoMap{display:none}
 .exp-legend{display:flex;gap:7px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted)}
 #tokyoMap{width:100%;height:185px;z-index:1}
+/* Explore: floating-map offset (written by ResizeObserver) */
+html[data-tab="explore"]{scroll-padding-top:var(--explore-map-offset,0px)}
+.exp-item,.exp-folder{scroll-margin-top:var(--explore-map-offset,0px)}
+.exp-photo{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:0 0 8px;background:var(--grey-soft)}
+.exp-photo img{width:100%;height:100%;object-fit:cover;display:block}
 @media(min-width:860px){
   .exp-layout{grid-template-columns:minmax(0,1.05fr) minmax(380px,1.05fr);align-items:start}
   .exp-map-box{top:64px;order:2}
@@ -1787,6 +1792,12 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     if (ev.type === "dining") return "img/scene-dining-tw.jpg";
     return "img/bg-ski.jpg";
   }
+  /* Auto-media: only generic last-resort images get upgraded; curated img/ & img/auto/ are never touched */
+  function amAttrs(ev, img) {
+    if (!ev || (img !== "img/bg-ski.jpg" && img !== "img/scene-dining-tw.jpg")) return "";
+    if (ev.sceneImg || ev.passId) return "";
+    return ` data-am-kind="trip" data-am-title="${escHtml(ev.title || "")}" data-am-loc="${escHtml(ev.location || "")}" data-am-type="${escHtml(ev.type || "")}" data-am-url="${escHtml((ev.website && ev.website.url) || "")}"`;
+  }
   window.__imgFallback = (imgEl, type, label) => {
     if (!imgEl || imgEl.dataset.fbDone) return;
     imgEl.dataset.fbDone = "1";
@@ -2284,7 +2295,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   function alignCardToTop(el, extraPad = 36) {
     if (!el) return;
     const hdr = $("#stickyHeader");
-    const offset = (hdr ? hdr.getBoundingClientRect().height : 50) + extraPad;
+    const isExp = el.dataset && el.dataset.cid && el.dataset.cid.startsWith("x_");
+    const offset = isExp ? getExploreOffset() : (hdr ? hdr.getBoundingClientRect().height : 50) + extraPad;
     const go = () => {
       if (!el.classList.contains("is-open")) return;
       const topY = window.scrollY + el.getBoundingClientRect().top - offset;
@@ -2297,7 +2309,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   /* Unified Click-Anywhere-to-Collapse for Expanded Cards (Mobile & iPad Touch Friendly) */
   function collapseAllOpenCards() {
     if (!state.openCards.size) return;
+    const prevExp = document.querySelector(".exp-item.is-open");
     state.openCards.clear();
+    if (prevExp) setTimeout(() => alignExploreCardTop(prevExp), 60);
     $$("[data-evid].is-open").forEach((el) => {
       el.classList.remove("is-open", "is-active");
       const inner = el.querySelector(".p-det-inner");
@@ -2372,6 +2386,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       const delta = clickedEl.getBoundingClientRect().top - beforeTop;
       if (Math.abs(delta) > 1) window.scrollBy(0, delta);
       if (!wasOpen) { growAllNotes(clickedEl); alignCardToTop(clickedEl, 14); }
+      else if (id.startsWith("x_")) setTimeout(() => alignExploreCardTop(clickedEl), 60);
     }
   };
 
@@ -2635,7 +2650,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       const col = TYPE_COLOR[sel.type] || "var(--blue)";
       const logoHtml = selPass && selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
       rightHtml += `<div class="card">
-        ${selImg ? `<div class="insp-photo ${selVan ? "is-van-photo" : selBlend ? "is-blend-photo" : selContain ? "is-contain" : ""}" data-type="${sel.type}">
+        ${selImg ? `<div class="insp-photo ${selVan ? "is-van-photo" : selBlend ? "is-blend-photo" : selContain ? "is-contain" : ""}" data-type="${sel.type}"${amAttrs(sel, selImg)}>
           <img src="${selImg}" alt="${escHtml(sel.title)}" style="${selContain || selVan || selBlend ? "" : `object-position:${selPos}`}" onerror="window.__imgFallback(this,'${sel.type}',decodeURIComponent('${encodeURIComponent(sel.title)}'))">
           <div class="insp-tl-row">
             <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
@@ -2720,7 +2735,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
     const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
     return `<div class="${scenicImg ? "p-det-glass" : ""}">
-      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"><img src="${scenicImg}" alt="${escHtml(ev.title)}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async" onerror="window.__imgFallback(this,'${ev.type}',decodeURIComponent('${encodeURIComponent(ev.title)}'))"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
+      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"${amAttrs(ev, scenicImg)}><img src="${scenicImg}" alt="${escHtml(ev.title)}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async" loading="lazy" onerror="window.__imgFallback(this,'${ev.type}',decodeURIComponent('${encodeURIComponent(ev.title)}'))"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
       ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
       ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
       ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
@@ -3017,7 +3032,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   };
 
   function buildExploreDetHtml(x) {
-    return `<button class="share-fab is-sm" data-tone="${x.cat}" type="button" title="分享餐廳與資訊" aria-label="分享餐廳與資訊" onclick="window.__shareExplore('${x.id}', event)">${UI.share3d}</button>
+    const curated = x.img || x.sceneImg || "";
+    const photoHtml = curated
+      ? `<div class="exp-photo"><img src="${curated}" alt="${escHtml(x.name)}" loading="lazy" decoding="async" onerror="window.__imgFallback(this,'dining',decodeURIComponent('${encodeURIComponent(x.name)}'))"></div>`
+      : `<div class="exp-photo" data-am-kind="explore" data-am-title="${escHtml(String(x.name).replace(/^\d+｜/, ""))}" data-am-loc="${escHtml(x.address || "")}" data-am-type="${escHtml(x.cat || "")}" data-am-url="${escHtml(x.url || "")}"></div>`;
+    return `${photoHtml}<button class="share-fab is-sm" data-tone="${x.cat}" type="button" title="分享餐廳與資訊" aria-label="分享餐廳與資訊" onclick="window.__shareExplore('${x.id}', event)">${UI.share3d}</button>
       <div style="font-size:13.5px;line-height:1.5;padding-right:40px">${x.desc}</div>
       ${x.route ? `<div class="det-tips" style="margin-top:7px"><div><b>🚇 從 MIMARU 出發：</b>${x.route}</div></div>` : ""}
       ${x.advice ? `<div class="det-tips warn" style="margin-top:6px"><div><b>💡 用餐／參觀建議：</b>${x.advice}</div></div>` : ""}
@@ -3095,6 +3114,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       </div>
       <div class="exp-list">${listHtml}</div>
     </div>`;
+    setupExploreMapOffset();
 
     ensureLeaflet().then((ok) => {
       const mapBox = $("#tokyoMap");
@@ -3167,6 +3187,36 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     }
   }
 
+  /* Explore: floating-map offset measured via ResizeObserver */
+  let expRO = null, expApply = null;
+  function getExploreOffset() {
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--explore-map-offset"));
+    if (!isNaN(v)) return v;
+    const hdr = $("#stickyHeader");
+    return (hdr ? hdr.getBoundingClientRect().height : 50) + 14;
+  }
+  function alignExploreCardTop(el) {
+    if (!el || state.tab !== "explore" || !el.isConnected) return;
+    const off = getExploreOffset();
+    const top = el.getBoundingClientRect().top;
+    if (top < off) window.scrollBy({ top: top - off, behavior: "auto" });
+  }
+  function setupExploreMapOffset() {
+    if (expRO) { expRO.disconnect(); expRO = null; }
+    expApply = null;
+    const root = document.documentElement;
+    const box = $("#expMapBox");
+    if (!box || state.tab !== "explore") { root.style.removeProperty("--explore-map-offset"); return; }
+    expApply = () => {
+      const top = parseFloat(getComputedStyle(box).top) || 0;
+      const h = window.innerWidth >= 860 ? 0 : box.getBoundingClientRect().height;
+      root.style.setProperty("--explore-map-offset", Math.round(top + h + 8) + "px");
+    };
+    expApply();
+    if ("ResizeObserver" in window) { expRO = new ResizeObserver(expApply); expRO.observe(box); }
+  }
+  window.addEventListener("resize", () => { if (expApply) expApply(); }, { passive: true });
+
   function render() {
     document.documentElement.setAttribute("data-tab", state.tab);
     updateHeroPill();
@@ -3174,6 +3224,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     renderHeader();
     if (state.tab === "map") renderMap();
     else if (state.tab === "explore") renderExplore();
+    setupExploreMapOffset();
   }
 
   $$(".bnav button[data-tab]").forEach((btn) => {
@@ -3212,6 +3263,38 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   refreshWeather();
   refreshFx();
 })();
+</script>
+<script type="module">
+import { resolveLiveMediaUrl, hydrateSmartMedia, isLowDataOrOffline } from "./core/auto-media.js";
+
+/* Auto-media: zero-traffic gradient when saveData/offline; keyless Wikimedia/brand icon when online. */
+async function upgrade(el) {
+  if (el.dataset.amDone) return;
+  el.dataset.amDone = "1";
+  const item = { title: el.dataset.amTitle, location: el.dataset.amLoc, type: el.dataset.amType, url: el.dataset.amUrl };
+  if (el.dataset.amKind === "explore") {
+    hydrateSmartMedia(el, item, { cardType: "explore" }).catch(() => {});
+    return;
+  }
+  const img = el.querySelector("img");
+  if (!img || isLowDataOrOffline()) return;
+  const url = await resolveLiveMediaUrl(item).catch(() => null);
+  if (!url || !el.isConnected) return;
+  const orig = img.getAttribute("src");
+  const origErr = img.onerror;
+  img.loading = "lazy"; img.decoding = "async";
+  img.onerror = () => { img.onerror = origErr; img.src = orig; };
+  img.addEventListener("load", () => { img.onerror = origErr; }, { once: true });
+  img.src = url;
+}
+let amTimer = 0;
+function scan() {
+  amTimer = 0;
+  document.querySelectorAll("[data-am-kind]:not([data-am-done])").forEach((el) => upgrade(el));
+}
+new MutationObserver(() => { if (!amTimer) amTimer = setTimeout(scan, 120); })
+  .observe(document.body, { childList: true, subtree: true });
+scan();
 </script>
 </body>
 </html>

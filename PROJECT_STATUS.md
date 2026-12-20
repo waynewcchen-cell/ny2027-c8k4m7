@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v45`；折價券 App `japan-coupons-shell-v99`）
+> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v46`；折價券 App `japan-coupons-shell-v99`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v45`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v46`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v99`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,14 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v46 框架模組接入（2026-12-20）
+- **旅遊 App v46**：
+  - 接入 `travel-kit-framework/core/` 副本至專案 `core/`（`auto-media.js`、`ui-interactions.js`、`sw-cache-template.js`），`index.html` 以 `<script type="module">` 載入。
+  - **前端即時補圖**：僅對「無指定圖片、落到通用底圖（`img/bg-ski.jpg`、`img/scene-dining-tw.jpg`）」的行程卡片，以及無 `img`/`sceneImg` 的探索卡片（新增 `.exp-photo` 容器）啟動補圖；`saveData`／離線時零流量（探索卡片用 CSS 品牌漸層＋圖示，行程卡片維持原通用本地圖）；線上時以免金鑰 Wikimedia Commons → 官網 favicon 品牌圖示補圖，失敗退回漸層／原圖。既有 `img/` 與 `img/auto/` 精選配圖（好市多、新竹老爺等）完全不覆蓋。
+  - **sw.js**：`importScripts('./core/sw-cache-template.js')`，跨網域動態圖片進入 `dynamic-media-cache`（上限 50 張，LRU 淘汰），`activate` 時保留該快取；新增 `core/*.js` 至預先快取；快取版本 `holiday-2027-v46`。
+  - **探索頁漂浮地圖修復**：`ResizeObserver` 量測 `#expMapBox` 高度寫入 `--explore-map-offset`，並設定 `html[data-tab="explore"]{scroll-padding-top}` 與 `.exp-item/.exp-folder{scroll-margin-top}`；卡片展開對齊與收合（再點卡片或點空白處）後補償捲動，讓卡片頂端對齊地圖下緣。
+  - `auto-media.js` 完整性已檢查（無截斷）；`ui-interactions.js` 修正 `attachImageFallback` 對尚未設定 `src` 之圖片誤觸發備援。
 
 ### v45 視覺微調（2026-12-20）
 - **旅遊 App v45**：

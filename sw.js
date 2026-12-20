@@ -1,8 +1,12 @@
-const CACHE_NAME = 'holiday-2027-v45';
+importScripts('./core/sw-cache-template.js');
+const CACHE_NAME = 'holiday-2027-v46';
 const ASSETS = [
   './',
   './index.html',
   './data.js',
+  './core/auto-media.js',
+  './core/ui-interactions.js',
+  './core/sw-cache-template.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -63,14 +67,20 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== self.TravelKitMediaCache.DYNAMIC_MEDIA_CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
+  // Cross-origin dynamic images (Wikimedia / brand icons): dynamic-media-cache, max 50, LRU eviction
+  if (url.origin !== location.origin) {
+    if (e.request.method === 'GET' && e.request.destination === 'image') {
+      e.respondWith(self.TravelKitMediaCache.handleDynamicMediaRequest(e.request));
+    }
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then((cached) => {
       const fetchPromise = fetch(e.request)
