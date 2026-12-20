@@ -688,7 +688,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 </header>
 
 <main class="wrap" id="appMain"></main>
-<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v48 · 2026-12-20 12:39</footer><!--APP_VERSION_END-->
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v49 · 2026-12-20 16:56</footer><!--APP_VERSION_END-->
 
 <!-- Streamlined 3-Tab Bottom Navigation (Passes Merged into Itinerary!) -->
 <nav class="bnav" aria-label="主導覽">
@@ -705,14 +705,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   <div class="vscroll"><div class="vbox" id="vBody"></div></div>
 </div>
 
-<div class="cdrawer" id="couponDrawer" role="dialog" aria-modal="true" aria-label="日本優惠券夾">
-  <div class="vbar">
-    <button class="btn primary" id="cBackBtn" type="button">← 返回行程</button>
-    <b style="flex:1;text-align:center">🎟️ 日本優惠券夾</b>
-    <a class="btn" href="https://waynewcchen-cell.github.io/japan-coupons/" target="_blank" rel="noopener">↗ 另開</a>
-  </div>
-  <iframe id="couponFrame" title="日本優惠券夾" allow="clipboard-write"></iframe>
-</div>
+<!-- couponDrawer/couponFrame removed (v49): coupons open in a standalone tab via window.open -->
 
 <div class="cdrawer" id="docDrawer" role="dialog" aria-modal="true" aria-label="票證與收據預覽">
   <div class="vbar">
@@ -2042,9 +2035,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     amb.flakes = Array.from({ length: count }, () => makeFlake(true));
   }
   let lastAmbTs = 0;
+  let ambRaf = 0;
+  const ambShouldRun = () => !document.hidden && !(navigator.connection && navigator.connection.saveData);
+  function ambStart() { if (!ambRaf && ambShouldRun()) { lastAmbTs = 0; ambRaf = requestAnimationFrame(tickAmbient); } }
+  function ambStop() { if (ambRaf) { cancelAnimationFrame(ambRaf); ambRaf = 0; } }
   function tickAmbient(ts) {
-    requestAnimationFrame(tickAmbient);
-    if (document.hidden || state.calm || !amb.ctx) return;
+    ambRaf = 0;
+    if (!ambShouldRun()) return; // paused: background tab or saveData; resumed by visibilitychange
+    ambRaf = requestAnimationFrame(tickAmbient);
+    if (state.calm || !amb.ctx) return;
     if (amb.w < 860 && ts - lastAmbTs < 40) return;
     lastAmbTs = ts;
     amb.tick += 0.007;
@@ -2066,7 +2065,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   }
   initAmbient();
   window.addEventListener("resize", initAmbient);
-  requestAnimationFrame(tickAmbient);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) ambStop(); else ambStart(); });
+  ambStart();
 
   /* Weather + Custom Cities Manager */
   const WX_PRESETS = [
@@ -2246,24 +2246,14 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   }
   window.__openCoupons = (ev, query = "") => {
     if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-    const fr = $("#couponFrame");
-    const base = getCouponBaseUrl();
+    // Standalone tab (no nested iframe/WebView). ?from=ny2027 enables the back-to-trip button on the coupon site.
+    const base = location.protocol === "file:" ? getCouponBaseUrl() : "https://waynewcchen-cell.github.io/japan-coupons/";
     const qStr = query ? `&q=${encodeURIComponent(query)}` : "";
-    if (fr) {
-      const curSrc = fr.getAttribute("src") || "";
-      if (!curSrc || curSrc === "about:blank") {
-        fr.src = `${base}?embed=1${qStr}`;
-      } else if (query) {
-        try { fr.contentWindow.postMessage({ type: "filterCoupon", q: query }, "*"); }
-        catch (_) { fr.src = `${base}?embed=1${qStr}`; }
-      }
-    }
-    $("#couponDrawer").classList.add("open");
+    window.open(`${base}?from=ny2027${qStr}`, "_blank", "noopener");
   };
   window.addEventListener("message", (e) => {
     if (!e.data || e.data.type !== "addCouponToTrip" || !e.data.coupon) return;
     const c = e.data.coupon;
-    $("#couponDrawer").classList.remove("open");
     const firstStore = c.stores ? String(c.stores).split(/[；;]/)[0].trim() : c.name;
     const tips = [
       c.deal ? `🎟️ 優惠：${c.deal}` : "",
@@ -2278,11 +2268,6 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       tips
     });
   });
-  $("#cBackBtn").onclick = () => {
-    $("#couponDrawer").classList.remove("open");
-    const fr = $("#couponFrame");
-    if (fr) { fr.removeAttribute("src"); fr.src = "about:blank"; }
-  };
   window.__openDoc = (url, title, ev) => {
     if (ev) ev.preventDefault();
     $("#dTitle").textContent = title || "📄 文件預覽";
@@ -2297,7 +2282,6 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   };
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      $("#couponDrawer").classList.remove("open");
       $("#docDrawer").classList.remove("open");
       $("#viewer").classList.remove("open");
     }
@@ -3250,10 +3234,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
   $("#searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderExplore(); });
   if ("serviceWorker" in navigator) {
-    let swRefreshed = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!swRefreshed) { swRefreshed = true; location.reload(); }
-    });
+    // No controllerchange->location.reload(): new SW takes effect on next manual refresh / next open (prevents reload loops)
     navigator.serviceWorker.register("sw.js").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
   }
 

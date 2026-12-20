@@ -4,12 +4,12 @@
  *
  * 遵循 GEMINI.md 第 5.1 節規範：
  * - 建立獨立動態圖片快取區 `dynamic-media-cache`
- * - 限制最多保留 50 張圖片，超過上限時依 LRU（Least Recently Used）自動淘汰最舊紀錄
+ * - 限制最多保留 25 張圖片，超過上限時依 LRU（Least Recently Used）自動淘汰最舊紀錄（行動端安全邊際）
  * - 支援經典 Service Worker 的 importScripts('./core/sw-cache-template.js') 載入方式
  */
 
 const DYNAMIC_MEDIA_CACHE = 'dynamic-media-cache';
-const MAX_DYNAMIC_MEDIA_ENTRIES = 50;
+const MAX_DYNAMIC_MEDIA_ENTRIES = 25;
 
 /**
  * 判斷請求是否屬於圖片／動態媒體資源。
