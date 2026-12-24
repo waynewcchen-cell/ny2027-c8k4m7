@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2027新年假期">
-<link rel="manifest" href="manifest.json?v=52">
+<link rel="manifest" href="manifest.json?v=53">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20">
 <link rel="apple-touch-icon" href="icon-192.png?v=20">
 <script>
@@ -446,7 +446,8 @@ html[data-tab="explore"]{scroll-padding-top:var(--explore-map-offset,0px)}
 .taxi-big .jp{font-size:25px;font-weight:900;line-height:1.4;margin:10px 0}
 .taxi-big .tel{font-size:19px;font-weight:800;color:var(--blue)}
 .wx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
-.wx-day{background:var(--grey-soft);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+.wx-day{background:var(--grey-soft);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;transition:transform .12s,border-color .15s}
+.wx-day:hover{border-color:var(--blue);transform:translateY(-1px)}
 .fx-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .fx-row input{width:110px;font:inherit;font-weight:800;padding:6px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--ink)}
 .chk-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
@@ -752,7 +753,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 </header>
 
 <main class="wrap" id="appMain"></main>
-<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v52 · 2026-12-24 16:05</footer><!--APP_VERSION_END-->
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v53 · 2026-12-24 17:45</footer><!--APP_VERSION_END-->
 
 <button class="fab-add-ev" id="fabAddEv" type="button" onclick="window.__openAddEvent()" aria-label="新增事件"><span>＋</span><span>新增事件</span></button>
 
@@ -1984,11 +1985,55 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       destLabel: "目的地地圖"
     };
   }
+  function shortenPlaceLabel(raw, isBackup = false) {
+    let s = cleanLocPart(raw).replace(/^備案[：:]\s*/, "").replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim();
+    if (/victoria/i.test(s) && /御茶/.test(s)) s = "Victoria 御茶之水";
+    else if (/murasaki/i.test(s) && /神田/.test(s)) s = "Murasaki 神田";
+    else if (/vail/i.test(s)) s = "Vail Ski Shop";
+    else if (/fuso/i.test(s)) s = "FUSO SKI";
+    else if (s.length > 14) s = s.slice(0, 14);
+    return isBackup ? `📍 備案：${s}` : `📍 ${s}`;
+  }
+  function getMultiLocationQueries(ev) {
+    if (!ev) return [];
+    const loc = String(ev.location || "").trim();
+    const out = [];
+    const pushPart = (raw, isBackup) => {
+      const q = cleanLocPart(raw).replace(/^備案[：:]\s*/, "").trim();
+      if (!q || out.some((x) => x.query === q)) return;
+      out.push({ query: q, label: shortenPlaceLabel(q, isBackup) });
+    };
+    if (loc && /(?:\/|｜|；|備案[：:])/.test(loc)) {
+      loc.split(/\s*(?:\/|｜|；)\s*/).forEach((seg, idx) => {
+        const isBk = idx > 0 && /備案[：:]/.test(seg) || (/備案[：:]/.test(loc) && idx > 0);
+        if (/備案[：:]/.test(seg) && !/^備案[：:]/.test(seg)) {
+          const [mainP, bkP] = seg.split(/備案[：:]/);
+          if (mainP) pushPart(mainP, false);
+          if (bkP) pushPart(bkP, true);
+        } else {
+          pushPart(seg, isBk);
+        }
+      });
+    }
+    const tipsArr = Array.isArray(ev.tips) ? ev.tips : [];
+    for (const t of tipsArr) {
+      const m = String(t || "").match(/備案[：:]\s*([^\n。；]+)/);
+      if (m && m[1]) {
+        if (!out.length && loc) pushPart(loc, false);
+        m[1].split(/\s*(?:\/|｜|；|、)\s*/).forEach((bk) => pushPart(bk, true));
+      }
+    }
+    return out.length > 1 ? out : [];
+  }
   function renderMapButtonsHtml(ev, singleLabel = "Google 地圖") {
     const rq = getRouteMapQueries(ev);
     if (rq) {
-      return `<a class="btn map-nav" href="${mapLink(rq.originQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.originLabel}</span></a>`
-        + `<a class="btn map-nav" href="${mapLink(rq.destQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.destLabel}</span></a>`;
+      return `<a class="btn map-nav" href="${mapLink(rq.originQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🛫 <span>${rq.originLabel}</span></a>`
+        + `<a class="btn map-nav" href="${mapLink(rq.destQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏁 <span>${rq.destLabel}</span></a>`;
+    }
+    const multi = getMultiLocationQueries(ev);
+    if (multi.length > 1) {
+      return multi.map((m) => `<a class="btn map-nav" href="${mapLink(m.query)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>${escHtml(m.label)}</span></a>`).join("");
     }
     const singleQ = (!ev._locEdited && ev.mapQuery) ? ev.mapQuery : cleanLocPart(ev.location || ev.mapQuery || "");
     return singleQ ? `<a class="btn map-nav" href="${mapLink(singleQ)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${singleLabel}</span></a>` : "";
@@ -2068,7 +2113,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   function resolveThreeTierMedia(ev, excludedSet = new Set()) {
     if (!ev) return { img: "img/bg-ski.jpg", tier: 3, tierLabel: "預設風景", allowLiveUpgrade: false };
     const title = String(ev.title || "");
-    const loc = String(ev.location || "");
+    const rawLoc = String(ev.location || "");
+    const loc = rawLoc.split(/\s*(?:\/|｜|；|備案[：:])\s*/)[0].trim() || rawLoc;
     const locTitleHay = `${title} ${loc}`.toLowerCase();
     const customCatObj = getCustomCats().ev.find((c) => c.id === ev.type);
     const catLabel = customCatObj ? customCatObj.label : "";
@@ -2796,21 +2842,25 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       showToast(`已新增 ${nc.name}`);
     } catch (_) { showToast("網路查詢失敗，請稍後再試"); }
   };
+  function getCityWeatherUrl(c) {
+    if (!c) return "https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1000401";
+    if (c.weatherUrl) return c.weatherUrl;
+    if (c.id === "madarao") return "https://www.snow-forecast.com/resorts/MadaraoKogen/6day/mid";
+    if (c.id === "tokyo") return "https://tenki.jp/forecast/3/16/4410/13100/";
+    if (c.id === "hsinchu") return "https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1000401";
+    if (c.id === "kaohsiung") return "https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=6400100";
+    return `https://www.google.com/search?q=${encodeURIComponent(c.name + " 天氣預報")}`;
+  }
   function renderWxDrawer() {
     const all = getAllCities();
     let html = "";
     all.forEach((c, idx) => {
       const w = state.wx[c.id];
       const isCustom = idx >= D.cities.length;
+      const wxUrl = getCityWeatherUrl(c);
       html += `<div style="margin-bottom:11px"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px"><span style="font-weight:800;font-size:13.5px">${c.name} ${w ? `（目前 ${w.temp}°C${w.wind != null && c.snow ? ` · 💨 ${w.wind}km/h` : ""}）` : ""}${c.elev ? ` <span class="mpill ice">⛰️ ${escHtml(c.elev)}</span>` : ""}</span>${isCustom ? `<button class="wx-del" type="button" onclick="window.__removeCity('${c.id}')">✕ 移除</button>` : ""}</div>`;
       if (w && w.days) {
-        html += `<div class="wx-days">` + w.days.map((d) => `<div class="wx-day"><div style="font-size:11px;font-weight:800;color:var(--muted)">${d.dt}</div><div style="font-size:13px;font-weight:900;margin:2px 0">${d.lo}°–${d.hi}°C</div><div style="font-size:11px;color:var(--blue);font-weight:700">${wmoText(d.code)}${c.snow ? ` ❄️${d.snow}cm` : ""}</div></div>`).join("") + `</div>`;
-      }
-      if (c.snowForecastUrl || c.officialSnowUrl) {
-        html += `<div class="btn-row" style="margin-top:7px">`
-          + (c.snowForecastUrl ? `<a class="btn snow" href="${c.snowForecastUrl}" target="_blank" rel="noopener">🌨️ Snow-Forecast 斑尾 6日雪況預報 ↗</a>` : "")
-          + (c.officialSnowUrl ? `<a class="btn" href="${c.officialSnowUrl}" target="_blank" rel="noopener">❄️ 斑尾高原雪場官網 ↗</a>` : "")
-          + `</div>`;
+        html += `<div class="wx-days">` + w.days.map((d) => `<div class="wx-day" role="link" tabindex="0" title="點擊開啟 ${escHtml(c.name)} 專業天氣預報" onclick="window.open('${wxUrl}','_blank','noopener')"><div style="font-size:11px;font-weight:800;color:var(--muted)">${d.dt} <span style="opacity:.7">↗</span></div><div style="font-size:13px;font-weight:900;margin:2px 0">${d.lo}°–${d.hi}°C</div><div style="font-size:11px;color:var(--blue);font-weight:700">${wmoText(d.code)}${c.snow ? ` ❄️${d.snow}cm` : ""}</div></div>`).join("") + `</div>`;
       }
       html += `</div>`;
     });
@@ -3709,7 +3759,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     return getAllExplore().filter((x) => {
       if (state.exploreKey !== "all") {
         const k = state.exploreKey;
-        if (["yakiniku", "sushi", "teamlab", "other"].includes(k) || k.startsWith("uxc-")) { if (x.cat !== k) return false; }
+        if (["yakiniku", "sushi", "teamlab", "shopping", "other"].includes(k) || k.startsWith("uxc-")) { if (x.cat !== k) return false; }
         else if (!(x.tags || []).includes(k)) return false;
       }
       if (q && !(x.name + x.desc + x.address + (x.award || "") + (x.areaLabel || "")).toLowerCase().includes(q)) return false;
@@ -3772,6 +3822,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       { cat: "yakiniku", label: "🥩 東京燒肉精選", unit: "選", cls: "ec-yakiniku" },
       { cat: "sushi", label: "🍣 東京壽司名店", unit: "選", cls: "ec-sushi" },
       { cat: "teamlab", label: "✨ TeamLab 美術館", unit: "館", cls: "ec-teamlab" },
+      { cat: "shopping", label: "🛍️購物｜神田雪具街", unit: "家", cls: "ec-other" },
       { cat: "other", label: "📌 其他探索收藏", unit: "處", cls: "ec-other" },
       ...getCustomCats().exp.map((c) => ({ cat: c.id, label: "🏷️ " + c.label, unit: "處", cls: "ec-other" }))
     ];
@@ -3907,7 +3958,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     } else if (state.tab === "explore") {
       const p1 = [["all", "全部"], ["ikebukuro", "📍 池袋周邊"], ["azabudai", "📍 麻布台·赤坂"], ["shinjuku", "📍 新宿"], ["shibuya", "📍 澀谷·惠比壽"]];
       const p2 = [["top", "🏆 4.0+名店"], ["kids", "👨‍👩‍👦 親子首選"], ["nonsmoking", "🚭 全面禁菸"]];
-      const p3 = [["yakiniku", "🥩 燒肉"], ["sushi", "🍣 壽司"], ["teamlab", "✨ TeamLab"], ...getCustomCats().exp.map((c) => [c.id, "🏷️ " + c.label])];
+      const p3 = [["yakiniku", "🥩 燒肉"], ["sushi", "🍣 壽司"], ["teamlab", "✨ TeamLab"], ["shopping", "🛍️購物"], ...getCustomCats().exp.map((c) => [c.id, "🏷️ " + c.label])];
       const mk = (arr, cls = "") => arr.map(([k, l]) => `<button class="chip ${cls}" data-ekey="${k}" aria-pressed="${state.exploreKey === k}">${l}</button>`).join("");
       chips.innerHTML = `<button class="chip cta-add" id="addExpBtn" type="button">＋ 新增探索</button><span class="chip-sep"></span>`
         + mk(p1, "spot") + `<span class="chip-sep"></span>` + mk(p2) + `<span class="chip-sep"></span>` + mk(p3);

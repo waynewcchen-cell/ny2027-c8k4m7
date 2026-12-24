@@ -11,10 +11,10 @@ window.TRIP_DATA = {
   },
 
   cities: [
-    { id: "hsinchu", name: "新竹竹北", lat: 24.8066, lon: 121.0386, snow: false },
-    { id: "kaohsiung", name: "高雄", lat: 22.6273, lon: 120.3014, snow: false },
-    { id: "tokyo", name: "東京池袋", lat: 35.7295, lon: 139.7109, snow: false },
-    { id: "madarao", name: "斑尾高原", lat: 36.8467, lon: 138.2886, snow: true, elev: "910m–1,382m", snowForecastUrl: "https://www.snow-forecast.com/resorts/Madarao-Kogen/6day/mid", officialSnowUrl: "https://www.madarao.jp/ski" }
+    { id: "hsinchu", name: "新竹竹北", lat: 24.8066, lon: 121.0386, snow: false, weatherUrl: "https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1000401" },
+    { id: "kaohsiung", name: "高雄", lat: 22.6273, lon: 120.3014, snow: false, weatherUrl: "https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=6400100" },
+    { id: "tokyo", name: "東京池袋", lat: 35.7295, lon: 139.7109, snow: false, weatherUrl: "https://tenki.jp/forecast/3/16/4410/13100/" },
+    { id: "madarao", name: "斑尾高原", lat: 36.8467, lon: 138.2886, snow: true, elev: "910m–1,382m", snowForecastUrl: "https://www.snow-forecast.com/resorts/MadaraoKogen/6day/mid", officialSnowUrl: "https://www.madarao.jp/ski", weatherUrl: "https://www.snow-forecast.com/resorts/MadaraoKogen/6day/mid" }
   ],
 
   autoImages: [
@@ -523,6 +523,46 @@ window.TRIP_DATA = {
       desc: "2025 年 7 月開幕的壽司酒場，以居酒屋平價同時享用握壽司與酥脆天婦羅，設有包廂並提供繁中菜單與中文服務人員。",
       route: "池袋 → JR 埼京線或湘南新宿線至澀谷站（11分）→ 八公口步行 2 分（比副都心線近）。",
       advice: "套餐含暢飲 ¥3,500–¥4,500，歡迎兒童與嬰兒車；12 月採 2 小時用餐制，怕煙味訂位時請先告知安排。"
+    },
+    {
+      id: "shop-victoria", cat: "shopping", areaLabel: "神田雪具街", lat: 35.6961, lon: 139.7647,
+      name: "Victoria 御茶之水本店", score: "必逛旗艦", award: "7F青少年雪衣褲 · 5F成人Ski · 退稅",
+      timeFromHotel: "約 22 分", smoking: "全面禁菸", tags: ["kids", "nonsmoking"],
+      address: "Victoria Ochanomizu Main Store",
+      img: "img/auto/kanda-ski-gear.jpg",
+      desc: "神田雪具街最大旗艦館，7F 整層 Junior 青少年專區、5F 成人 Ski 區，13 歲可同時試穿比對並現場退稅；12/31 除夕約 11:00–17:00/18:00，建議 11:00 開門先到。",
+      route: "步行至池袋站 → 丸之內線至御茶之水站（約 16 分）→ 步行約 5 分（神田小川町）。",
+      advice: "7F 青少年雪衣褲、5F 成人 Ski、可現場辦理退稅。12/31 除夕建議 11:00 開門先到。"
+    },
+    {
+      id: "shop-murasaki", cat: "shopping", areaLabel: "神田雪具街", lat: 35.6955, lon: 139.7659,
+      name: "Murasaki Sports 神田小川町店", score: "潮流配件", award: "青少年潮流雪衣 · 防摔護具 · 配件",
+      timeFromHotel: "約 23 分", smoking: "全面禁菸", tags: ["kids", "nonsmoking"],
+      address: "Murasaki Sports Kanda Ogawamachi",
+      img: "img/auto/kanda-ski-gear.jpg",
+      desc: "Burton / ROXY / QUIKSILVER 青少年款式與防摔褲、護膝、毛帽最齊全；12/31 公告 10:00–18:00 營業，可作 Victoria 第二備案。",
+      route: "步行至池袋站 → 丸之內線至淡路町／御茶之水站 → 步行約 5 分。",
+      advice: "12/31 營業 10:00–18:00，適合作為 Victoria 第二備案與補齊防摔護具、毛帽。"
+    },
+    {
+      id: "shop-vail", cat: "shopping", areaLabel: "神田雪具街", lat: 35.6952, lon: 139.7671,
+      name: "Vail Ski Shop（スキーショップ ベイル）", score: "Ski 專賣", award: "雙板Ski專賣 · 雪鏡安全帽 · 專業選品",
+      timeFromHotel: "約 24 分", smoking: "全面禁菸", tags: ["kids", "nonsmoking"],
+      address: "Ski Shop Vail Kanda",
+      img: "img/auto/kanda-ski-gear.jpg",
+      desc: "淡路町站 B7 出口靖國通雙板 Ski 專賣店，Smith / Oakley / uvex 青少年與成人雪鏡安全帽齊全；12/31 建議 16:30 前造訪。",
+      route: "池袋 → 丸之內線至淡路町站（約 17 分）→ B7 出口靖國通步行 2 分。",
+      advice: "雙板 Ski 與雪鏡安全帽專業選品齊全，12/31 建議 16:30 前造訪。"
+    },
+    {
+      id: "shop-fuso", cat: "shopping", areaLabel: "神田雪具街", lat: 35.6968, lon: 139.7642,
+      name: "FUSO SKI & BOOTS TUNE", score: "50年老店", award: "老字號Ski專賣 · 2F雪衣安全帽 · 調校",
+      timeFromHotel: "約 22 分", smoking: "全面禁菸", tags: ["kids", "nonsmoking"],
+      address: "FUSO SKI & BOOTS TUNE Ochanomizu",
+      img: "img/auto/kanda-ski-gear.jpg",
+      desc: "御茶之水 50 年老字號雙板專賣店，1F 雪靴雪板、2F Ski 雪衣褲與安全帽護具，對青少年尺碼調校經驗豐富。",
+      route: "池袋 → 丸之內線至御茶之水站（約 16 分）→ 步行約 5 分。",
+      advice: "1F 雪靴雪板、2F 雪衣褲與安全帽護具，適合需要青少年尺碼與雪靴調校。"
     }
   ]
 };

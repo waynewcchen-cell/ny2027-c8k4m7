@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-24（旅遊 App 快取版本 `holiday-2027-v52`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-24（旅遊 App 快取版本 `holiday-2027-v53`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v52`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v53`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,14 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v53 輕量批次更新（2026-12-24）
+- **旅遊 App v53（`ny2027-c8k4m7`）**：
+  - **12/30 池袋巴士（WK8207）確認書對齊**：將 12/20 新版 `預約確認書– 預約號碼45188422.pdf` 覆寫至 `docs/willer-confirmation-45188422.pdf`（15:40–17:20，成田 T1 1F 3號站牌 → 池袋西口 7號站牌）。
+  - **天氣溫度方塊直接點擊外連**：移除天氣抽屜底部獨立外連按鈕，改為點擊 3 日溫度方塊直接另開新分頁前往斑尾 Snow-Forecast、東京 tenki.jp、台灣 CWA 竹北市預報頁（附 `cursor: pointer` 與 `↗` 提示）。
+  - **探索分頁新增神田雪具街 4 家 13 歲青少年採買店**：新增 `Victoria 御茶之水本店`、`Murasaki Sports 神田小川町店`、`Vail Ski Shop`、`FUSO SKI & BOOTS TUNE`（分類 `🛍️購物`，配圖 `img/auto/kanda-ski-gear.jpg`）。
+  - **多地點／備案簡短名稱地圖按鈕**：支援 `location`／`備案：` 以 `/`、`｜`、`；` 分隔時渲染多顆獨立 Google 地圖按鈕（如 `📍 Victoria 御茶之水`、`📍 備案：Murasaki 神田`），保留 `A → B` 轉乘雙按鈕（`🛫 出發地地圖`、`🏁 目的地地圖`），3 層選圖仍優先讀取第一個主地點。
+  - **快取與推送**：`sw.js` 升至 `holiday-2027-v53`（`dynamic-media-cache` 維持 25 張），透過 `%TEMP%` 隔離 clone 推送至 `main` 後立即清理暫存目錄。
 
 ### v52 嚴格 3 層選圖、地點即時編輯與 🔄 換圖（2026-12-24）
 - **旅遊 App v52（`ny2027-c8k4m7`）**：
