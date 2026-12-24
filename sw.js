@@ -1,5 +1,5 @@
 importScripts('./core/sw-cache-template.js');
-const CACHE_NAME = 'holiday-2027-v50';
+const CACHE_NAME = 'holiday-2027-v51';
 const ASSETS = [
   './',
   './index.html',
@@ -21,8 +21,10 @@ const ASSETS = [
   './img/banner-eva.jpg',
   './img/pass-kaohsiung.jpg',
   './img/pass-willer.jpg',
+  './img/banner-willer.jpg',
   './img/pass-mimaru.jpg',
   './img/pass-shinkansen.jpg',
+  './img/banner-shinkansen.jpg',
   './img/scene-thsr.jpg',
   './img/banner-thsr.jpg',
   './img/scene-nex.jpg',
@@ -30,10 +32,12 @@ const ASSETS = [
   './img/banner-van.jpg',
   './img/scene-home-cello.jpg',
   './img/scene-goose.jpg',
+  './img/banner-goose.jpg',
   './img/scene-mutton.jpg',
   './img/banner-mutton.jpg',
   './img/scene-weihao.png',
   './img/scene-notary.jpg',
+  './img/banner-notary.jpg',
   './img/scene-niulaoda.jpg',
   './img/scene-tsuiyuan.png',
   './img/scene-dentist.png',
@@ -68,16 +72,18 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== self.TravelKitMediaCache.DYNAMIC_MEDIA_CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    )
+      .then(() => self.TravelKitMediaCache.trimDynamicMediaCache(self.TravelKitMediaCache.DYNAMIC_MEDIA_CACHE, 25))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  // Cross-origin dynamic images (Wikimedia / brand icons): dynamic-media-cache, max 50, LRU eviction
+  // Cross-origin dynamic images (Wikimedia / brand icons): dynamic-media-cache, max 25, LRU eviction
   if (url.origin !== location.origin) {
-    if (e.request.method === 'GET' && e.request.destination === 'image') {
-      e.respondWith(self.TravelKitMediaCache.handleDynamicMediaRequest(e.request));
+    if (e.request.method === 'GET' && self.TravelKitMediaCache.isMediaRequest(e.request)) {
+      e.respondWith(self.TravelKitMediaCache.handleDynamicMediaRequest(e.request, { maxEntries: 25 }));
     }
     return;
   }

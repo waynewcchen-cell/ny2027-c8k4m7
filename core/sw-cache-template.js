@@ -66,7 +66,7 @@ async function putWithLru(cache, request, response, cacheName, maxEntries) {
 }
 
 /**
- * 處理動態圖片請求（Cache-First + LRU 更新 + 上限 50 張淘汰）。
+ * 處理動態圖片請求（Cache-First + LRU 更新 + 上限 25 張淘汰）。
  * @param {Request} request
  * @param {Object} [options]
  * @param {string} [options.cacheName=DYNAMIC_MEDIA_CACHE]

@@ -9,16 +9,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2027新年假期">
-<link rel="manifest" href="manifest.json?v=20">
+<link rel="manifest" href="manifest.json?v=51">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20">
 <link rel="apple-touch-icon" href="icon-192.png?v=20">
+<script>
+(()=>{try{const s=localStorage.getItem("trip_sky")||"auto",h=new Date().getHours(),e=s!=="auto"?s:(h>=5&&h<7?"dawn":h>=7&&h<16?"day":h>=16&&h<19?"dusk":"night"),bg={dawn:"#f5e4e1",day:"#d8e8f6",dusk:"#e8cfc0",night:"#071022"}[e]||"#d8e8f6";document.documentElement.setAttribute("data-sky",e);const m=document.getElementById("themeColorMeta");if(m)m.content=bg;requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("sky-ready")));}catch(_){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
 <title>2027新年假期</title>
 <style>
 :root{
-  --bg:#edf2f7;
+  --bg:#d8e8f6;
   --surface:rgba(255,253,250,.93);
   --surface-solid:#fffdfa;
   --glass:rgba(255,252,248,.86);
@@ -48,9 +51,10 @@
   --shadow-lg:0 12px 28px rgba(24,36,54,.14);
 }
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth;transition:background-color .55s ease,color .45s ease}
-html,body{margin:0;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:clip}
-body{background:transparent;position:relative;z-index:0;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+html{background-color:#d8e8f6;background-color:var(--bg);scroll-behavior:smooth}
+html.sky-ready{transition:background-color .55s ease,color .45s ease}
+html,body{margin:0;background-color:#d8e8f6;background-color:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{position:relative;z-index:0;padding-bottom:calc(114px + env(safe-area-inset-bottom,0px))}
 button,a,select,input{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
@@ -63,27 +67,33 @@ html[data-tab="map"] body::before{background:linear-gradient(180deg,#d8e8f6 0%,#
 html[data-tab="passes"] body::before{background:linear-gradient(180deg,#dbe7f5 0%,#e7eff8 52%,#f3f6fa 100%)}
 html[data-tab="explore"] body::before{background:linear-gradient(180deg,#f3e5d8 0%,#f7efe6 46%,#faf6f0 100%)}
 
-#jpPattern{position:fixed;inset:-48px 0 -48px 0;z-index:-5;pointer-events:none;opacity:.24;transition:opacity .6s ease,filter .6s ease;background:url(img/bg-wave-desk.jpg?v=20) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 38%,#000 72%,#000 100%)}
+#jpPattern{position:fixed;inset:0;z-index:-5;pointer-events:none;opacity:.22;transition:opacity .6s ease,filter .6s ease;background:url(img/bg-wave-desk.jpg?v=20) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.48) 42%,#000 76%,#000 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.48) 42%,#000 76%,#000 100%)}
 @media(max-width:859px){
   #jpPattern{background-image:url(img/bg-wave-mob.jpg?v=20);background-position:center bottom;background-size:cover;opacity:.28}
 }
-#starCanvas,#ambientCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease}
+#starCanvas,#ambientCanvas,.frost-border{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease}
 #starCanvas{z-index:-4;opacity:0;mix-blend-mode:screen}
-#ambientCanvas{z-index:15;opacity:.92}
-body.calm #ambientCanvas,body.calm #starCanvas,body.calm #heroStars{display:none}
+#ambientCanvas{z-index:15;opacity:.9}
+.frost-border{z-index:14;box-shadow:inset 0 0 18px rgba(210,236,255,.34),inset 0 0 3px rgba(255,255,255,.38)}
+@media(min-width:769px){
+  .frost-border,#frostBorder{display:none !important;pointer-events:none !important}
+  #ambientCanvas{z-index:-3;opacity:.82}
+  #jpPattern{opacity:.17}
+}
+body.calm #ambientCanvas,body.calm #starCanvas,body.calm #heroStars,body.calm .frost-border{display:none !important}
 body.calm #jpPattern{opacity:.12}
 
 /* Hero — 4-Plane Depth Compositing (Coupon Wallet Standard) */
-.hero{position:relative;height:134px;background:#8aa0b8;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
-.hero-sky-base{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#c5dff4 0%,#e2eef9 100%);transition:background .65s ease}
+.hero{--hero-pos:68% 48%;position:relative;height:clamp(138px,19.5vw,224px);background:#8aa0b8;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.hero-sky-base{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#c5dff4 0%,#e2eef9 100%);transition:background .65s ease}
 #heroStars{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease}
-.hero-bg{position:absolute;inset:0;z-index:2;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;transition:filter .65s ease,opacity .65s ease}
-.hero-slope{position:absolute;inset:0;z-index:3;pointer-events:none;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 48%,rgba(0,0,0,.48) 70%,rgba(0,0,0,.95) 92%);mask-image:linear-gradient(180deg,transparent 0%,transparent 48%,rgba(0,0,0,.48) 70%,rgba(0,0,0,.95) 92%);opacity:0;transition:opacity .65s ease,filter .65s ease}
+.hero-bg{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(img/bg-ski.jpg) var(--hero-pos)/cover no-repeat;transition:filter .65s ease,opacity .65s ease}
+.hero-slope{position:absolute;inset:0;z-index:3;pointer-events:none;background:url(img/bg-ski.jpg) var(--hero-pos)/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 48%,rgba(0,0,0,.48) 70%,rgba(0,0,0,.95) 92%);mask-image:linear-gradient(180deg,transparent 0%,transparent 48%,rgba(0,0,0,.48) 70%,rgba(0,0,0,.95) 92%);opacity:0;transition:opacity .65s ease,filter .65s ease}
 .hero-sky{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .65s ease,background .65s ease}
 .hero-skiers-wrap{position:absolute;inset:0;z-index:5;pointer-events:none;transition:filter .65s ease}
-.hero-skiers{position:absolute;inset:0;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;-webkit-mask:url(img/mask-hero-skiers.png) center 38%/cover no-repeat;mask:url(img/mask-hero-skiers.png) center 38%/cover no-repeat;opacity:.92;transition:opacity .55s ease,filter .65s ease}
-.hero::before{content:"";position:absolute;inset:0;z-index:6;background:linear-gradient(180deg,rgba(16,26,40,0) 0%,rgba(16,26,40,.08) 58%,rgba(18,22,30,.56) 100%);transition:background .65s ease}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;z-index:7;background:linear-gradient(180deg,transparent,rgba(237,242,247,.94));transition:background .65s ease}
+.hero-skiers{position:absolute;inset:0;pointer-events:none;background:url(img/bg-ski.jpg) var(--hero-pos)/cover no-repeat;-webkit-mask:url(img/mask-hero-skiers.png) var(--hero-pos)/cover no-repeat;mask:url(img/mask-hero-skiers.png) var(--hero-pos)/cover no-repeat;opacity:.94;transition:opacity .55s ease,filter .65s ease}
+.hero::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(180deg,rgba(16,26,40,0) 0%,rgba(16,26,40,.08) 58%,rgba(18,22,30,.56) 100%);transition:background .65s ease}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;z-index:7;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(216,232,246,.95));transition:background .65s ease}
 .hero .wrap{position:relative;z-index:8;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:15px}
 .hero-left{display:flex;flex-direction:column;gap:4px}
 h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
@@ -104,6 +114,11 @@ h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2p
 .wx-tag{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
 .wx-sub{font-size:11.5px;color:var(--ink-2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wx-switch{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:rgba(255,255,255,.9);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer}
+.wx-sf-pill{flex:none;display:inline-flex;align-items:center;gap:3px;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#0284c7,#1d4ed8);color:#fff !important;font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 2px 7px rgba(2,132,199,.24);transition:transform .12s}
+.wx-sf-pill:active{transform:scale(.95)}
+.madarao-wx-card{margin-top:8px;padding:9px 11px;border-radius:11px;background:linear-gradient(135deg,rgba(2,132,199,.10) 0%,rgba(29,78,216,.07) 100%);border:1px solid rgba(2,132,199,.26);display:flex;flex-direction:column;gap:6px}
+.madarao-wx-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--blue)}
+.madarao-wx-sub{font-size:11.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:8px}
 .wx-dots{display:inline-flex;gap:3px;align-items:center}
 .wx-dots i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.35;display:block}
 .wx-dots i.on{background:var(--blue);opacity:1;width:10px;border-radius:999px}
@@ -132,6 +147,14 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip.spot{background:rgba(232,242,252,.88);border-color:rgba(30,78,121,.16);color:#1b4469}
 .chip.spot[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.cta-add{background:linear-gradient(135deg,#0e4c7a 0%,#0284c7 100%);border-color:#0e4c7a;color:#fff;font-weight:800;padding:5px 13px;box-shadow:0 3px 10px rgba(2,132,199,.28)}
+.chip.cta-add:hover{filter:brightness(1.05)}
+.chip.trash-chip{background:rgba(255,253,250,.95);border-style:dashed;color:var(--ink-2)}
+.chip.trash-chip.has-items{background:var(--amber-soft);border:1px solid rgba(180,83,9,.36);color:var(--amber);font-weight:800}
+.fab-add-ev{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:19;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.88);background:linear-gradient(135deg,#0e4c7a 0%,#0284c7 100%);color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(14,76,122,.34),0 2px 6px rgba(14,34,68,.18);transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .16s ease}
+.fab-add-ev:hover{transform:translateY(-2px);box-shadow:0 11px 26px rgba(14,76,122,.4)}
+.fab-add-ev:active{transform:scale(.95)}
+html[data-tab="explore"] .fab-add-ev{display:none !important}
 .chip-sep{flex:none;width:1px;height:16px;background:rgba(68,52,38,.18);margin:0 1px}
 .search-row{margin-top:6px;position:relative}
 .search-row input{width:100%;font:inherit;font-size:14px;padding:7px 14px 7px 34px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,255,255,.97);color:var(--ink)}
@@ -148,23 +171,29 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 
 /* Interlocked Same-Day Folder Stack + Mobile Floating Sticky Date Pill */
 .past-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 6px;padding:7px 12px;border-radius:12px;background:rgba(255,253,250,.78);border:1px dashed var(--line-strong);font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.trash-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 7px;padding:7px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(254,242,217,.94),rgba(255,251,235,.94));border:1px solid rgba(180,83,9,.28);font-size:12.5px;font-weight:800;color:var(--amber);cursor:pointer;box-shadow:0 2px 8px rgba(180,83,9,.08)}
 .day-block{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;margin-bottom:5px;align-items:stretch}
 .exp-folder{display:block}
-.day-gutter{padding:6px 4px;text-align:center;border-radius:12px;background:rgba(255,253,250,.90);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
+.day-gutter{padding:6px 4px;text-align:center;border-radius:12px;background:rgba(255,253,250,.90);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-items:center}
 .day-gutter.is-today{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 12px rgba(30,78,121,.28)}
 .dg-md{font-size:13px;font-weight:900;line-height:1.1}
 .dg-wk{font-size:10px;font-weight:800;opacity:.82;margin-top:2px}
 .dg-tag{display:inline-block;margin:3px auto 0;font-size:9px;font-weight:800;padding:1px 5px;border-radius:999px;background:rgba(255,255,255,.25)}
+.dg-add-btn{margin-top:4px;width:21px;height:21px;border-radius:50%;border:1px solid rgba(14,76,122,.22);background:var(--blue-soft);color:var(--blue);font:inherit;font-size:13px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .15s}
+.dg-add-btn:hover{background:var(--blue);color:#fff;transform:scale(1.08)}
+.day-gutter.is-today .dg-add-btn{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);color:#fff}
 @media(max-width:859px){
   .wrap{padding:0 7px}
   .day-block{display:block;margin-bottom:7px;position:relative}
-  .day-gutter{position:sticky;top:52px;z-index:8;display:inline-flex;flex-direction:row;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;margin:0 0 -10px 6px;background:rgba(255,253,250,.97);box-shadow:0 3px 10px rgba(22,44,78,.16)}
+  .day-gutter{position:sticky;top:52px;z-index:8;display:inline-flex;flex-direction:row;align-items:center;gap:5px;padding:3px 8px 3px 10px;border-radius:999px;margin:0 0 -10px 6px;background:rgba(255,253,250,.97);box-shadow:0 3px 10px rgba(22,44,78,.16)}
   .dg-md{font-size:13px}
   .dg-wk{margin-top:0;font-size:11px}
   .dg-tag{margin:0 0 0 2px}
+  .dg-add-btn{margin:0 0 0 2px;width:19px;height:19px;font-size:12px}
   .puzzle-stack{padding-top:0}
   .p-hd{padding:10px 10px;gap:8px}
   .p-node:first-child .p-hd{padding-top:15px}
+  .p-node.is-open .p-bg-img{opacity:0 !important}
   .c-time{font-size:14px;padding:1.5px 7px}
   .c-title{font-size:17.5px}
   .insp-photo .insp-badge,.mob-photo .insp-badge{font-size:15.5px;padding:5px 12px}
@@ -199,21 +228,24 @@ header{position:sticky;top:0;z-index:12;background:var(--glass);backdrop-filter:
 /* Direct-IMG Left-Edge Alpha Feathering (0% = Exact Left Pixel of Image, Flush Right Edge!) */
 .p-bg-img{position:absolute;z-index:0;pointer-events:none;display:block}
 .p-bg-img.is-cover{inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.06) 28%,rgba(0,0,0,.38) 48%,rgba(0,0,0,.88) 68%,#000 82%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.06) 28%,rgba(0,0,0,.38) 48%,rgba(0,0,0,.88) 68%,#000 82%,#000 100%)}
-.p-bg-img.is-right{right:0;top:-8%;width:auto;max-width:60%;height:116%;object-fit:contain;object-position:right center;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%)}
-.p-bg-img.is-contain-bg{top:-8%;height:116%;right:0}
-.p-bg-img.is-eva-banner{top:-6%;height:112%;right:0;max-width:65%}
+.p-bg-img.is-right{right:0;top:0;width:auto;max-width:62%;height:100%;object-fit:contain;object-position:right center;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,rgba(0,0,0,.88) 32%,#000 44%,#000 100%)}
+.p-bg-img.is-contain-bg{top:0;height:100%;right:0}
+.p-bg-img.is-eva-banner{top:0;height:100%;right:0;max-width:64%}
 .p-bg-img.is-van-banner{top:auto;bottom:-2px;height:104%;right:-4px;mix-blend-mode:multiply}
-.p-bg-img.is-bungalow-banner{top:-11%;height:122%;right:0}
-.p-bg-img.is-sign-banner{top:-11%;height:122%;right:0}
+.p-bg-img.is-bungalow-banner{top:0;height:100%;right:0;max-width:62%}
+.p-bg-img.is-sign-banner{top:0;height:100%;right:0;max-width:64%}
+.p-bg-img.is-row-banner{top:0;height:100%;right:0;max-width:62%}
 .p-node.has-scenic .p-hd,.p-node.has-scenic .p-det{position:relative;z-index:1}
 .p-node.has-scenic.is-open .p-det{padding-top:6px;border-top:0}
 .desk-inspector .card{background:linear-gradient(155deg,#ffffff 0%,#f8fbff 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-sky="night"] .desk-inspector .card{background:linear-gradient(165deg,#d8f0f5 0%,#cae7ee 56%,#bfe0e8 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
 .p-det-glass{background:#fffdfa;border-radius:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(15,35,65,.12)}
 html[data-sky="night"] .p-det-glass{background:#cfeaf0}
-/* Unobstructed 16:9 Scenic Photo Banner (NEVER covers plane/bus/train/skiers!) */
+/* Unobstructed Scenic Photo Banner (NEVER covers plane/bus/train/skiers/signboards!) */
 .insp-photo{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#dce7f2}
 .insp-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.insp-photo.is-wide,.mob-photo.is-wide{aspect-ratio:auto;min-height:94px;background:#1e293b;display:flex;align-items:center}
+.insp-photo.is-wide img,.mob-photo.is-wide img{width:100%;height:auto;max-height:220px;object-fit:contain;object-position:center}
 .insp-photo.is-contain,.mob-photo.is-contain{background:#ffffff;border-bottom:1px solid var(--line)}
 .insp-photo.is-contain img,.mob-photo.is-contain img{object-fit:contain;padding:16px 22px}
 .insp-photo.is-van-photo,.mob-photo.is-van-photo,.insp-photo.is-blend-photo,.mob-photo.is-blend-photo{background:transparent;border-bottom:0;overflow:visible}
@@ -274,10 +306,14 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.ice{background:var(--ice);border-color:var(--ice);color:#fff}
 .btn.amber{background:var(--amber);border-color:var(--amber);color:#fff}
+/* Semantic Color Distinction: Map Navigation (Emerald) vs Booking/Ticket Confirmation (Warm Amber) vs Snow Forecast (Alpine Blue) */
+.btn.map-nav{background:linear-gradient(135deg,#15803d 0%,#0f766e 100%);border-color:#15803d;color:#fff;box-shadow:0 2px 7px rgba(21,128,61,.20)}
+.btn.booking{background:linear-gradient(135deg,#b45309 0%,#d97706 100%);border-color:#b45309;color:#fff;box-shadow:0 2px 7px rgba(180,83,9,.22)}
+.btn.snow{background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);border-color:#0284c7;color:#fff;box-shadow:0 2px 7px rgba(2,132,199,.22)}
 
 /* Chronological Apple-Wallet Branded Passes */
 .pass-timeline{position:relative;margin-top:12px;padding-left:22px;display:flex;flex-direction:column}
-.pass-timeline::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,var(--blue),var(--ice),var(--green));opacity:.45}
+.pass-timeline::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;pointer-events:none;background:linear-gradient(180deg,var(--blue),var(--ice),var(--green));opacity:.45}
 .pass-wrap{position:relative;margin-top:-8px;transition:transform .2s cubic-bezier(.22,1,.36,1),margin .2s ease}
 .pass-wrap:first-child{margin-top:0}
 .pass-wrap:hover,.pass-wrap.is-open{transform:translateY(-3px);z-index:6;margin-bottom:10px}
@@ -404,7 +440,7 @@ html[data-tab="explore"]{scroll-padding-top:var(--explore-map-offset,0px)}
 html[data-sky="dawn"]{--bg:#f5e4e1;--glass:rgba(255,248,246,.86)}
 html[data-sky="dawn"] body::before{background:linear-gradient(180deg,#5b6696 0%,#b7849c 26%,#f1b5a4 58%,#fbe4d5 86%,#fdf4ed 100%) !important}
 html[data-sky="dawn"] .hero-sky-base{background:linear-gradient(180deg,#4c5b8c 0%,#ae7c98 44%,#f2b6a0 100%)}
-html[data-sky="dawn"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;filter:brightness(.92) contrast(1.06) saturate(1.12) sepia(.12)}
+html[data-sky="dawn"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) var(--hero-pos)/cover no-repeat;mask:url(img/mask-hero-land.png) var(--hero-pos)/cover no-repeat;filter:brightness(.92) contrast(1.06) saturate(1.12) sepia(.12)}
 html[data-sky="dawn"] .hero-slope{opacity:1;filter:brightness(.98) contrast(1.04) sepia(.08)}
 html[data-sky="dawn"] .hero-sky{opacity:1;background:radial-gradient(circle at 38% 30%,rgba(255,214,190,.42) 0%,transparent 62%)}
 html[data-sky="dawn"] .hero::after{background:linear-gradient(180deg,transparent,rgba(245,228,225,.85))}
@@ -412,7 +448,7 @@ html[data-sky="dawn"] .hero::after{background:linear-gradient(180deg,transparent
 html[data-sky="dusk"]{--bg:#e8cfc0;--glass:rgba(255,246,238,.84)}
 html[data-sky="dusk"] body::before{background:linear-gradient(180deg,#2c325e 0%,#6f4978 24%,#c8736c 54%,#eb9f6a 80%,#f5d3a4 100%) !important}
 html[data-sky="dusk"] .hero-sky-base{background:linear-gradient(180deg,#232a54 0%,#6c4474 36%,#cc6862 72%,#f6ab66 100%)}
-html[data-sky="dusk"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;filter:brightness(.76) contrast(1.14) saturate(1.28) sepia(.30) hue-rotate(-15deg)}
+html[data-sky="dusk"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) var(--hero-pos)/cover no-repeat;mask:url(img/mask-hero-land.png) var(--hero-pos)/cover no-repeat;filter:brightness(.76) contrast(1.14) saturate(1.28) sepia(.30) hue-rotate(-15deg)}
 html[data-sky="dusk"] .hero-slope{opacity:1;filter:brightness(.86) contrast(1.10) saturate(1.16) sepia(.16)}
 html[data-sky="dusk"] .hero-sky{opacity:1;background:radial-gradient(circle at 38% 28%,rgba(255,184,98,.48) 0%,rgba(244,122,86,.20) 32%,transparent 62%)}
 html[data-sky="dusk"] .hero-skiers{filter:brightness(.95) contrast(1.08) sepia(.08)}
@@ -436,7 +472,7 @@ html[data-sky="night"] #starCanvas,html[data-sky="night"] #heroStars{opacity:1}
 html[data-sky="night"] #jpPattern{opacity:.24;filter:brightness(.62) saturate(1.15) contrast(1.1)}
 html[data-sky="night"] .hero{background:#050b1c}
 html[data-sky="night"] .hero-sky-base{background:linear-gradient(180deg,#030714 0%,#081430 52%,#142852 100%)}
-html[data-sky="night"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;filter:brightness(.52) contrast(1.18) saturate(.80) hue-rotate(14deg)}
+html[data-sky="night"] .hero-bg{-webkit-mask:url(img/mask-hero-land.png) var(--hero-pos)/cover no-repeat;mask:url(img/mask-hero-land.png) var(--hero-pos)/cover no-repeat;filter:brightness(.52) contrast(1.18) saturate(.80) hue-rotate(14deg)}
 html[data-sky="night"] .hero-slope{opacity:1;filter:brightness(.68) contrast(1.12) saturate(.88) hue-rotate(10deg)}
 html[data-sky="night"] .hero-sky{opacity:1;background:radial-gradient(circle at 38% 24%,rgba(196,228,255,.24) 0%,rgba(116,168,242,.08) 28%,transparent 56%)}
 html[data-sky="night"] .hero-skiers-wrap{filter:drop-shadow(-4px -2px 16px rgba(148,204,255,.24))}
@@ -449,10 +485,16 @@ html[data-sky="night"] .chip{background:rgba(18,30,56,.86);color:var(--ink);bord
 html[data-sky="night"] .chip[aria-pressed="true"]{background:#e2eeff;color:#081226;border-color:#e2eeff}
 html[data-sky="night"] .chip.spot{background:rgba(24,46,84,.72);border-color:rgba(125,211,252,.25);color:#bae6fd}
 html[data-sky="night"] .chip.spot[aria-pressed="true"]{background:#38bdf8;border-color:#38bdf8;color:#061224}
+html[data-sky="night"] .chip.cta-add{background:linear-gradient(135deg,#0284c7 0%,#38bdf8 100%);border-color:#38bdf8;color:#041122}
+html[data-sky="night"] .chip.trash-chip{background:rgba(18,30,56,.86);border-color:rgba(168,204,255,.28);color:var(--ink-2)}
+html[data-sky="night"] .chip.trash-chip.has-items{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.48);color:#fde68a}
+html[data-sky="night"] .fab-add-ev{background:linear-gradient(135deg,#0284c7 0%,#38bdf8 100%);border-color:rgba(224,242,254,.85);color:#041122}
 html[data-sky="night"] .search-row input{background:rgba(14,24,46,.92);color:var(--ink);border-color:rgba(168,204,255,.26)}
 html[data-sky="night"] .day-gutter{background:rgba(16,30,56,.88);border-color:rgba(168,204,255,.26);color:var(--ink)}
 html[data-sky="night"] .day-gutter.is-today{background:#38bdf8;color:#061224;border-color:#38bdf8}
+html[data-sky="night"] .day-gutter.is-today .dg-add-btn{background:rgba(6,18,36,.20);border-color:rgba(6,18,36,.36);color:#061224}
 html[data-sky="night"] .past-bar{background:rgba(16,30,56,.75);border-color:rgba(168,204,255,.24)}
+html[data-sky="night"] .trash-bar{background:rgba(120,53,15,.36);border-color:rgba(251,191,36,.40);color:#fde68a}
 html[data-sky="night"] .p-node,html[data-sky="night"] .card,html[data-sky="night"] .exp-item{
   --ink:#0b1f33; --ink-2:#1d3a54; --muted:#3e5c76;
   --blue:#0e4c7a; --blue-soft:rgba(14,76,122,.13);
@@ -479,6 +521,9 @@ html[data-sky="night"] .p-node[data-type="option"]{border-left-color:var(--ic-op
 html[data-sky="night"] .card .btn,html[data-sky="night"] .p-node .btn,html[data-sky="night"] .exp-item .btn{background:rgba(255,255,255,.92);color:#0b1f33;border-color:rgba(14,54,84,.24)}
 html[data-sky="night"] .card .btn.primary,html[data-sky="night"] .p-node .btn.primary,html[data-sky="night"] .exp-item .btn.primary{background:#0e4c7a;border-color:#0e4c7a;color:#fff}
 html[data-sky="night"] .card .btn.ice,html[data-sky="night"] .p-node .btn.ice,html[data-sky="night"] .exp-item .btn.ice{background:#0e7490;border-color:#0e7490;color:#fff}
+html[data-sky="night"] .card .btn.map-nav,html[data-sky="night"] .p-node .btn.map-nav,html[data-sky="night"] .exp-item .btn.map-nav{background:linear-gradient(135deg,#15803d 0%,#0f766e 100%);border-color:#14532d;color:#fff}
+html[data-sky="night"] .card .btn.booking,html[data-sky="night"] .p-node .btn.booking,html[data-sky="night"] .exp-item .btn.booking{background:linear-gradient(135deg,#b45309 0%,#c2410c 100%);border-color:#9a3412;color:#fff}
+html[data-sky="night"] .card .btn.snow,html[data-sky="night"] .p-node .btn.snow,html[data-sky="night"] .exp-item .btn.snow{background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);border-color:#0369a1;color:#fff}
 html[data-sky="night"] .bnav{background:rgba(12,22,42,.90);border-color:rgba(176,214,255,.28)}
 html[data-sky="night"] .bnav button,html[data-sky="night"] .bnav a{color:#cbdcf2}
 html[data-sky="night"] .bnav button[aria-selected="true"]{background:#38bdf8;color:#061224}
@@ -623,6 +668,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 <div id="jpPattern"></div>
 <canvas id="starCanvas"></canvas>
 <canvas id="ambientCanvas"></canvas>
+<div id="frostBorder" class="frost-border" aria-hidden="true"></div>
 
 <div class="hero">
   <div class="hero-sky-base"></div>
@@ -653,6 +699,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         <div class="wx-sub" id="wxSub">點擊查看各地 3 日天氣與斑尾雪況</div>
       </div>
     </button>
+    <a class="wx-sf-pill hidden" id="wxSfPill" href="https://www.snow-forecast.com/resorts/Madarao-Kogen/6day/mid" target="_blank" rel="noopener">🌨️ Snow-Forecast ↗</a>
     <button class="wx-switch" id="wxNextBtn" type="button">
       <span id="wxCityLbl">切換</span>
       <span class="wx-dots" id="wxDots"></span>
@@ -688,7 +735,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 </header>
 
 <main class="wrap" id="appMain"></main>
-<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v50 · 2026-12-21 00:03</footer><!--APP_VERSION_END-->
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v51 · 2026-12-24 09:30</footer><!--APP_VERSION_END-->
+
+<button class="fab-add-ev" id="fabAddEv" type="button" onclick="window.__openAddEvent()" aria-label="新增事件"><span>＋</span><span>新增事件</span></button>
 
 <!-- Streamlined 3-Tab Bottom Navigation (Passes Merged into Itinerary!) -->
 <nav class="bnav" aria-label="主導覽">
@@ -1465,15 +1514,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       { grp: "📌 其他探索收藏", items: allEx.filter((x) => x.cat === "other") },
       ...expCustomCats.map((c) => ({ grp: "🏷️ " + c.label, items: allEx.filter((x) => x.cat === c.id) }))
     ].filter((g) => g.items.length).map((g) => `<optgroup label="${g.grp}">${g.items.map((x) => `<option value="${x.id}"${prefill.expId === x.id ? " selected" : ""}>${escHtml(x.name)}（${escHtml(x.areaLabel || "")}）</option>`).join("")}</optgroup>`).join("");
-    $("#vTitle").textContent = "＋ 新增家庭行程（同步 Google 行事曆）";
+    $("#vTitle").textContent = "＋ 新增家庭行程／事件（同步 Google 行事曆）";
     $("#vBody").innerHTML = `<div class="f-grid">
-      <div>
-        <label class="f-lbl">✨ 從探索卡片快速帶入（選填）</label>
-        <select class="f-in" id="addExpSel" onchange="window.__fillFromExploreSelect()">
-          <option value="">— 自行輸入，或點此挑選已收錄探索卡片 —</option>
-          ${expOpts}
-        </select>
-      </div>
+      <div><label class="f-lbl">行程／事件標題 *</label><input class="f-in" type="text" id="addTitle" value="${escHtml(prefill.title || "")}" placeholder="例如：池袋無敵家拉麵、藥妝採買、集合提醒"></div>
       <div class="f-row2">
         <div><label class="f-lbl">日期 *</label><input class="f-in" type="date" id="addDt" value="${defDate}" min="2026-12-18" max="2027-01-11" onchange="window.__updateAddTzHint()"></div>
         <div><label class="f-lbl">類別</label><select class="f-in" id="addType" onchange="window.__toggleCustomCatIn('addType','addCustomType')">
@@ -1497,9 +1540,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         </select>
         <div id="addTzHint" style="font-size:11.5px;color:var(--muted);margin-top:4px">💡 依所選日期建議：${defTz === "JST" ? "日本時間 (UTC+9)" : "台灣時間 (UTC+8)"}（目前裝置：${detectDeviceTzLabel()}），可手動切換</div>
       </div>
-      <div><label class="f-lbl">行程標題 *</label><input class="f-in" type="text" id="addTitle" value="${escHtml(prefill.title || "")}" placeholder="例如：池袋無敵家拉麵"></div>
-      <div><label class="f-lbl">地點（填入後自動產生 Google 地圖按鈕）</label><input class="f-in" type="text" id="addLoc" value="${escHtml(prefill.location || "")}" placeholder="店名或地址"></div>
+      <div><label class="f-lbl">地點（填入後自動產生 Google 地圖導航按鈕）</label><input class="f-in" type="text" id="addLoc" value="${escHtml(prefill.location || "")}" placeholder="店名或地址"></div>
       <div><label class="f-lbl">備註／必帶物品（每行一點）</label><textarea class="f-in" id="addTips" rows="3" placeholder="例如：提前 15 分鐘排隊">${escHtml(prefill.tips || "")}</textarea></div>
+      <div>
+        <label class="f-lbl">✨ 或從探索收藏快速帶入（選填）</label>
+        <select class="f-in" id="addExpSel" onchange="window.__fillFromExploreSelect()">
+          <option value="">— 挑選已收錄探索卡片自動填入 —</option>
+          ${expOpts}
+        </select>
+      </div>
       <div class="btn-row" style="justify-content:flex-end;margin-top:4px">
         <button class="btn" type="button" onclick="window.__closeViewer()">取消</button>
         <button class="btn primary" id="addSaveBtn" type="button" onclick="window.__submitAddEvent()">☁️ 儲存並同步行事曆</button>
@@ -1508,6 +1557,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     initWheelDom();
     syncTpLabels();
     $("#viewer").classList.add("open");
+    if (window.innerWidth >= 860 && !prefill.title) setTimeout(() => { const t = $("#addTitle"); if (t) t.focus(); }, 60);
   };
   window.__submitAddEvent = async () => {
     const dt = $("#addDt").value;
@@ -1592,8 +1642,19 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     } catch (_) { showToast("網路連線失敗，請稍後再試"); }
     btn.disabled = false; btn.textContent = "☁️ 儲存修訂並同步行事曆";
   };
-  function getTrashBin() { return JSON.parse(localStorage.getItem("trip_trash_bin") || "[]"); }
-  function saveTrashBin(arr) { localStorage.setItem("trip_trash_bin", JSON.stringify(arr.slice(0, 20))); }
+  const MAX_TRASH_RETENTION = 50;
+  function getTrashBin() {
+    try {
+      const arr = JSON.parse(localStorage.getItem("trip_trash_bin") || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveTrashBin(arr) { localStorage.setItem("trip_trash_bin", JSON.stringify(arr.slice(0, MAX_TRASH_RETENTION))); }
+  function getRecoverableCount() { return (state.cloud.hidden || []).length + getTrashBin().length; }
+  function fmtTrashDeletedAt() {
+    const n = new Date();
+    return `${String(n.getMonth() + 1).padStart(2, "0")}/${String(n.getDate()).padStart(2, "0")} ${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
+  }
   window.__deleteEvPrompt = (id, ev) => {
     if (ev) ev.stopPropagation();
     const item = getActiveTimeline().find((x) => x.id === id);
@@ -1603,11 +1664,12 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     $("#vTitle").textContent = "🗑️ 移除行程確認";
     $("#vBody").innerHTML = `
       <div style="padding:10px 12px;border-radius:11px;background:var(--grey-soft);border:1px solid var(--line-strong);margin-bottom:8px">
-        <div style="font-size:11.5px;font-weight:800;color:var(--blue)">${item.date.replace(/-/g, "/")} ${item.time || "全天"}</div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--blue)">${item.date.replace(/-/g, "/")} ${item.time || "全天"}${item.endTime ? " – " + item.endTime : ""}</div>
         <div style="font-size:15px;font-weight:900;margin-top:2px">${escHtml(item.title)}</div>
+        ${item.location ? `<div style="font-size:12px;color:var(--muted);margin-top:3px">📍 ${escHtml(item.location)}</div>` : ""}
       </div>
       <div style="font-size:12.5px;color:var(--muted);line-height:1.5">
-        ${isCustom ? "移除後將先保留於本機回收桶，8 秒內可直接點「立即復原」，或隨時至 🧰 工具箱的回收桶一鍵救回並重建行事曆。" : "這是預設行程，移除後可於 8 秒內按「立即復原」，或隨時至 🧰 工具箱的回收桶恢復顯示。"}
+        ${isCustom ? "移除後將自動保留於回收桶（最多保留 50 筆），8 秒內可直接點「立即復原」，或隨時由頂部篩選列「♻️ 已刪除」入口檢視明細並一鍵還原重建行事曆。" : "這是預設行程，移除後將保留於已隱藏清單，8 秒內可按「立即復原」，或隨時由頂部「♻️ 已刪除」入口一鍵恢復顯示。"}
       </div>
       <label class="del-guard">
         <input type="checkbox" id="delGuardChk">
@@ -1636,7 +1698,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         $("#viewer").classList.remove("open");
         if (target && target.isCustom) {
           const bin = getTrashBin().filter((x) => x.id !== target.id);
-          bin.unshift({ id: target.id, date: target.date, time: target.time || "", endTime: target.endTime || "", title: target.title, type: target.type || "option", location: target.location || "", tips: target.tips || [], deletedAt: new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }) });
+          bin.unshift({
+            id: target.id, date: target.date, time: target.time || "", endTime: target.endTime || "",
+            tz: target.tz || suggestTzForDate(target.date), title: target.title, type: target.type || "option",
+            location: target.location || "", tips: target.tips || [], deletedAt: fmtTrashDeletedAt(), deletedAtTs: Date.now()
+          });
           saveTrashBin(bin);
           render();
           showToast(`已移至回收桶：${target.title}`, "↩️ 立即復原", () => window.__restoreCustomEv(target.id));
@@ -1650,7 +1716,11 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   window.__restoreHidden = async (id) => {
     try {
       const ok = await postCloud({ action: "restoreHidden", id: id || "" });
-      if (ok) { $("#viewer").classList.remove("open"); showToast("♻️ 已復原行程卡片"); render(); }
+      if (ok) {
+        showToast("♻️ 已還原行程卡片");
+        render();
+        if ($("#viewer").classList.contains("open")) window.__openTrashBin();
+      }
     } catch (_) { showToast("網路連線失敗"); }
   };
   window.__restoreCustomEv = async (id) => {
@@ -1660,37 +1730,76 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     try {
       const ok = await postCloud({
         action: "addEvent",
-        event: { id: "u-" + Date.now(), date: rec.date, time: rec.time || "", endTime: rec.endTime || "", title: rec.title, type: rec.type || "option", location: rec.location || "", tips: rec.tips || [] }
+        event: {
+          id: "u-" + Date.now(), date: rec.date, time: rec.time || "", endTime: rec.endTime || "",
+          tz: rec.tz || suggestTzForDate(rec.date), title: rec.title, type: rec.type || "option",
+          location: rec.location || "", tips: rec.tips || []
+        }
       });
       if (ok) {
         saveTrashBin(bin.filter((x) => x.id !== id));
-        $("#viewer").classList.remove("open");
-        showToast("♻️ 已復原自訂行程並重建 Google 行事曆");
+        showToast("♻️ 已還原自訂事件並重建 Google 行事曆");
         render();
+        if ($("#viewer").classList.contains("open")) window.__openTrashBin();
       }
     } catch (_) { showToast("網路連線失敗"); }
+  };
+  window.__restoreAllCustomEv = async () => {
+    const bin = getTrashBin();
+    if (!bin.length) return;
+    let restored = 0;
+    const remain = [...bin];
+    for (const rec of bin) {
+      try {
+        const ok = await postCloud({
+          action: "addEvent",
+          event: {
+            id: "u-" + Date.now() + "-" + restored, date: rec.date, time: rec.time || "", endTime: rec.endTime || "",
+            tz: rec.tz || suggestTzForDate(rec.date), title: rec.title, type: rec.type || "option",
+            location: rec.location || "", tips: rec.tips || []
+          }
+        });
+        if (ok) {
+          restored += 1;
+          const idx = remain.findIndex((x) => x.id === rec.id);
+          if (idx >= 0) remain.splice(idx, 1);
+          saveTrashBin(remain);
+        } else break;
+      } catch (_) { break; }
+    }
+    if (restored > 0) {
+      showToast(`♻️ 已批次還原 ${restored} 筆自訂事件`);
+      render();
+      if ($("#viewer").classList.contains("open")) window.__openTrashBin();
+    }
+  };
+  window.__purgeCustomTrash = (id) => {
+    if (!window.confirm("確定要從回收桶永久清除此筆紀錄？（清除後將無法還原）")) return;
+    saveTrashBin(getTrashBin().filter((x) => x.id !== id));
+    render();
+    window.__openTrashBin();
+    showToast("已從回收桶永久清除");
   };
   window.__openTrashBin = () => {
     const hiddenIds = state.cloud.hidden || [];
     const customBin = getTrashBin();
-    $("#vTitle").textContent = "♻️ 回收桶與復原行程";
-    let html = "";
+    $("#vTitle").textContent = "♻️ 已刪除／已隱藏行程復原中心";
+    let html = `<div class="det-tips" style="margin-top:0;margin-bottom:10px"><div>💡 <b>保留機制：</b>已隱藏的預設行程與最近刪除的自訂事件（保留最新 ${MAX_TRASH_RETENTION} 筆）皆安全存放於此，可檢視完整明細並一鍵還原至原日期與時段。</div></div>`;
     if (!hiddenIds.length && !customBin.length) {
-      html = `<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:13.5px">回收桶目前是空的，沒有可復原的行程。</div>`;
+      html += `<div style="text-align:center;padding:22px 10px;color:var(--muted);font-size:13.5px">目前沒有已刪除或已隱藏的行程。</div>`;
     } else {
       if (hiddenIds.length) {
-        html += `<div style="font-weight:800;font-size:13px;margin-bottom:6px">🙈 已隱藏的預設行程（${hiddenIds.length}）</div>`;
+        html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><span style="font-weight:800;font-size:13px">🙈 已隱藏的預設行程（${hiddenIds.length}）</span>${hiddenIds.length > 1 ? `<button class="btn amber" style="padding:4px 9px;font-size:11.5px" type="button" onclick="window.__restoreHidden()">♻️ 全部還原</button>` : ""}</div>`;
         hiddenIds.forEach((hid) => {
           const ev = D.timeline.find((x) => x.id === hid);
           if (!ev) return;
-          html += `<div class="trash-item"><div><div style="font-size:11px;color:var(--muted)">${ev.date.replace(/-/g, "/")} ${ev.time || ""}</div><div style="font-weight:800;font-size:13.5px">${escHtml(ev.title)}</div></div><button class="btn primary" type="button" onclick="window.__restoreHidden('${hid}')">↩️ 復原</button></div>`;
+          html += `<div class="trash-item"><div style="min-width:0;flex:1"><div style="font-size:11px;color:var(--muted);font-weight:700">${ev.date.replace(/-/g, "/")} ${ev.time || "全天"}${ev.endTime ? " – " + ev.endTime : ""}</div><div style="font-weight:800;font-size:13.5px;margin-top:1px">${escHtml(ev.title)}</div>${ev.location ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📍 ${escHtml(ev.location)}</div>` : ""}</div><button class="btn primary" style="flex:none" type="button" onclick="window.__restoreHidden('${hid}')">↩️ 還原</button></div>`;
         });
-        if (hiddenIds.length > 1) html += `<div style="margin-bottom:12px"><button class="btn amber" type="button" onclick="window.__restoreHidden()">♻️ 全部復原預設行程</button></div>`;
       }
       if (customBin.length) {
-        html += `<div style="font-weight:800;font-size:13px;margin:10px 0 6px">🗑️ 最近刪除的自訂行程（${customBin.length}）</div>`;
+        html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px"><span style="font-weight:800;font-size:13px">🗑️ 已刪除的自訂事件（${customBin.length}）</span>${customBin.length > 1 ? `<button class="btn amber" style="padding:4px 9px;font-size:11.5px" type="button" onclick="window.__restoreAllCustomEv()">♻️ 全部還原</button>` : ""}</div>`;
         customBin.forEach((c) => {
-          html += `<div class="trash-item"><div><div style="font-size:11px;color:var(--muted)">${c.date.replace(/-/g, "/")} ${c.time || "全天"} · 刪除於 ${c.deletedAt || ""}</div><div style="font-weight:800;font-size:13.5px">${escHtml(c.title)}</div></div><button class="btn primary" type="button" onclick="window.__restoreCustomEv('${c.id}')">↩️ 復原</button></div>`;
+          html += `<div class="trash-item"><div style="min-width:0;flex:1"><div style="font-size:11px;color:var(--muted);font-weight:700">${c.date.replace(/-/g, "/")} ${c.time || "全天"}${c.endTime ? " – " + c.endTime : ""} · 刪除於 ${escHtml(c.deletedAt || "")}</div><div style="font-weight:800;font-size:13.5px;margin-top:1px">${escHtml(c.title)}</div>${c.location ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📍 ${escHtml(c.location)}</div>` : ""}</div><div style="display:flex;gap:5px;flex:none"><button class="btn primary" type="button" onclick="window.__restoreCustomEv('${c.id}')">↩️ 還原</button><button class="btn danger" style="padding:6px 8px" type="button" title="永久清除" onclick="window.__purgeCustomTrash('${c.id}')">✕</button></div></div>`;
         });
       }
     }
@@ -1765,10 +1874,18 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   function renderMapButtonsHtml(ev, singleLabel = "Google 地圖") {
     const rq = getRouteMapQueries(ev);
     if (rq) {
-      return `<a class="btn" href="${mapLink(rq.originQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.originLabel}</span></a>`
-        + `<a class="btn" href="${mapLink(rq.destQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.destLabel}</span></a>`;
+      return `<a class="btn map-nav" href="${mapLink(rq.originQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.originLabel}</span></a>`
+        + `<a class="btn map-nav" href="${mapLink(rq.destQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.destLabel}</span></a>`;
     }
-    return ev.mapQuery ? `<a class="btn" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${singleLabel}</span></a>` : "";
+    return ev.mapQuery ? `<a class="btn map-nav" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${singleLabel}</span></a>` : "";
+  }
+  function getPassLinkBtnCls(l) {
+    if (!l) return "btn";
+    const u = String(l.url || ""), lb = String(l.label || "");
+    if (l.snow || /snow-forecast|madarao\.jp\/ski/i.test(u)) return "btn snow";
+    if (/google\.com\/maps|docs\/map-/i.test(u) || /地圖|平面圖/.test(lb)) return "btn map-nav";
+    if (l.primary || /\.pdf($|\?)|receipt|confirmation|invoice|eki-net/i.test(u) || /機票|確認|收據|訂票|訂房|西瓜卡|預約|憑證/.test(lb)) return "btn booking";
+    return "btn";
   }
 
   /* Auto Keyword Image Resolver + Safe Gradient Fallback (Zero Broken Images) */
@@ -2090,16 +2207,25 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     $("#wxIco").innerHTML = c.snow ? UI.snow : UI.day;
     $("#wxCityLbl").textContent = c.name;
     $("#wxDots").innerHTML = all.map((_, i) => `<i class="${i === (state.wxIdx % all.length) ? "on" : ""}"></i>`).join("");
+    const sfPill = $("#wxSfPill");
+    if (sfPill) {
+      const mad = D.cities.find((x) => x.id === "madarao");
+      const sfUrl = c.snowForecastUrl || (mad && mad.snowForecastUrl) || "";
+      sfPill.href = sfUrl || "https://www.snow-forecast.com/resorts/Madarao-Kogen/6day/mid";
+      sfPill.textContent = c.id === "madarao" ? "🌨️ Snow-Forecast ↗" : "⛷️ 斑尾雪況 ↗";
+      sfPill.classList.toggle("hidden", !sfUrl);
+    }
     if (w) {
-      $("#wxTitle").innerHTML = `<span>${c.name} ${w.temp}°C</span><span class="wx-tag">${wmoText(w.code)}${c.snow ? ` · ❄️ ${w.snow}cm` : ""}</span>`;
-      $("#wxSub").textContent = `今日 ${w.lo}°–${w.hi}°C · 點擊展開預報與管理地區`;
+      $("#wxTitle").innerHTML = `<span>${c.name} ${w.temp}°C</span><span class="wx-tag">${wmoText(w.code)}${c.snow ? ` · ❄️ ${w.snow}cm` : ""}${w.wind != null && c.snow ? ` · 💨 ${w.wind}km/h` : ""}</span>`;
+      $("#wxSub").textContent = `今日 ${w.lo}°–${w.hi}°C${c.elev ? ` · 海拔 ${c.elev}` : ""} · 點擊展開 3 日預報與斑尾雪況`;
     } else $("#wxTitle").textContent = `${c.name} 天氣載入中...`;
   }
   async function fetchCityWeather(c) {
-    const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,weather_code&timezone=auto&forecast_days=3`;
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,weather_code&timezone=auto&forecast_days=3`;
     const j = await (await fetch(u)).json();
     return [c.id, {
       temp: Math.round(j.current.temperature_2m), code: j.current.weather_code,
+      wind: j.current.wind_speed_10m != null ? Math.round(j.current.wind_speed_10m) : null,
       hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]),
       snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[0] : 0,
       days: j.daily.time.map((dt, idx) => ({ dt: dt.slice(5).replace("-", "/"), hi: Math.round(j.daily.temperature_2m_max[idx]), lo: Math.round(j.daily.temperature_2m_min[idx]), snow: j.daily.snowfall_sum ? j.daily.snowfall_sum[idx] : 0, code: j.daily.weather_code ? j.daily.weather_code[idx] : j.current.weather_code }))
@@ -2163,9 +2289,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     all.forEach((c, idx) => {
       const w = state.wx[c.id];
       const isCustom = idx >= D.cities.length;
-      html += `<div style="margin-bottom:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-weight:800;font-size:13.5px">${c.name} ${w ? `（目前 ${w.temp}°C）` : ""}</span>${isCustom ? `<button class="wx-del" type="button" onclick="window.__removeCity('${c.id}')">✕ 移除</button>` : ""}</div>`;
+      html += `<div style="margin-bottom:11px"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px"><span style="font-weight:800;font-size:13.5px">${c.name} ${w ? `（目前 ${w.temp}°C${w.wind != null && c.snow ? ` · 💨 ${w.wind}km/h` : ""}）` : ""}${c.elev ? ` <span class="mpill ice">⛰️ ${escHtml(c.elev)}</span>` : ""}</span>${isCustom ? `<button class="wx-del" type="button" onclick="window.__removeCity('${c.id}')">✕ 移除</button>` : ""}</div>`;
       if (w && w.days) {
         html += `<div class="wx-days">` + w.days.map((d) => `<div class="wx-day"><div style="font-size:11px;font-weight:800;color:var(--muted)">${d.dt}</div><div style="font-size:13px;font-weight:900;margin:2px 0">${d.lo}°–${d.hi}°C</div><div style="font-size:11px;color:var(--blue);font-weight:700">${wmoText(d.code)}${c.snow ? ` ❄️${d.snow}cm` : ""}</div></div>`).join("") + `</div>`;
+      }
+      if (c.snowForecastUrl || c.officialSnowUrl) {
+        html += `<div class="btn-row" style="margin-top:7px">`
+          + (c.snowForecastUrl ? `<a class="btn snow" href="${c.snowForecastUrl}" target="_blank" rel="noopener">🌨️ Snow-Forecast 斑尾 6日雪況預報 ↗</a>` : "")
+          + (c.officialSnowUrl ? `<a class="btn" href="${c.officialSnowUrl}" target="_blank" rel="noopener">❄️ 斑尾高原雪場官網 ↗</a>` : "")
+          + `</div>`;
       }
       html += `</div>`;
     });
@@ -2178,6 +2310,27 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       <div class="wx-presets">${WX_PRESETS.filter((p) => !all.some((x) => x.id === p.id)).map((p) => `<button type="button" onclick="window.__addPresetCity('${p.id}')">＋ ${p.name}</button>`).join("")}</div>
     </div>`;
     $("#wxDrawerBody").innerHTML = html;
+  }
+  function renderMadaraoWxInlineHtml(ev) {
+    if (!ev || (ev.region !== "madarao" && ev.type !== "ski")) return "";
+    const mad = D.cities.find((c) => c.id === "madarao");
+    if (!mad) return "";
+    const w = state.wx["madarao"];
+    const sum3d = (w && Array.isArray(w.days)) ? w.days.reduce((acc, d) => acc + (Number(d.snow) || 0), 0) : null;
+    return `<div class="madarao-wx-card" onclick="event.stopPropagation()">
+      <div class="madarao-wx-top">
+        <span>⛷️ 斑尾高原在地天氣${mad.elev ? `（${escHtml(mad.elev)}）` : ""}</span>
+        <span>${w ? `${w.temp}°C · ${wmoText(w.code)} · 今日 ${w.lo}°–${w.hi}°C` : "即時氣象連線中"}</span>
+      </div>
+      <div class="madarao-wx-sub">
+        ${w ? `<span>❄️ 今日降雪 ${w.snow}cm${sum3d != null ? `（近3日累計 ${Math.round(sum3d * 10) / 10}cm）` : ""}</span>` : `<span>❄️ 點擊下方直達 Snow-Forecast 檢視山頂／中腹 6 日雪況</span>`}
+        ${w && w.wind != null ? `<span>💨 風速 ${w.wind} km/h</span>` : ""}
+      </div>
+      <div class="btn-row" style="margin-top:2px">
+        ${mad.snowForecastUrl ? `<a class="btn snow" style="padding:5px 10px;font-size:12px" href="${mad.snowForecastUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🌨️ Snow-Forecast 雪況預報 ↗</a>` : ""}
+        ${mad.officialSnowUrl ? `<a class="btn" style="padding:5px 10px;font-size:12px" href="${mad.officialSnowUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">❄️ 斑尾官方雪況 ↗</a>` : ""}
+      </div>
+    </div>`;
   }
   $("#wxNextBtn").onclick = () => { state.wxIdx = (state.wxIdx + 1) % getAllCities().length; renderWxBanner(); };
   $("#wxOpenBtn").onclick = () => {
@@ -2403,7 +2556,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       html += `<div class="btn-row"><button class="btn ice" type="button" onclick="window.__openTaxi('${p.id}')">🗣️ 中日英大字卡</button><button class="btn" type="button" onclick="window.__copy('${p.bigCard.jpAddress}')">📋 複製日文資訊</button></div>`;
     }
     if (p.links) {
-      html += `<div class="btn-row">` + p.links.map((l) => `<a class="btn primary" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") + `</div>`;
+      html += `<div class="btn-row">` + p.links.map((l) => `<a class="${getPassLinkBtnCls(l)}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("") + `</div>`;
     }
     $("#vBody").innerHTML = html;
     $("#viewer").classList.add("open");
@@ -2559,7 +2712,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const counterRow = flightPass && flightPass.details ? flightPass.details.find(([k]) => k.includes("報到櫃台")) : null;
     const mapLinkObj = flightPass && flightPass.links ? flightPass.links.find((l) => l.top) : null;
     const terminalHtml = flightEv
-      ? `${flightEv.title}（${flightEv.time}）<br>${counterRow ? counterRow[1] : flightEv.location}${mapLinkObj ? `<div style="margin-top:5px"><button class="btn primary" type="button" onclick="window.__openDoc('${mapLinkObj.url}','${mapLinkObj.label}',event)">${mapLinkObj.label}</button></div>` : ""}`
+      ? `${flightEv.title}（${flightEv.time}）<br>${counterRow ? counterRow[1] : flightEv.location}${mapLinkObj ? `<div style="margin-top:5px"><button class="btn map-nav" type="button" onclick="window.__openDoc('${mapLinkObj.url}','${mapLinkObj.label}',event)">${mapLinkObj.label}</button></div>` : ""}`
       : (evList.length ? evList.map((e) => `${e.time ? e.time + " " : ""}${e.title}`).join("、") : "無固定行程，輕鬆自由活動");
     const carryItems = [...(NEXT_DAY_CARRY[dt] || [])];
     getActiveTimeline().filter((e) => e.date === dt).forEach((e) => {
@@ -2633,21 +2786,39 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     }
   }
 
+  function getCardPhotoSpec(ev, pass) {
+    if (!ev) return { img: "", cls: "", ratioStyle: "", imgStyle: "" };
+    const img = (pass && pass.bgImg) || ev.sceneImg || resolveAutoImg(ev);
+    const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
+    const isVan = rStyle === "van";
+    const isBlend = ev.sceneBlend === "multiply" && !isVan;
+    const isWide = ev.sceneFit === "wide" && !isVan && !isBlend;
+    const isContain = ev.sceneFit === "contain" && !isVan && !isBlend && !isWide;
+    const cls = isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isWide ? "is-wide" : isContain ? "is-contain" : "";
+    const ratio = (!cls) ? (ev.sceneRatio || (pass && pass.bgRatio) || "") : "";
+    const pos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 58%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 50%");
+    return {
+      img,
+      cls,
+      ratioStyle: ratio ? ` style="aspect-ratio:${ratio}"` : "",
+      imgStyle: cls ? "" : `object-position:${pos}`,
+      pos
+    };
+  }
+
   function buildInspectorHtml(sel) {
     const selPass = sel && sel.passId ? D.passes.find((p) => p.id === sel.passId) : null;
-    const selImg = (selPass && selPass.bgImg) || (sel && sel.sceneImg) || resolveAutoImg(sel);
-    const selVan = !!(sel && sel.rowStyle === "van");
-    const selBlend = !!(sel && sel.sceneBlend === "multiply" && !selVan);
-    const selContain = !!(sel && sel.sceneFit === "contain" && !selVan && !selBlend);
-    const selPos = (sel && sel.scenePos) || (selPass && selPass.bgPos) || "center";
+    const spec = getCardPhotoSpec(sel, selPass);
+    const selImg = spec.img;
     let rightHtml = "";
     if (sel) {
       const ic = ICONS[sel.icon] || ICONS.plane;
       const col = TYPE_COLOR[sel.type] || "var(--blue)";
       const logoHtml = selPass && selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
+      const webIsBooking = sel.website && /預填|訂票|預約|booking|sp-send/i.test(`${sel.website.label} ${sel.website.url}`);
       rightHtml += `<div class="card">
-        ${selImg ? `<div class="insp-photo ${selVan ? "is-van-photo" : selBlend ? "is-blend-photo" : selContain ? "is-contain" : ""}" data-type="${sel.type}"${amAttrs(sel, selImg)}>
-          <img src="${selImg}" alt="${escHtml(sel.title)}" style="${selContain || selVan || selBlend ? "" : `object-position:${selPos}`}" onerror="window.__imgFallback(this,'${sel.type}',decodeURIComponent('${encodeURIComponent(sel.title)}'))">
+        ${selImg ? `<div class="insp-photo ${spec.cls}"${spec.ratioStyle} data-type="${sel.type}"${amAttrs(sel, selImg)}>
+          <img src="${selImg}" alt="${escHtml(sel.title)}" style="${spec.imgStyle}" onerror="window.__imgFallback(this,'${sel.type}',decodeURIComponent('${encodeURIComponent(sel.title)}'))">
           <div class="insp-tl-row">
             <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
             <button class="edit-time-pill" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button>
@@ -2665,6 +2836,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             </div>
           </div>
           ${sel.location ? `<div class="det-loc">${UI.pin}<span>${sel.location}</span></div>` : ""}
+          ${renderMadaraoWxInlineHtml(sel)}
           ${selPass && selPass.details ? `<div style="margin-top:8px;display:grid;gap:5px;font-size:12.5px">${selPass.details.map(([k, v]) => `<div style="border-bottom:1px solid var(--line);padding-bottom:4px"><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
           ${sel.tips && sel.tips.length ? `<div class="det-tips ${sel.entryUrl || sel.passId === "bus-willer" || (sel.passId && sel.passId.startsWith("shinkansen")) ? "warn" : ""}">${sel.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
           ${selPass && selPass.qrImage && selPass.id !== "bus-willer" ? `<img class="pass-qr-thumb" src="${selPass.qrImage}" alt="QR">` : ""}
@@ -2672,16 +2844,16 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           ${renderCarryBlock(sel.id)}
           ${renderNoteBlock(sel.id, sel.date, sel.title, sel.calEventId)}
           <div class="btn-row">
-            ${selPass && selPass.links ? selPass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
-            ${sel.entryUrl ? `<a class="btn amber" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
-            ${selPass && selPass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${selPass.id}')">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
+            ${selPass && selPass.links ? selPass.links.filter((l) => l.top).map((l) => `<button class="${getPassLinkBtnCls(l)}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
+            ${sel.entryUrl ? `<a class="btn booking" href="${sel.entryUrl.url}" target="_blank" rel="noopener">${sel.entryUrl.label} ↗</a>` : ""}
+            ${selPass && selPass.qrImage ? `<button class="btn booking" type="button" onclick="window.__openPass('${selPass.id}')">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
             ${selPass && selPass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${selPass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
             ${renderMapButtonsHtml(sel, "Google 地圖")}
             ${sel.phone ? `<a class="btn" href="tel:${sel.phone}" onclick="event.stopPropagation()">${UI.phone}<span>${sel.phone}</span></a>` : ""}
-            ${sel.appLink ? `<a class="btn primary" href="${sel.appLink.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${sel.appLink.label} ↗</a>` : ""}
-            ${sel.website ? `<a class="btn" href="${sel.website.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${sel.website.label} ↗</a>` : ""}
+            ${sel.appLink ? `<a class="btn booking" href="${sel.appLink.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${sel.appLink.label} ↗</a>` : ""}
+            ${sel.website ? `<a class="${webIsBooking ? "btn booking" : "btn"}" href="${sel.website.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${sel.website.label} ↗</a>` : ""}
             ${selPass && selPass.copyRefs ? selPass.copyRefs.map((r) => `<button class="btn" type="button" onclick="event.stopPropagation();window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-            ${selPass && selPass.links ? selPass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="event.stopPropagation();window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("") : ""}
+            ${selPass && selPass.links ? selPass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="${getPassLinkBtnCls(l)}" type="button" onclick="event.stopPropagation();window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="${getPassLinkBtnCls(l)}" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("") : ""}
           </div>
           <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${sel.id}', event)">🗑️ 移除此行程</button></div>
         </div>
@@ -2724,15 +2896,13 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
   function buildMobileEvDetHtml(ev) {
     const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
-    const scenicImg = (pass && pass.bgImg) || ev.sceneImg || resolveAutoImg(ev);
-    const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
-    const isVan = rStyle === "van";
-    const isBlend = ev.sceneBlend === "multiply" && !isVan;
-    const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
-    const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
+    const spec = getCardPhotoSpec(ev, pass);
+    const scenicImg = spec.img;
+    const webIsBooking = ev.website && /預填|訂票|預約|booking|sp-send/i.test(`${ev.website.label} ${ev.website.url}`);
     return `<div class="${scenicImg ? "p-det-glass" : ""}">
-      ${scenicImg ? `<div class="mob-photo ${isVan ? "is-van-photo" : isBlend ? "is-blend-photo" : isContain ? "is-contain" : ""}" data-type="${ev.type}"${amAttrs(ev, scenicImg)}><img src="${scenicImg}" alt="${escHtml(ev.title)}" style="${isContain || isVan || isBlend ? "" : `object-position:${bgPos}`}" decoding="async" loading="lazy" onerror="window.__imgFallback(this,'${ev.type}',decodeURIComponent('${encodeURIComponent(ev.title)}'))"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
+      ${scenicImg ? `<div class="mob-photo ${spec.cls}"${spec.ratioStyle} data-type="${ev.type}"${amAttrs(ev, scenicImg)}><img src="${scenicImg}" alt="${escHtml(ev.title)}" style="${spec.imgStyle}" decoding="async" loading="lazy" onerror="window.__imgFallback(this,'${ev.type}',decodeURIComponent('${encodeURIComponent(ev.title)}'))"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
       ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
+      ${renderMadaraoWxInlineHtml(ev)}
       ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
       ${ev.tips && ev.tips.length ? `<div class="det-tips ${ev.entryUrl || ev.passId === "bus-willer" || (ev.passId && ev.passId.startsWith("shinkansen")) ? "warn" : ""}">${ev.tips.map((t) => `<div>• ${t}</div>`).join("")}</div>` : ""}
       ${pass && pass.qrImage && pass.id !== "bus-willer" ? `<img class="pass-qr-thumb" src="${pass.qrImage}" alt="QR" decoding="async">` : ""}
@@ -2740,16 +2910,16 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       ${renderCarryBlock(ev.id)}
       ${renderNoteBlock(ev.id, ev.date, ev.title, ev.calEventId)}
       <div class="btn-row">
-        ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="btn primary" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
-        ${ev.entryUrl ? `<a class="btn amber" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
-        ${pass && pass.qrImage ? `<button class="btn primary" type="button" onclick="window.__openPass('${pass.id}', event)">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
+        ${pass && pass.links ? pass.links.filter((l) => l.top).map((l) => `<button class="${getPassLinkBtnCls(l)}" type="button" onclick="window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>`).join("") : ""}
+        ${ev.entryUrl ? `<a class="btn booking" href="${ev.entryUrl.url}" target="_blank" rel="noopener">${ev.entryUrl.label} ↗</a>` : ""}
+        ${pass && pass.qrImage ? `<button class="btn booking" type="button" onclick="window.__openPass('${pass.id}', event)">${UI.qr}<span>全螢幕亮碼</span></button>` : ""}
         ${pass && pass.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${pass.id}', event)">🗣️ 中日英大字卡</button>` : ""}
         ${renderMapButtonsHtml(ev, "地圖")}
         ${ev.phone ? `<a class="btn" href="tel:${ev.phone}" onclick="event.stopPropagation()">${UI.phone}<span>${ev.phone}</span></a>` : ""}
-        ${ev.appLink ? `<a class="btn primary" href="${ev.appLink.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ev.appLink.label} ↗</a>` : ""}
-        ${ev.website ? `<a class="btn" href="${ev.website.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ev.website.label} ↗</a>` : ""}
+        ${ev.appLink ? `<a class="btn booking" href="${ev.appLink.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ev.appLink.label} ↗</a>` : ""}
+        ${ev.website ? `<a class="${webIsBooking ? "btn booking" : "btn"}" href="${ev.website.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ev.website.label} ↗</a>` : ""}
         ${pass && pass.copyRefs ? pass.copyRefs.map((r) => `<button class="btn" type="button" onclick="event.stopPropagation();window.__copy('${r.val}')">📋 ${r.label}</button>`).join("") : ""}
-        ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="btn ${l.primary ? "amber" : ""}" type="button" onclick="event.stopPropagation();window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="btn ${l.primary ? "amber" : ""}" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("") : ""}
+        ${pass && pass.links ? pass.links.filter((l) => !l.top).map((l) => l.url.startsWith("docs/") ? `<button class="${getPassLinkBtnCls(l)}" type="button" onclick="event.stopPropagation();window.__openDoc('${l.url}','${l.label}',event)">${l.label}</button>` : `<a class="${getPassLinkBtnCls(l)}" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("") : ""}
       </div>
       <div class="card-danger-foot"><button class="btn danger-solid" type="button" onclick="window.__deleteEvPrompt('${ev.id}', event)">🗑️ 移除此行程</button></div>
     </div>`;
@@ -2774,6 +2944,10 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
     let leftHtml = "";
+    const trashCount = getRecoverableCount();
+    if (trashCount > 0) {
+      leftHtml += `<div class="trash-bar" onclick="window.__openTrashBin()"><span>♻️ 回收桶有 ${trashCount} 筆已刪除／隱藏的行程事件（自動保留）</span><span>檢視與還原 ▸</span></div>`;
+    }
     if (pastDates.size > 0) {
       leftHtml += `<div class="past-bar" id="togglePastBtn"><span>${state.showPast ? "📁 隱藏已結束行程" : `📁 顯示已結束行程（${pastDates.size} 天）`}</span><span>${state.showPast ? "收合 ▴" : "展開 ▾"}</span></div>`;
     }
@@ -2781,11 +2955,13 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     Object.keys(byDate).sort().forEach((dt, dIdx) => {
       const dObj = new Date(dt + "T12:00:00");
       const isToday = dt === today;
+      const mdLbl = `${Number(dt.slice(5, 7))}/${Number(dt.slice(8, 10))}`;
       leftHtml += `<div class="day-block" style="--si:${Math.min(dIdx, 10)}">
         <div class="day-gutter ${isToday ? "is-today" : ""}">
-          <div class="dg-md tnum">${Number(dt.slice(5, 7))}/${Number(dt.slice(8, 10))}</div>
+          <div class="dg-md tnum">${mdLbl}</div>
           <div class="dg-wk">${weekdays[dObj.getDay()]}</div>
           ${isToday ? `<span class="dg-tag">TODAY</span>` : ""}
+          <button class="dg-add-btn" type="button" title="在 ${mdLbl} 新增事件" aria-label="在 ${mdLbl} 新增事件" onclick="event.stopPropagation();window.__openAddEvent({date:'${dt}'})">＋</button>
         </div>
         <div class="puzzle-stack">`;
 
@@ -2794,7 +2970,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         const col = TYPE_COLOR[ev.type] || "var(--blue)";
         const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
         const scenicImg = (pass && pass.bgImg) || ev.sceneImg || "";
-        const rowBanner = ev.rowImg || (pass && pass.rowImg) || scenicImg || resolveAutoImg(ev);
+        const dedicatedRowImg = ev.rowImg || (pass && pass.rowImg) || "";
+        const rowBanner = dedicatedRowImg || scenicImg || resolveAutoImg(ev);
         const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
         const isEva = rStyle === "eva";
         const isVan = rStyle === "van";
@@ -2805,8 +2982,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         const isOpen = state.openCards.has(ev.id);
         const isActive = state.selectedEvId === ev.id;
         const isOpt = ev.status === "optional";
-        const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 82%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 52%");
-        const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : "is-cover";
+        const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 58%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 50%");
+        const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : dedicatedRowImg ? "is-right is-row-banner" : "is-cover";
         const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt="" loading="lazy" decoding="async"${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""} onerror="window.__imgFallback(this,'${ev.type}','')">` : "";
 
         leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}', event)">${bgDiv}
@@ -2954,7 +3131,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       html += `<div class="pass-wrap ${isOpen ? "is-open" : ""}" data-cid="${cid}">
         <span class="pass-dot"></span>
         <div class="card">
-          <div class="brand-hd" style="background-image:url(${p.bgImg || "img/pass-madarao.jpg"})" onclick="window.__toggleCard('${cid}')">
+          <div class="brand-hd" style="background-image:url(${p.bgImg || "img/pass-madarao.jpg"});background-position:${p.bgPos || "center 50%"}" onclick="window.__toggleCard('${cid}')">
             <div class="brand-left">
               <div class="brand-logo">${logoHtml}</div>
               <div style="min-width:0">
@@ -2965,15 +3142,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
             <span class="mpill" style="position:relative;z-index:1;background:rgba(15,28,48,.66);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);color:#fff">${p.badge}</span>
           </div>
           <div class="pass-body" onclick="window.__toggleCard('${cid}', event)">
-            <div class="pass-gallery"><img src="${p.bgImg || "img/pass-madarao.jpg"}" alt="${escHtml(p.title)}" loading="lazy" onerror="window.__imgFallback(this,'${p.category}',decodeURIComponent('${encodeURIComponent(p.title)}'))"></div>
+            <div class="pass-gallery"${p.bgRatio ? ` style="aspect-ratio:${p.bgRatio};height:auto"` : ""}><img src="${p.bgImg || "img/pass-madarao.jpg"}" alt="${escHtml(p.title)}" style="object-position:${p.bgPos || "center 50%"}" loading="lazy" onerror="window.__imgFallback(this,'${p.category}',decodeURIComponent('${encodeURIComponent(p.title)}'))"></div>
             <div class="pass-content">
               <div style="font-size:13.5px;font-weight:800">${p.summary}</div>
               <div style="font-size:12px;color:var(--muted);margin-top:2px">${p.subtitle}</div>
               ${p.qrImage && p.id !== "bus-willer" ? `<img class="pass-qr-thumb" src="${p.qrImage}" alt="QR">` : ""}
               <div class="btn-row">
-                <button class="btn primary" type="button" onclick="window.__openPass('${p.id}', event)">${UI.qr}<span>全螢幕詳情／亮碼</span></button>
+                <button class="btn booking" type="button" onclick="window.__openPass('${p.id}', event)">${UI.qr}<span>全螢幕詳情／亮碼</span></button>
                 ${p.bigCard ? `<button class="btn ice" type="button" onclick="window.__openTaxi('${p.id}', event)">🗣️ 中日英大字卡</button>` : ""}
-                ${(p.links || []).map((l) => `<a class="btn" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("")}
+                ${(p.links || []).map((l) => `<a class="${getPassLinkBtnCls(l)}" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("")}
               </div>
             </div>
           </div>
@@ -3040,7 +3217,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       ${renderNearbyCouponsHtml(nearbyCouponsForExplore(x))}
       ${renderNoteBlock("exp_" + x.id, "", "", "")}
       <div class="btn-row">
-        <a class="btn primary" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>Google 地圖</span></a>
+        <a class="btn map-nav" href="${mapLink(x.name.replace(/^\d+｜/, "") + " " + x.address)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>Google 地圖</span></a>
         <button class="btn ice" type="button" onclick="window.__addFromExplore('${x.id}', event)">📅 加入行程</button>
         ${x.phone ? `<a class="btn" href="tel:${x.phone}" onclick="event.stopPropagation()">${UI.phone}<span>${x.phone}</span></a>` : ""}
         ${x.url ? `<a class="btn" href="${x.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">官網 ↗</a>` : ""}
@@ -3165,19 +3342,34 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
     if (state.tab === "map") {
       const regs = [["all", "全部"], ["tw", "台灣 12/19–29"], ["tokyo", "東京 12/30–1/3"], ["madarao", "斑尾 1/3–8"]];
-      chips.innerHTML = regs.map(([k, l]) => `<button class="chip" data-reg="${k}" aria-pressed="${state.region === k && !state.passesOnly}">${l}</button>`).join("")
+      const trashCnt = getRecoverableCount();
+      chips.innerHTML = `<button class="chip cta-add" id="addEvBtn" type="button">＋ 新增事件</button>`
+        + `<span class="chip-sep"></span>`
+        + regs.map(([k, l]) => `<button class="chip" data-reg="${k}" aria-pressed="${state.region === k && !state.passesOnly}">${l}</button>`).join("")
         + `<span class="chip-sep"></span><button class="chip spot" id="passOnlyBtn" aria-pressed="${state.passesOnly}">🎫 只看票證與住宿</button>`
-        + `<button class="chip spot" id="addEvBtn" type="button">＋ 新增行程</button>`;
-      $$("[data-reg]", chips).forEach((b) => b.onclick = () => { state.region = b.dataset.reg; state.passesOnly = false; render(); });
+        + `<button class="chip trash-chip ${trashCnt ? "has-items" : ""}" id="trashEntryBtn" type="button">♻️ 已刪除${trashCnt ? ` (${trashCnt})` : ""}</button>`;
+      $$("[data-reg]", chips).forEach((b) => b.onclick = () => {
+        state.region = b.dataset.reg;
+        state.passesOnly = false;
+        if (state.region === "madarao") {
+          const mIdx = getAllCities().findIndex((c) => c.id === "madarao");
+          if (mIdx >= 0) { state.wxIdx = mIdx; renderWxBanner(); }
+        } else if (state.region === "tokyo") {
+          const tIdx = getAllCities().findIndex((c) => c.id === "tokyo");
+          if (tIdx >= 0) { state.wxIdx = tIdx; renderWxBanner(); }
+        }
+        render();
+      });
       $("#passOnlyBtn").onclick = () => { state.passesOnly = !state.passesOnly; render(); };
-      $("#addEvBtn").onclick = () => window.__openAddEvent();
+      $("#addEvBtn").onclick = () => window.__openAddEvent(state.region === "tokyo" ? { date: "2026-12-31" } : state.region === "madarao" ? { date: "2027-01-04", type: "ski" } : {});
+      $("#trashEntryBtn").onclick = () => window.__openTrashBin();
     } else if (state.tab === "explore") {
       const p1 = [["all", "全部"], ["ikebukuro", "📍 池袋周邊"], ["azabudai", "📍 麻布台·赤坂"], ["shinjuku", "📍 新宿"], ["shibuya", "📍 澀谷·惠比壽"]];
       const p2 = [["top", "🏆 4.0+名店"], ["kids", "👨‍👩‍👦 親子首選"], ["nonsmoking", "🚭 全面禁菸"]];
       const p3 = [["yakiniku", "🥩 燒肉"], ["sushi", "🍣 壽司"], ["teamlab", "✨ TeamLab"], ...getCustomCats().exp.map((c) => [c.id, "🏷️ " + c.label])];
       const mk = (arr, cls = "") => arr.map(([k, l]) => `<button class="chip ${cls}" data-ekey="${k}" aria-pressed="${state.exploreKey === k}">${l}</button>`).join("");
-      chips.innerHTML = mk(p1, "spot") + `<span class="chip-sep"></span>` + mk(p2) + `<span class="chip-sep"></span>` + mk(p3)
-        + `<span class="chip-sep"></span><button class="chip spot" id="addExpBtn" type="button">＋ 新增探索</button>`;
+      chips.innerHTML = `<button class="chip cta-add" id="addExpBtn" type="button">＋ 新增探索</button><span class="chip-sep"></span>`
+        + mk(p1, "spot") + `<span class="chip-sep"></span>` + mk(p2) + `<span class="chip-sep"></span>` + mk(p3);
       $$("[data-ekey]", chips).forEach((b) => b.onclick = () => { state.exploreKey = b.dataset.ekey; render(); });
       $("#addExpBtn").onclick = () => window.__openAddExplore();
     }
@@ -3234,19 +3426,21 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 
   $("#searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderExplore(); });
   if ("serviceWorker" in navigator) {
-    // No controllerchange->location.reload(): new SW takes effect on next manual refresh / next open (prevents reload loops)
-    navigator.serviceWorker.register("sw.js").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+    // Silent background SW update on load: no controllerchange -> window.location.reload() (eliminates startup white flash & reload loops)
+    const regSw = () => navigator.serviceWorker.register("./sw.js").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+    if (document.readyState === "complete") regSw();
+    else window.addEventListener("load", regSw, { once: true });
   }
 
-  /* Subtle Scroll Parallax on Great Wave Backdrop (ui-ux-pro-max motion #13) */
+  /* Subtle Scroll Parallax on Great Wave Backdrop (strictly pinned inset:0 without edge drift) */
   let pxRaf = 0;
   const jpBg = $("#jpPattern");
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.addEventListener("scroll", () => {
     if (reducedMotion || state.calm || !jpBg || pxRaf) return;
     pxRaf = requestAnimationFrame(() => {
-      const y = Math.min(44, window.scrollY * 0.055);
-      jpBg.style.transform = `translate3d(0,${(-y).toFixed(1)}px,0)`;
+      const y = Math.min(32, window.scrollY * 0.04);
+      jpBg.style.backgroundPosition = `center calc(100% - ${y.toFixed(1)}px)`;
       pxRaf = 0;
     });
   }, { passive: true });
