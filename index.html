@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2027新年假期">
-<link rel="manifest" href="manifest.json?v=51">
+<link rel="manifest" href="manifest.json?v=52">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20">
 <link rel="apple-touch-icon" href="icon-192.png?v=20">
 <script>
@@ -259,6 +259,23 @@ html[data-sky="night"] .p-det-glass{background:#cfeaf0}
 .edit-time-pill:hover{background:#fff;transform:translateY(-1px)}
 .edit-time-pill:active{transform:scale(.95)}
 .edit-time-pill.inline{padding:2px 8px;background:var(--blue-soft);border-color:rgba(14,76,122,.22);box-shadow:none}
+.swap-img-pill{position:absolute;right:10px;bottom:10px;z-index:5;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(15,28,48,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.46);color:#fff;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 2px 10px rgba(8,18,36,.32);transition:transform .14s ease,background .14s ease}
+.swap-img-pill:hover{background:rgba(14,76,122,.92);transform:translateY(-1px)}
+.swap-img-pill:active{transform:scale(.95)}
+.swap-img-pill.inline{position:static;background:var(--grey-soft);border-color:var(--line-strong);color:var(--ink-2);box-shadow:none;backdrop-filter:none;padding:2px 8px;font-size:11px}
+.swap-preview{position:relative;width:100%;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#dce7f2;border:1px solid var(--line-strong)}
+.swap-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.swap-tier-tag{position:absolute;left:10px;top:10px;padding:3.5px 10px;border-radius:999px;background:rgba(15,28,48,.82);color:#5eead4;font-size:11.5px;font-weight:800;border:1px solid rgba(94,234,212,.42);backdrop-filter:blur(4px)}
+.swap-kw-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.swap-kw-chip{border:1px solid var(--line-strong);background:var(--grey-soft);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer}
+.swap-kw-chip:hover{border-color:var(--blue);color:var(--blue)}
+.swap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+@media(max-width:480px){.swap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.swap-thumb{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;border:2px solid transparent;background:var(--grey-soft);padding:0;cursor:pointer;transition:transform .12s,border-color .15s}
+.swap-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.swap-thumb span{position:absolute;left:4px;bottom:4px;right:4px;font-size:10px;font-weight:800;color:#fff;background:rgba(12,22,38,.72);padding:1.5px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.swap-thumb.is-cur{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}
+.swap-thumb:hover{transform:translateY(-1px);border-color:var(--blue)}
 .insp-photo .insp-logo{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:11px;background:rgba(12,24,44,.72);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .insp-photo .insp-logo img{width:100%;height:100%;object-fit:cover}
 .insp-body-clean{position:relative;padding:13px 15px 15px}
@@ -735,7 +752,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 </header>
 
 <main class="wrap" id="appMain"></main>
-<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v51 · 2026-12-24 09:30</footer><!--APP_VERSION_END-->
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v52 · 2026-12-24 16:05</footer><!--APP_VERSION_END-->
 
 <button class="fab-add-ev" id="fabAddEv" type="button" onclick="window.__openAddEvent()" aria-label="新增事件"><span>＋</span><span>新增事件</span></button>
 
@@ -868,7 +885,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     wx: JSON.parse(localStorage.getItem("trip_wx_cache") || "{}"),
     customCities: JSON.parse(localStorage.getItem("trip_custom_cities") || "[]"),
     fx: JSON.parse(localStorage.getItem("trip_fx_cache") || '{"TWD":0.212,"SGD":0.0088,"ts":0}'),
-    cloud: JSON.parse(localStorage.getItem("trip_cloud_cache") || '{"events":[],"hidden":[],"notes":{},"overrides":{}}')
+    cloud: JSON.parse(localStorage.getItem("trip_cloud_cache") || '{"events":[],"hidden":[],"notes":{},"overrides":{}}'),
+    locOverrides: JSON.parse(localStorage.getItem("trip_loc_overrides") || "{}"),
+    mediaPrefs: JSON.parse(localStorage.getItem("trip_media_prefs") || "{}")
   };
 
   /* Plan B: Google Sheets + Google Calendar Two-Way Sync */
@@ -910,25 +929,76 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     if (isNaN(d.getTime())) return s;
     return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
+  function getCloudLocOverrides() {
+    try {
+      const raw = (state.cloud.notes || {})["__loc_overrides__"];
+      if (raw && raw.text) return JSON.parse(raw.text) || {};
+    } catch (_) {}
+    return {};
+  }
+  function getEffectiveLoc(id, cloudOvObj) {
+    const locLocal = state.locOverrides && state.locOverrides[id];
+    const locCloudNote = getCloudLocOverrides()[id];
+    let picked = null;
+    if (locLocal && typeof locLocal === "object" && locCloudNote && typeof locCloudNote === "object") {
+      picked = (locLocal.ts || 0) >= (locCloudNote.ts || 0) ? locLocal.loc : locCloudNote.loc;
+    } else if (locLocal !== undefined) {
+      picked = typeof locLocal === "object" ? locLocal.loc : locLocal;
+    } else if (locCloudNote !== undefined) {
+      picked = typeof locCloudNote === "object" ? locCloudNote.loc : locCloudNote;
+    } else if (cloudOvObj && cloudOvObj.location !== undefined) {
+      picked = cloudOvObj.location;
+    }
+    return picked !== null && picked !== undefined ? String(picked) : null;
+  }
+  function saveLocOverrideLocal(id, locStr) {
+    state.locOverrides = state.locOverrides || {};
+    state.locOverrides[id] = { loc: String(locStr || "").trim(), ts: Date.now() };
+    localStorage.setItem("trip_loc_overrides", JSON.stringify(state.locOverrides));
+  }
   function getActiveTimeline() {
     const hid = new Set(state.cloud.hidden || []);
     const ov = state.cloud.overrides || {};
     const base = D.timeline.filter((e) => !hid.has(e.id)).map((e) => {
       const o = ov[e.id];
-      if (!o) return e;
-      const nd = normDateStr(o.date) || e.date;
-      const nt = o.time !== undefined ? normTimeStr(o.time) : e.time;
-      const ne = o.endTime !== undefined ? normTimeStr(o.endTime) : e.endTime;
-      return { ...e, date: nd, time: nt, endTime: ne, tz: o.tz || e.tz, region: regionForDate(nd), origDate: e.date };
+      const effLoc = getEffectiveLoc(e.id, o);
+      const locEdited = effLoc !== null && effLoc !== String(e.location || "");
+      if (!o && effLoc === null) return e;
+      const nd = (o && normDateStr(o.date)) || e.date;
+      const nt = (o && o.time !== undefined) ? normTimeStr(o.time) : e.time;
+      const ne = (o && o.endTime !== undefined) ? normTimeStr(o.endTime) : e.endTime;
+      const nextLoc = effLoc !== null ? effLoc : e.location;
+      const next = {
+        ...e,
+        date: nd,
+        time: nt,
+        endTime: ne,
+        tz: (o && o.tz) || e.tz,
+        region: regionForDate(nd),
+        origDate: e.date,
+        location: nextLoc
+      };
+      if (locEdited) {
+        next._locEdited = true;
+        next.mapQuery = nextLoc;
+        delete next.originMapQuery;
+        delete next.destMapQuery;
+      }
+      return next;
     });
     const custom = (state.cloud.events || []).map((c) => {
-      const nd = normDateStr(c.date);
+      const o = ov[c.id];
+      const effLoc = getEffectiveLoc(c.id, o);
+      const nd = normDateStr((o && o.date) || c.date);
+      const nt = (o && o.time !== undefined) ? normTimeStr(o.time) : normTimeStr(c.time);
+      const ne = (o && o.endTime !== undefined) ? normTimeStr(o.endTime) : normTimeStr(c.endTime);
+      const finalLoc = effLoc !== null ? effLoc : (c.location || "");
       return {
-        id: c.id, date: nd, time: normTimeStr(c.time), endTime: normTimeStr(c.endTime),
-        tz: (nd >= "2026-12-30" && nd <= "2027-01-08") ? "JST" : "TPE",
+        id: c.id, date: nd, time: nt, endTime: ne,
+        tz: (o && o.tz) || c.tz || ((nd >= "2026-12-30" && nd <= "2027-01-08") ? "JST" : "TPE"),
         title: c.title, type: c.type || "option", icon: TYPE_ICON_MAP[c.type] || "visit",
         status: "confirmed", region: regionForDate(nd),
-        location: c.location || "", mapQuery: c.location || "",
+        location: finalLoc, mapQuery: finalLoc,
         tips: Array.isArray(c.tips) ? c.tips : [], calEventId: c.calEventId || "", isCustom: true
       };
     }).filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date));
@@ -1540,7 +1610,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         </select>
         <div id="addTzHint" style="font-size:11.5px;color:var(--muted);margin-top:4px">💡 依所選日期建議：${defTz === "JST" ? "日本時間 (UTC+9)" : "台灣時間 (UTC+8)"}（目前裝置：${detectDeviceTzLabel()}），可手動切換</div>
       </div>
-      <div><label class="f-lbl">地點（填入後自動產生 Google 地圖導航按鈕）</label><input class="f-in" type="text" id="addLoc" value="${escHtml(prefill.location || "")}" placeholder="店名或地址"></div>
+      <div><label class="f-lbl">地點（自動 3 層選圖與 Google 地圖；支援「出發地 → 目的地」雙導航按鈕）</label><input class="f-in" type="text" id="addLoc" value="${escHtml(prefill.location || "")}" placeholder="例如：神田雪具街 Victoria 或 東京站 → 飯山站"></div>
       <div><label class="f-lbl">備註／必帶物品（每行一點）</label><textarea class="f-in" id="addTips" rows="3" placeholder="例如：提前 15 分鐘排隊">${escHtml(prefill.tips || "")}</textarea></div>
       <div>
         <label class="f-lbl">✨ 或從探索收藏快速帶入（選填）</label>
@@ -1575,21 +1645,33 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     }
     const tips = ($("#addTips").value || "").split("\n").map((s) => s.trim()).filter(Boolean);
     if (tpState.start) tips.unshift(`🕒 時區：${tz === "JST" ? "日本時間 (UTC+9)" : "台灣時間 (UTC+8)"}`);
+    const locVal = ($("#addLoc").value || "").trim();
+    const newEvObj = { id: "u-" + Date.now(), date: dt, time: tpState.start || "", endTime: tpState.end || "", tz, title, type: evType, location: locVal, tips };
     try {
       const ok = await postCloud({
         action: "addEvent",
-        event: { id: "u-" + Date.now(), date: dt, time: tpState.start || "", endTime: tpState.end || "", tz, title, type: evType, location: ($("#addLoc").value || "").trim(), tips }
+        event: newEvObj
       });
       if (ok) {
+        if (locVal) saveLocOverrideLocal(newEvObj.id, locVal);
+        state.selectedEvId = newEvObj.id;
         $("#viewer").classList.remove("open");
-        showToast("✅ 已新增行程並同步 Google 行事曆");
+        showToast("✅ 已新增行程、完成 3 層選圖並同步行事曆");
         render();
       }
-    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+    } catch (_) {
+      state.cloud.events = [...(state.cloud.events || []), newEvObj];
+      localStorage.setItem("trip_cloud_cache", JSON.stringify(state.cloud));
+      if (locVal) saveLocOverrideLocal(newEvObj.id, locVal);
+      state.selectedEvId = newEvObj.id;
+      $("#viewer").classList.remove("open");
+      showToast("📴 離線中：已於本機新增並完成 3 層選圖與地圖按鈕");
+      render();
+    }
     btn.disabled = false; btn.textContent = "☁️ 儲存並同步行事曆";
   };
 
-  /* Edit Event Date & Time Modal (Top-Left ✏️ 修訂) */
+  /* Edit Event Date, Time & Location Modal (Top-Left ✏️ 修訂) */
   window.__openEditTime = (id, ev) => {
     if (ev) ev.stopPropagation();
     const item = getActiveTimeline().find((x) => x.id === id);
@@ -1598,7 +1680,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const stInit = /^\d{2}:\d{2}$/.test(item.time || "") ? item.time : "";
     const enInit = /^\d{2}:\d{2}$/.test(item.endTime || "") ? item.endTime : "";
     tpState = { target: "start", start: stInit, end: enInit, dur: 60, autoEnd: !enInit, prevStart: stInit, prevEnd: enInit, prevAutoEnd: !enInit };
-    $("#vTitle").textContent = "✏️ 修訂日期與時間";
+    $("#vTitle").textContent = "✏️ 修訂時間與地點";
     $("#vBody").innerHTML = `<div class="f-grid">
       <div style="padding:9px 12px;border-radius:11px;background:var(--grey-soft);border:1px solid var(--line-strong);font-weight:900;font-size:14.5px">${escHtml(item.title)}</div>
       <div><label class="f-lbl">日期 *</label><input class="f-in" type="date" id="edDt" value="${item.date}" min="2026-12-18" max="2027-01-11" onchange="const s=document.getElementById('edTz');if(s)s.value=(this.value>='2026-12-30'&&this.value<='2027-01-08')?'JST':'TPE'"></div>
@@ -1609,6 +1691,10 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           <option value="TPE"${defTz === "TPE" ? " selected" : ""}>🇹🇼 台灣時間 (UTC+8)</option>
           <option value="JST"${defTz === "JST" ? " selected" : ""}>🇯🇵 日本時間 (UTC+9)</option>
         </select>
+      </div>
+      <div>
+        <label class="f-lbl">地點（儲存後立即重跑 3 層選圖與地圖按鈕；支援「出發地 → 目的地」）</label>
+        <input class="f-in" type="text" id="edLoc" value="${escHtml(item.location || "")}" placeholder="例如：神田雪具街 Victoria 或 東京站 → 飯山站">
       </div>
       <div class="btn-row" style="justify-content:flex-end;margin-top:4px">
         <button class="btn" type="button" onclick="window.__closeViewer()">取消</button>
@@ -1625,21 +1711,49 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const nd = $("#edDt").value;
     if (!nd) return showToast("請選擇日期");
     const tz = $("#edTz") ? $("#edTz").value : suggestTzForDate(nd);
+    const newLoc = ($("#edLoc") ? $("#edLoc").value : (item.location || "")).trim();
+    const locChanged = newLoc !== String(item.location || "").trim();
     const btn = $("#edSaveBtn");
     btn.disabled = true; btn.textContent = "☁️ 同步中...";
     const calT = CAL_TITLE_MAP[item.id] || item.title;
+    const applyLocalLocAndMediaReset = () => {
+      saveLocOverrideLocal(item.id, newLoc);
+      if (locChanged && state.mediaPrefs && state.mediaPrefs[item.id]) {
+        delete state.mediaPrefs[item.id];
+        localStorage.setItem("trip_media_prefs", JSON.stringify(state.mediaPrefs));
+      }
+      if (item.isCustom && Array.isArray(state.cloud.events)) {
+        const ce = state.cloud.events.find((x) => x.id === item.id);
+        if (ce) { ce.date = nd; ce.time = tpState.start || ""; ce.endTime = tpState.end || ""; ce.tz = tz; ce.location = newLoc; }
+        localStorage.setItem("trip_cloud_cache", JSON.stringify(state.cloud));
+      }
+    };
     try {
       const ok = await postCloud({
         action: "updateEvent",
         id: item.id, date: nd, time: tpState.start || "", endTime: tpState.end || "", tz,
+        location: newLoc,
         oldDate: item.origDate || item.date, title: calT, calEventId: item.calEventId || ""
       });
       if (ok) {
+        applyLocalLocAndMediaReset();
+        if (locChanged) {
+          const mergedLocNotes = { ...getCloudLocOverrides(), [item.id]: state.locOverrides[item.id] };
+          postCloud({ action: "saveNote", itemId: "__loc_overrides__", text: JSON.stringify(mergedLocNotes), date: "", title: "" }).catch(() => {});
+        }
         $("#viewer").classList.remove("open");
-        showToast("✅ 已修訂日期時間並同步 Google 行事曆");
+        showToast(locChanged ? "✅ 已修訂地點、重跑 3 層選圖並更新地圖導航" : "✅ 已修訂日期時間並同步 Google 行事曆");
         render();
       }
-    } catch (_) { showToast("網路連線失敗，請稍後再試"); }
+    } catch (_) {
+      state.cloud.overrides = state.cloud.overrides || {};
+      state.cloud.overrides[item.id] = { ...(state.cloud.overrides[item.id] || {}), date: nd, time: tpState.start || "", endTime: tpState.end || "", tz, location: newLoc };
+      localStorage.setItem("trip_cloud_cache", JSON.stringify(state.cloud));
+      applyLocalLocAndMediaReset();
+      $("#viewer").classList.remove("open");
+      showToast("📴 離線中：已於本機更新地點、3 層選圖與地圖按鈕");
+      render();
+    }
     btn.disabled = false; btn.textContent = "☁️ 儲存修訂並同步行事曆";
   };
   const MAX_TRASH_RETENTION = 50;
@@ -1851,7 +1965,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   }
   function getRouteMapQueries(ev) {
     if (!ev) return null;
-    if (ev.originMapQuery && ev.destMapQuery) {
+    if (!ev._locEdited && ev.originMapQuery && ev.destMapQuery) {
       return {
         originQuery: ev.originMapQuery,
         destQuery: ev.destMapQuery,
@@ -1859,10 +1973,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         destLabel: ev.destLabel || "目的地地圖"
       };
     }
-    const isRouteType = ev.type === "flight" || ev.type === "transfer" || ev.type === "transport"
-      || ["plane", "car", "bus", "shinkansen"].includes(ev.icon);
-    if (!isRouteType || !ev.location || !ev.location.includes("→")) return null;
-    const parts = ev.location.split("→").map(cleanLocPart).filter(Boolean);
+    const locStr = String(ev.location || "").trim();
+    if (!locStr || !/(?:→|->|➡|⇒)/.test(locStr)) return null;
+    const parts = locStr.split(/\s*(?:→|->|➡|⇒)\s*/).map(cleanLocPart).filter(Boolean);
     if (parts.length < 2) return null;
     return {
       originQuery: parts[0],
@@ -1877,7 +1990,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       return `<a class="btn map-nav" href="${mapLink(rq.originQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.originLabel}</span></a>`
         + `<a class="btn map-nav" href="${mapLink(rq.destQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${rq.destLabel}</span></a>`;
     }
-    return ev.mapQuery ? `<a class="btn map-nav" href="${mapLink(ev.mapQuery)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${singleLabel}</span></a>` : "";
+    const singleQ = (!ev._locEdited && ev.mapQuery) ? ev.mapQuery : cleanLocPart(ev.location || ev.mapQuery || "");
+    return singleQ ? `<a class="btn map-nav" href="${mapLink(singleQ)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${UI.pin}<span>${singleLabel}</span></a>` : "";
   }
   function getPassLinkBtnCls(l) {
     if (!l) return "btn";
@@ -1888,37 +2002,436 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     return "btn";
   }
 
-  /* Auto Keyword Image Resolver + Safe Gradient Fallback (Zero Broken Images) */
-  function resolveAutoImg(ev) {
-    if (!ev) return "";
-    const hay = `${ev.title || ""} ${ev.location || ""} ${ev.type || ""} ${(ev.keywords || []).join(" ")}`.toLowerCase();
+  /* Strict 3-Tier Image Selection + Zero-AI Local Catalog & 🔄 換圖 Engine */
+  const LOCAL_MEDIA_CATALOG = [
+    { img: "img/auto/kanda-ski-gear.jpg", label: "雪具／雪衣／購物專賣", tags: "雪具 雪衣 雪褲 雪鏡 雪板 雪鞋 買雪衣 神田雪具街 神田 御茶之水 Victoria Alpen 購物 逛街 採買 百貨 商場 藥妝 免稅 ski gear jacket snowboard shop shopping kanda ochanomizu retail" },
+    { img: "img/pass-madarao.jpg", label: "斑尾高原滑雪場", tags: "斑尾 斑尾高原 滑雪 雪場 雪道 粉雪 madarao ski resort snow mountain" },
+    { img: "img/bg-ski.jpg", label: "雪山雪道風光", tags: "滑雪 雪山 雪景 纜車 溫泉 冬景 ski slope snow winter mountain onsen" },
+    { img: "img/auto/costco-hsinchu.jpg", label: "好市多 Costco", tags: "好市多 賣場 量販 超市 採買 購物 costco wholesale supermarket" },
+    { img: "img/auto/hotel-royal-hsinchu.jpg", label: "新竹老爺／下午茶", tags: "新竹老爺 老爺酒店 下午茶 甜點 蛋糕 茶點 咖啡 hotel royal afternoon tea cake pastry cafe" },
+    { img: "img/scene-dining-jp.jpg", label: "日本料理／拉麵和食", tags: "日本料理 東京美食 餐廳 晚餐 午餐 拉麵 居酒屋 壽司 天婦羅 豬排 咖哩 japanese dining ramen sushi izakaya tokyo food" },
+    { img: "img/scene-shabutsu.jpg", label: "日式涮涮鍋（しゃぶ通）", tags: "涮涮鍋 火鍋 銀座 しゃぶ通 牛肉 鍋物 shabu hotpot ginza" },
+    { img: "img/scene-hokuto.jpg", label: "和牛壽喜燒／燒肉", tags: "壽喜燒 和牛 燒肉 北斗 銀座 sukiyaki wagyu yakiniku beef" },
+    { img: "img/scene-dining-tw.jpg", label: "台灣聚餐美食", tags: "台灣美食 餐廳 聚餐 合菜 晚餐 午餐 taiwan dining restaurant" },
+    { img: "img/scene-niulaoda.jpg", label: "溫體牛火鍋", tags: "牛老大 火鍋 涮牛肉 高雄 beef hotpot kaohsiung" },
+    { img: "img/scene-goose.jpg", label: "嘉義鵝肉小吃", tags: "鵝肉 嘉義 民雄 台菜 小吃 goose chiayi" },
+    { img: "img/scene-mutton.jpg", label: "岡山羊肉料理", tags: "羊肉 羊肉爐 岡山 高雄 mutton kaohsiung" },
+    { img: "img/pass-eva.jpg", label: "長榮航空客機", tags: "長榮 飛機 航班 機場 航空 eva air flight airplane airport" },
+    { img: "img/pass-shinkansen.jpg", label: "JR 北陸新幹線", tags: "新幹線 北陸新幹線 火車 鐵道 東京 飯山 shinkansen bullet train jr hakutaka" },
+    { img: "img/scene-nex.jpg", label: "N'EX 成田特快／電車", tags: "成田特快 電車 火車 鐵道 地鐵 nex narita express train metro" },
+    { img: "img/scene-thsr.jpg", label: "台灣高鐵", tags: "台灣高鐵 高鐵 左營 新竹 thsr high speed rail" },
+    { img: "img/pass-willer.jpg", label: "WILLER 機場巴士", tags: "巴士 客運 機場巴士 willer express bus coach" },
+    { img: "img/scene-van.jpg", label: "機場接送專車", tags: "接機 送機 包車 專車 計程車 Uber van airport transfer car" },
+    { img: "img/scene-kuroneko.png", label: "黑貓宅急便", tags: "黑貓 宅急便 寄行李 宅配 雪具寄送 kuroneko yamato luggage" },
+    { img: "img/pass-mimaru.jpg", label: "MIMARU 東京飯店房型", tags: "飯店 住宿 房型 公寓式飯店 入住 mimaru hotel room stay" },
+    { img: "img/pass-kaohsiung.jpg", label: "高雄港景旅宿", tags: "高雄 城市商旅 港景 住宿 飯店 kaohsiung hotel harbor stay" },
+    { img: "img/auto/ev-1224-errand.jpg", label: "監理所／駕照機車", tags: "監理所 監理站 機車 駕照 報廢 scooter license dmv taiwan" },
+    { img: "img/auto/ev-kh-household.jpg", label: "戶政／公務申辦", tags: "戶政 事務所 公務 文件 證件 申請 government office documents civic" },
+    { img: "img/scene-notary.jpg", label: "公證人事務所", tags: "公證 事務所 法律 契約 notary law" },
+    { img: "img/scene-clinic.jpg", label: "診所／醫療門診", tags: "診所 醫療 醫院 看診 門診 疫苗 clinic medical hospital" },
+    { img: "img/scene-dentist.png", label: "牙醫診所", tags: "牙醫 看牙 河堤小樹 dentist dental" },
+    { img: "img/default-family.jpg", label: "家庭團聚（通用）", tags: "家庭 家族 家人 團聚 聚會 溫馨 family gathering" },
+    { img: "img/default-visit.jpg", label: "親友拜訪（通用）", tags: "拜訪 來訪 訪友 作客 親友 敘舊 visit guest friend" },
+    { img: "img/default-business.jpg", label: "商務拜會（通用）", tags: "商務 拜會 開會 會議 銀行 公司 公事 business meeting office" },
+    { img: "img/scene-bungalow.jpg", label: "北埔鄉間庭園", tags: "北埔 南埔 鄉間 庭園 家族 bungalow countryside" },
+    { img: "img/scene-zhubei.jpg", label: "新竹竹北日常", tags: "竹北 新竹 居家 返家 zhubei hsinchu home" }
+  ];
+  const CUTOUT_CONTAIN_IMGS = new Set([
+    "img/scene-weihao.png", "img/scene-tsuiyuan.png", "img/scene-dentist.png",
+    "img/scene-pediatric.png", "img/scene-megabank.png", "img/scene-kuroneko.png"
+  ]);
+  function getMediaPref(cardId) {
+    return (state.mediaPrefs && state.mediaPrefs[cardId]) || null;
+  }
+  function saveMediaPref(cardId, patch) {
+    state.mediaPrefs = state.mediaPrefs || {};
+    const cur = state.mediaPrefs[cardId] || { preferred: "", query: "", excluded: [] };
+    const next = { ...cur, ...patch };
+    next.excluded = [...new Set(Array.isArray(next.excluded) ? next.excluded : [])];
+    state.mediaPrefs[cardId] = next;
+    localStorage.setItem("trip_media_prefs", JSON.stringify(state.mediaPrefs));
+    return next;
+  }
+  function resetMediaPref(cardId) {
+    if (state.mediaPrefs && state.mediaPrefs[cardId]) {
+      delete state.mediaPrefs[cardId];
+      localStorage.setItem("trip_media_prefs", JSON.stringify(state.mediaPrefs));
+    }
+  }
+
+  /**
+   * 嚴格 3 層選圖順序：
+   * 第 1 順位（地點／機構）：好市多、新竹老爺、監理所、長榮、斑尾、Victoria、御茶之水、神田雪具街 及特定場館
+   * 第 2 順位（活動主題）：🛍️購物／買雪衣／雪具 -> 購物雪具圖（嚴禁東京購物退回飯店房型圖）、滑雪、交通、餐飲、住宿、醫療、公務
+   * 第 3 順位（通用兜底）：僅純通用社交／拜訪事件套用 default-family.jpg / default-visit.jpg / default-business.jpg
+   */
+  function resolveThreeTierMedia(ev, excludedSet = new Set()) {
+    if (!ev) return { img: "img/bg-ski.jpg", tier: 3, tierLabel: "預設風景", allowLiveUpgrade: false };
+    const title = String(ev.title || "");
+    const loc = String(ev.location || "");
+    const locTitleHay = `${title} ${loc}`.toLowerCase();
+    const customCatObj = getCustomCats().ev.find((c) => c.id === ev.type);
+    const catLabel = customCatObj ? customCatObj.label : "";
+    const themeHay = `${title} ${loc} ${ev.type || ""} ${catLabel} ${(ev.keywords || []).join(" ")} ${(ev.tips || []).join(" ")}`.toLowerCase();
+    const isJp = ev.region === "tokyo" || ev.region === "madarao" || /東京|銀座|新宿|池袋|澀谷|渋谷|上野|淺草|成田|御茶|神田|斑尾|飯山|日本|tokyo|japan/.test(themeHay);
+    const pick = (candidates, tier, tierLabel, allowLiveUpgrade = false) => {
+      for (const c of candidates) {
+        if (c && !excludedSet.has(c)) return { img: c, tier, tierLabel, allowLiveUpgrade };
+      }
+      return null;
+    };
+
+    /* === 第 1 順位：地點／機構 === */
     if (Array.isArray(D.autoImages)) {
       for (const rule of D.autoImages) {
-        if (rule && rule.match && rule.img && new RegExp(rule.match, "i").test(hay)) return rule.img;
+        if (rule && rule.match && rule.img && new RegExp(rule.match, "i").test(locTitleHay)) {
+          const hit = pick([rule.img], 1, "第 1 順位・地點／機構");
+          if (hit) return hit;
+        }
       }
     }
-    if (/ski|snow|滑雪|斑尾|madarao|雪場/.test(hay)) return "img/pass-madarao.jpg";
-    if (/flight|長榮|eva|br\d|機場|airport|narita|changi|taoyuan/.test(hay)) return "img/pass-eva.jpg";
-    if (/新幹線|shinkansen|hakutaka|n'ex|nex/.test(hay)) return "img/scene-nex.jpg";
-    if (/高鐵|thsr|hsr/.test(hay)) return "img/scene-thsr.jpg";
-    if (/willer|巴士|bus/.test(hay)) return "img/pass-willer.jpg";
-    if (/接機|送機|uber|vito|包車|transfer|接送/.test(hay)) return "img/scene-van.jpg";
-    if (/mimaru|池袋|hotel|飯店|住宿|stay/.test(hay)) return "img/pass-mimaru.jpg";
-    if (/診所|牙醫|疫苗|門診|醫院|clinic|medical/.test(hay)) return "img/scene-clinic.jpg";
-    if (/北埔|南埔|家族|聚會|family/.test(hay)) return "img/scene-family.jpg";
-    if (/竹北|家|home/.test(hay)) return "img/scene-zhubei.jpg";
-    if (/銀座|東京|壽司|燒肉|拉麵|すき焼き|しゃぶ通|jp|tokyo|japan/.test(hay) || ev.region === "tokyo" || ev.region === "madarao") {
-      return ev.type === "dining" ? "img/scene-dining-jp.jpg" : "img/pass-mimaru.jpg";
+    const tier1Rules = [
+      { re: /victoria|ヴィクトリア|ビクトリア|御茶之水|御茶ノ水|お茶の水|御茶水|ochanomizu|神田雪具|神田小川町|神田スポーツ|神田|kanda|alpen|石井スポーツ/i, imgs: ["img/auto/kanda-ski-gear.jpg"] },
+      { re: /好市多|costco/i, imgs: ["img/auto/costco-hsinchu.jpg"] },
+      { re: /新竹老爺|hotel\s*royal|le\s*caf[eé]/i, imgs: ["img/auto/hotel-royal-hsinchu.jpg"] },
+      { re: /監理所|監理站/i, imgs: ["img/auto/ev-1224-errand.jpg"] },
+      { re: /黑貓|ヤマト|kuroneko|yamato/i, imgs: ["img/scene-kuroneko.png"] },
+      { re: /戶政事務所|戶政/i, imgs: ["img/auto/ev-kh-household.jpg"] },
+      { re: /張競文|公證人事務所/i, imgs: ["img/scene-notary.jpg"] },
+      { re: /兆豐銀行|megabank/i, imgs: ["img/scene-megabank.png"] },
+      { re: /為好診所/i, imgs: ["img/scene-weihao.png"] },
+      { re: /河堤小樹/i, imgs: ["img/scene-dentist.png"] },
+      { re: /陪你長大/i, imgs: ["img/scene-pediatric.png"] },
+      { re: /鵝肉亭/i, imgs: ["img/scene-goose.jpg"] },
+      { re: /德昌羊肉/i, imgs: ["img/scene-mutton.jpg"] },
+      { re: /牛老大/i, imgs: ["img/scene-niulaoda.jpg"] },
+      { re: /翠園|漢神巨蛋/i, imgs: ["img/scene-tsuiyuan.png"] },
+      { re: /しゃぶ通|shabu-?tsu/i, imgs: ["img/scene-shabutsu.jpg"] },
+      { re: /大衆すき焼き|北斗|hokuto/i, imgs: ["img/scene-hokuto.jpg"] },
+      { re: /長榮|eva\s*air/i, imgs: ["img/pass-eva.jpg"] },
+      { re: /斑尾|madarao|japan\s*snowsports|tangram/i, imgs: ["img/pass-madarao.jpg", "img/bg-ski.jpg"] },
+      { re: /willer/i, imgs: ["img/pass-willer.jpg"] },
+      { re: /n'ex|成田特快|narita\s*express/i, imgs: ["img/scene-nex.jpg"] },
+      { re: /北陸新幹線|hakutaka|はくたか/i, imgs: ["img/pass-shinkansen.jpg", "img/scene-nex.jpg"] },
+      { re: /台灣高鐵|thsr|高鐵左營|高鐵新竹/i, imgs: ["img/scene-thsr.jpg"] },
+      { re: /mimaru/i, imgs: ["img/pass-mimaru.jpg"] },
+      { re: /城市商旅|city\s*suites|真愛館/i, imgs: ["img/pass-kaohsiung.jpg"] }
+    ];
+    for (const r of tier1Rules) {
+      if (r.re.test(locTitleHay)) {
+        if (r.imgs[0] === "img/pass-mimaru.jpg" && /→|->|➡|⇒/.test(loc) && ev.type !== "stay") continue;
+        const hit = pick(r.imgs, 1, "第 1 順位・地點／機構");
+        if (hit) return hit;
+      }
     }
-    if (ev.type === "dining") return "img/scene-dining-tw.jpg";
-    return "img/bg-ski.jpg";
+    if (/\bbr\d{2,4}\b/i.test(locTitleHay) && !/接機|送機/.test(locTitleHay)) {
+      const hit = pick(["img/pass-eva.jpg"], 1, "第 1 順位・地點／機構");
+      if (hit) return hit;
+    }
+
+    /* === 第 2 順位：活動主題（嚴禁東京購物退回飯店房型圖） === */
+    if (/買雪衣|雪衣|雪褲|雪具|雪鏡|雪板|雪鞋|雪靴|裝備|スポーツ|🛍|購物|逛街|採買|買東西|百貨|商場|免稅|duty\s*free|藥妝|outlet|伴手禮|唐吉訶德|don\s*quijote|bic\s*camera|松本清|大丸|三越|伊勢丹|東武|西武|高島屋|uniqlo|mont-?bell|shopping/i.test(themeHay)) {
+      const hit = pick(["img/auto/kanda-ski-gear.jpg", "img/auto/costco-hsinchu.jpg"], 2, "第 2 順位・活動主題（購物／雪具）");
+      if (hit) return hit;
+    }
+    if (ev.type === "ski" || /滑雪|雪場|雪道|粉雪|纜車|\bski\b|snowboard/i.test(themeHay)) {
+      const hit = pick(["img/pass-madarao.jpg", "img/bg-ski.jpg"], 2, "第 2 順位・活動主題（滑雪）");
+      if (hit) return hit;
+    }
+    if (/接機|送機|包車|專車|計程車|uber|taxi|vito|接送/i.test(themeHay)) {
+      const hit = pick(["img/scene-van.jpg"], 2, "第 2 順位・活動主題（接送）");
+      if (hit) return hit;
+    }
+    if (/新幹線|shinkansen/i.test(themeHay)) {
+      const hit = pick(["img/pass-shinkansen.jpg", "img/scene-nex.jpg"], 2, "第 2 順位・活動主題（新幹線）");
+      if (hit) return hit;
+    }
+    if (/高鐵|\bhsr\b/i.test(themeHay)) {
+      const hit = pick(["img/scene-thsr.jpg"], 2, "第 2 順位・活動主題（高鐵）");
+      if (hit) return hit;
+    }
+    if (/巴士|客運|\bbus\b/i.test(themeHay)) {
+      const hit = pick(["img/pass-willer.jpg"], 2, "第 2 順位・活動主題（巴士）");
+      if (hit) return hit;
+    }
+    if (/電車|火車|鐵道|捷運|地鐵|\bjr\b|metro|train/i.test(themeHay)) {
+      const hit = pick(["img/scene-nex.jpg", "img/pass-shinkansen.jpg"], 2, "第 2 順位・活動主題（鐵道）");
+      if (hit) return hit;
+    }
+    if (ev.type === "flight" || /航班|班機|飛機|航空|起飛|降落|機場|airport|flight/i.test(themeHay)) {
+      const hit = pick(["img/pass-eva.jpg"], 2, "第 2 順位・活動主題（航班）");
+      if (hit) return hit;
+    }
+    if (ev.type === "transfer") {
+      const hit = pick(["img/scene-van.jpg", "img/scene-nex.jpg"], 2, "第 2 順位・活動主題（交通）");
+      if (hit) return hit;
+    }
+    if (/溫泉|泡湯|露天風呂|錢湯|onsen|hot\s*spring/i.test(themeHay)) {
+      const hit = pick(["img/bg-ski.jpg", "img/pass-madarao.jpg"], 2, "第 2 順位・活動主題（溫泉）", true);
+      if (hit) return hit;
+    }
+    if (ev.type === "dining" || /餐廳|晚餐|午餐|早餐|聚餐|宵夜|燒肉|壽司|拉麵|火鍋|涮涮鍋|壽喜燒|居酒屋|天婦羅|豬排|鰻魚|咖哩|咖啡|下午茶|甜點|美食|ramen|sushi|yakiniku|sukiyaki|shabu|izakaya|cafe|dinner|lunch|breakfast/i.test(themeHay)) {
+      const dineImgs = /下午茶|甜點|蛋糕|咖啡|cafe|pastry/.test(themeHay)
+        ? ["img/auto/hotel-royal-hsinchu.jpg", "img/scene-dining-jp.jpg", "img/scene-dining-tw.jpg"]
+        : isJp
+          ? ["img/scene-dining-jp.jpg", "img/scene-shabutsu.jpg", "img/scene-hokuto.jpg"]
+          : ["img/scene-dining-tw.jpg", "img/scene-niulaoda.jpg", "img/auto/hotel-royal-hsinchu.jpg"];
+      const hit = pick(dineImgs, 2, "第 2 順位・活動主題（餐飲）");
+      if (hit) return hit;
+    }
+    if (ev.type === "stay" || /住宿|入住|退房|飯店|旅館|商旅|民宿|check-?in|\bhotel\b|\bstay\b/i.test(themeHay)) {
+      const stayImgs = isJp ? ["img/pass-mimaru.jpg"] : ["img/pass-kaohsiung.jpg"];
+      const hit = pick(stayImgs, 2, "第 2 順位・活動主題（住宿）");
+      if (hit) return hit;
+    }
+    if (ev.type === "medical" || /診所|醫院|門診|看診|疫苗|牙醫|小兒科|藥局|clinic|medical|hospital|dentist/i.test(themeHay)) {
+      const medImgs = /牙醫|看牙|dentist/i.test(themeHay) ? ["img/scene-dentist.png", "img/scene-clinic.jpg"] : ["img/scene-clinic.jpg", "img/scene-pediatric.png"];
+      const hit = pick(medImgs, 2, "第 2 順位・活動主題（醫療）");
+      if (hit) return hit;
+    }
+    if (ev.type === "civic" || /戶政|公證|簽證|護照|駕照|報廢|事務所|政府|機關/i.test(themeHay)) {
+      const hit = pick(["img/auto/ev-kh-household.jpg", "img/scene-notary.jpg"], 2, "第 2 順位・活動主題（公務）");
+      if (hit) return hit;
+    }
+
+    /* === 第 3 順位：通用兜底（僅純通用社交／拜訪事件套用 default-family / visit / business） === */
+    if (/商務|公事|會議|開會|拜會|客戶|銀行|公司|辦公室|洽公|business|meeting|office/i.test(themeHay)) {
+      const hit = pick(["img/default-business.jpg", "img/default-visit.jpg"], 3, "第 3 順位・通用兜底（商務拜會）");
+      if (hit) return hit;
+    }
+    if (/來訪|拜訪|探訪|探望|作客|訪友|敘舊|找|朋友|同學|visit|guest/i.test(locTitleHay) || (ev.type === "family" && ev.icon === "visit")) {
+      const hit = pick(["img/default-visit.jpg", "img/default-family.jpg"], 3, "第 3 順位・通用兜底（親友拜訪）");
+      if (hit) return hit;
+    }
+    if (ev.type === "family" || ev.icon === "family" || /家族|家庭|家人|親戚|團聚|聚會|大溫馨|family/i.test(locTitleHay)) {
+      const hit = pick(["img/default-family.jpg", "img/default-visit.jpg"], 3, "第 3 順位・通用兜底（家庭聚會）");
+      if (hit) return hit;
+    }
+
+    const miscFallback = isJp ? ["img/bg-ski.jpg", "img/pass-madarao.jpg"] : ["img/scene-zhubei.jpg", "img/bg-ski.jpg"];
+    return pick(miscFallback, 3, "通用風景兜底", true) || { img: "img/bg-ski.jpg", tier: 3, tierLabel: "通用風景兜底", allowLiveUpgrade: false };
   }
-  /* Auto-media: only generic last-resort images get upgraded; curated img/ & img/auto/ are never touched */
-  function amAttrs(ev, img) {
-    if (!ev || (img !== "img/bg-ski.jpg" && img !== "img/scene-dining-tw.jpg")) return "";
-    if (ev.sceneImg || ev.passId) return "";
+  window.__resolveThreeTierMedia = resolveThreeTierMedia;
+
+  function resolveAutoImg(ev) {
+    return resolveThreeTierMedia(ev).img;
+  }
+  function resolveEventMediaInfo(ev, pass) {
+    if (!ev) return { img: "", rowImg: "", tierLabel: "", isCustomPref: false, allowLiveUpgrade: false };
+    const pref = getMediaPref(ev.id);
+    const excluded = new Set((pref && pref.excluded) || []);
+    if (pref && pref.preferred && !excluded.has(pref.preferred)) {
+      return { img: pref.preferred, rowImg: pref.preferred, tierLabel: pref.query ? `自訂關鍵詞：${pref.query}` : "手動換圖偏好", isCustomPref: true, allowLiveUpgrade: false };
+    }
+    if (!ev._locEdited) {
+      const staticImg = (pass && pass.bgImg) || ev.sceneImg || "";
+      if (staticImg && !excluded.has(staticImg)) {
+        const staticRow = ev.rowImg || (pass && pass.rowImg) || staticImg;
+        return { img: staticImg, rowImg: staticRow, tierLabel: "專屬指定圖", isCustomPref: false, allowLiveUpgrade: false, keepOrigLayout: true };
+      }
+    }
+    const r = resolveThreeTierMedia(ev, excluded);
+    return { img: r.img, rowImg: r.img, tierLabel: r.tierLabel, isCustomPref: false, allowLiveUpgrade: !!r.allowLiveUpgrade, keepOrigLayout: false };
+  }
+  /* Auto-media: only generic live-upgradable fallback images get upgraded; curated & user-swapped images are never touched */
+  function amAttrs(ev, img, mediaInfo) {
+    if (!ev) return "";
+    if (mediaInfo && (mediaInfo.isCustomPref || !mediaInfo.allowLiveUpgrade)) return "";
+    if (!mediaInfo && (ev.sceneImg || ev.passId)) return "";
     return ` data-am-kind="trip" data-am-title="${escHtml(ev.title || "")}" data-am-loc="${escHtml(ev.location || "")}" data-am-type="${escHtml(ev.type || "")}" data-am-url="${escHtml((ev.website && ev.website.url) || "")}"`;
   }
+
+  /* Zero-AI 🔄 換圖 Candidate Matcher & Interactive Switcher */
+  function scoreLocalCatalog(queryStr, itemContext = "") {
+    const am = window.TravelKitAutoMedia;
+    const tr = am && am.translateMediaKeywords ? am.translateMediaKeywords(queryStr) : { query: queryStr, enTerms: [], matchedZh: [] };
+    const combined = `${queryStr} ${tr.query} ${itemContext}`.toLowerCase();
+    const tokens = [...new Set(combined.split(/[\s,，、/／|｜()（）]+/).map((s) => s.trim()).filter((s) => s.length >= 2))];
+    const cjkSub = (queryStr.match(/[\u4e00-\u9fff]{2,}/g) || []);
+    cjkSub.forEach((w) => { if (!tokens.includes(w)) tokens.push(w); });
+
+    const scored = LOCAL_MEDIA_CATALOG.map((entry, idx) => {
+      const hay = `${entry.label} ${entry.tags}`.toLowerCase();
+      let score = 0;
+      for (const tk of tokens) {
+        if (hay.includes(tk)) score += tk.length >= 3 ? 4 : 2;
+      }
+      return { ...entry, score, idx };
+    });
+    const matches = scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score || a.idx - b.idx);
+    return matches.length ? matches : scored.slice(0, 8);
+  }
+  const SWAP_QUICK_KWS = ["雪具", "雪衣", "滑雪場", "拉麵", "燒肉", "壽司", "溫泉", "新幹線", "購物"];
+  let swapLiveCache = {};
+  function getSwapTargetMeta(targetId, kind) {
+    if (kind === "explore" || String(targetId).startsWith("exp_")) {
+      const rawId = String(targetId).replace(/^exp_/, "");
+      const x = getAllExplore().find((p) => p.id === rawId);
+      if (!x) return null;
+      const pref = getMediaPref("exp_" + x.id);
+      const curImg = (pref && pref.preferred) || x.img || x.sceneImg || "";
+      return {
+        cardId: "exp_" + x.id,
+        kind: "explore",
+        title: String(x.name || "").replace(/^\d+｜/, ""),
+        location: x.address || x.areaLabel || "",
+        curImg,
+        tierLabel: (pref && pref.preferred) ? (pref.query ? `自訂關鍵詞：${pref.query}` : "手動換圖偏好") : (curImg ? "專屬指定圖" : "自動圖庫"),
+        rawItem: x
+      };
+    }
+    const ev = getActiveTimeline().find((p) => p.id === targetId);
+    if (!ev) return null;
+    const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
+    const info = resolveEventMediaInfo(ev, pass);
+    return {
+      cardId: ev.id,
+      kind: "trip",
+      title: ev.title || "",
+      location: ev.location || "",
+      curImg: info.img,
+      tierLabel: info.tierLabel,
+      rawItem: ev
+    };
+  }
+  async function buildSwapCandidates(meta, customQuery = "") {
+    const pref = getMediaPref(meta.cardId) || { excluded: [] };
+    const excluded = new Set(pref.excluded || []);
+    const q = String(customQuery || "").trim();
+    const list = [];
+    const pushUniq = (img, label, source) => {
+      if (!img || excluded.has(img) || list.some((x) => x.img === img)) return;
+      list.push({ img, label, source });
+    };
+    if (!q && meta.kind === "trip") {
+      const r = resolveThreeTierMedia(meta.rawItem, excluded);
+      if (r && r.img) pushUniq(r.img, "3層首選", "local");
+    }
+    const localHits = scoreLocalCatalog(q || `${meta.title} ${meta.location}`, q ? "" : `${meta.rawItem.type || meta.rawItem.cat || ""}`);
+    localHits.slice(0, 9).forEach((h) => pushUniq(h.img, h.label, "local"));
+
+    const am = window.TravelKitAutoMedia;
+    if (am && am.resolveLiveMediaCandidates && !am.isLowDataOrOffline()) {
+      const liveKey = `${meta.cardId}|${q}`;
+      let liveUrls = swapLiveCache[liveKey];
+      if (!liveUrls) {
+        const queryPayload = q ? q : { title: meta.title, location: meta.location, type: meta.rawItem.type || meta.rawItem.cat || "", url: (meta.rawItem.website && meta.rawItem.website.url) || meta.rawItem.url || "" };
+        liveUrls = await am.resolveLiveMediaCandidates(queryPayload, { limit: 6 }).catch(() => []);
+        swapLiveCache[liveKey] = liveUrls;
+      }
+      (liveUrls || []).forEach((u, i) => pushUniq(u, `線上圖庫 #${i + 1}`, "live"));
+    }
+    if (!list.length) {
+      LOCAL_MEDIA_CATALOG.slice(0, 6).forEach((h) => {
+        if (!list.some((x) => x.img === h.img)) list.push({ img: h.img, label: h.label, source: "local" });
+      });
+    }
+    return list;
+  }
+  async function renderSwapModalBody(targetId, kind, overrideQuery) {
+    const meta = getSwapTargetMeta(targetId, kind);
+    if (!meta) return;
+    const pref = getMediaPref(meta.cardId) || { preferred: "", query: "", excluded: [] };
+    const activeQ = overrideQuery !== undefined ? overrideQuery : (pref.query || "");
+    const am = window.TravelKitAutoMedia;
+    const tr = activeQ && am && am.translateMediaKeywords ? am.translateMediaKeywords(activeQ) : null;
+    const cands = await buildSwapCandidates(meta, activeQ);
+    const previewImg = meta.curImg || (cands[0] && cands[0].img) || "img/bg-ski.jpg";
+    const exclCnt = (pref.excluded || []).length;
+
+    $("#vTitle").textContent = "🔄 換圖（零 AI 額度・本地＋免金鑰圖庫）";
+    $("#vBody").innerHTML = `<div class="f-grid">
+      <div style="font-weight:900;font-size:14px">${escHtml(meta.title)}${meta.location ? ` <span style="font-weight:700;font-size:12px;color:var(--muted)">· 📍 ${escHtml(meta.location)}</span>` : ""}</div>
+      <div class="swap-preview">
+        <img src="${escHtml(previewImg)}" alt="${escHtml(meta.title)}" onerror="this.src='img/bg-ski.jpg'">
+        <span class="swap-tier-tag">${escHtml(meta.tierLabel || "自動配圖")}</span>
+      </div>
+      <div class="btn-row" style="margin-top:2px">
+        <button class="btn primary" type="button" onclick="window.__cycleNextImg('${meta.cardId}','${meta.kind}')">🔄 換下一張候選圖（排除目前）</button>
+        <button class="btn ${(pref.preferred || exclCnt || pref.query) ? "amber" : ""}" type="button" onclick="window.__resetCardImg('${meta.cardId}','${meta.kind}')">↩️ 還原預設</button>
+      </div>
+      <div style="padding-top:8px;border-top:1px dashed var(--line-strong)">
+        <label class="f-lbl">🔤 輸入中／英文關鍵詞重比對（內建雪具、雪衣、拉麵、溫泉等中轉英）</label>
+        <div style="display:flex;gap:6px">
+          <input class="f-in" type="text" id="swapKwIn" value="${escHtml(activeQ)}" placeholder="例如：雪衣、雪具、拉麵、溫泉、ski shop..." onkeydown="if(event.key==='Enter')window.__searchSwapImg('${meta.cardId}','${meta.kind}')">
+          <button class="btn ice" style="flex:none" type="button" onclick="window.__searchSwapImg('${meta.cardId}','${meta.kind}')">🔍 比對</button>
+        </div>
+        ${tr && tr.matchedZh && tr.matchedZh.length ? `<div style="font-size:11px;color:var(--blue);font-weight:700;margin-top:4px">🌐 自動中轉英檢索：${escHtml(tr.query)}</div>` : ""}
+        <div class="swap-kw-chips">
+          ${SWAP_QUICK_KWS.map((kw) => `<button class="swap-kw-chip" type="button" onclick="window.__quickSwapKw('${meta.cardId}','${meta.kind}','${kw}')">${kw}</button>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--muted)">
+          <span>點選下方候選圖立即套用（共 ${cands.length} 張）</span>
+          <span>已排除 ${exclCnt} 張 · 自動存於本機</span>
+        </div>
+        <div class="swap-grid">
+          ${cands.map((c) => `<button class="swap-thumb ${c.img === previewImg ? "is-cur" : ""}" type="button" onclick="window.__pickSwapCandidate('${meta.cardId}','${meta.kind}',decodeURIComponent('${encodeURIComponent(c.img)}'))"><img src="${escHtml(c.img)}" alt="${escHtml(c.label)}" loading="lazy" decoding="async"><span>${escHtml(c.label)}</span></button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  }
+  window.__openSwapImg = (targetId, kind = "trip", ev) => {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    $("#viewer").classList.add("open");
+    renderSwapModalBody(targetId, kind);
+  };
+  window.__cycleNextImg = async (cardId, kind) => {
+    const meta = getSwapTargetMeta(cardId, kind);
+    if (!meta) return;
+    const pref = getMediaPref(meta.cardId) || { preferred: "", query: "", excluded: [] };
+    const nextExcl = [...new Set([...(pref.excluded || []), meta.curImg].filter(Boolean))];
+    saveMediaPref(meta.cardId, { excluded: nextExcl });
+    const updatedMeta = getSwapTargetMeta(cardId, kind);
+    const cands = await buildSwapCandidates(updatedMeta, pref.query || "");
+    if (cands.length) {
+      saveMediaPref(meta.cardId, { preferred: cands[0].img, excluded: nextExcl });
+      render();
+      await renderSwapModalBody(cardId, kind);
+      showToast("🔄 已切換下一張候選圖並記住偏好");
+    } else {
+      resetMediaPref(meta.cardId);
+      render();
+      await renderSwapModalBody(cardId, kind);
+      showToast("候選圖已輪替完畢，已自動回到預設首選");
+    }
+  };
+  window.__pickSwapCandidate = async (cardId, kind, imgUrl) => {
+    const kwEl = $("#swapKwIn");
+    const q = kwEl ? kwEl.value.trim() : ((getMediaPref(cardId) || {}).query || "");
+    const pref = getMediaPref(cardId) || { excluded: [] };
+    const cleanExcl = (pref.excluded || []).filter((u) => u !== imgUrl);
+    saveMediaPref(cardId, { preferred: imgUrl, query: q, excluded: cleanExcl });
+    render();
+    await renderSwapModalBody(cardId, kind, q);
+    showToast("✅ 已套用所選圖片並存入本機偏好");
+  };
+  window.__searchSwapImg = async (cardId, kind) => {
+    const kwEl = $("#swapKwIn");
+    const q = (kwEl ? kwEl.value : "").trim();
+    const meta = getSwapTargetMeta(cardId, kind);
+    if (!meta) return;
+    saveMediaPref(meta.cardId, { query: q });
+    const cands = await buildSwapCandidates(meta, q);
+    if (cands.length) {
+      saveMediaPref(meta.cardId, { preferred: cands[0].img, query: q });
+      render();
+    }
+    await renderSwapModalBody(cardId, kind, q);
+    showToast(q ? `🔍 已依「${q}」重新配圖` : "已顯示預設候選圖");
+  };
+  window.__quickSwapKw = (cardId, kind, kw) => {
+    const kwEl = $("#swapKwIn");
+    if (kwEl) kwEl.value = kw;
+    window.__searchSwapImg(cardId, kind);
+  };
+  window.__resetCardImg = async (cardId, kind) => {
+    resetMediaPref(cardId);
+    render();
+    await renderSwapModalBody(cardId, kind, "");
+    showToast("↩️ 已還原為預設選圖並清空排除清單");
+  };
   window.__imgFallback = (imgEl, type, label) => {
     if (!imgEl || imgEl.dataset.fbDone) return;
     imgEl.dataset.fbDone = "1";
@@ -2787,8 +3300,23 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   }
 
   function getCardPhotoSpec(ev, pass) {
-    if (!ev) return { img: "", cls: "", ratioStyle: "", imgStyle: "" };
-    const img = (pass && pass.bgImg) || ev.sceneImg || resolveAutoImg(ev);
+    if (!ev) return { img: "", cls: "", ratioStyle: "", imgStyle: "", mediaInfo: null };
+    const mediaInfo = resolveEventMediaInfo(ev, pass);
+    const img = mediaInfo.img;
+    const cleanImg = String(img || "").split("?")[0];
+    if (!mediaInfo.keepOrigLayout) {
+      const isVan = cleanImg === "img/scene-van.jpg";
+      const isContain = CUTOUT_CONTAIN_IMGS.has(cleanImg);
+      const cls = isVan ? "is-van-photo" : isContain ? "is-contain" : "";
+      return {
+        img,
+        cls,
+        ratioStyle: "",
+        imgStyle: cls ? "" : "object-position:center 50%",
+        pos: "center 50%",
+        mediaInfo
+      };
+    }
     const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
     const isVan = rStyle === "van";
     const isBlend = ev.sceneBlend === "multiply" && !isVan;
@@ -2802,7 +3330,8 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       cls,
       ratioStyle: ratio ? ` style="aspect-ratio:${ratio}"` : "",
       imgStyle: cls ? "" : `object-position:${pos}`,
-      pos
+      pos,
+      mediaInfo
     };
   }
 
@@ -2814,15 +3343,16 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     if (sel) {
       const ic = ICONS[sel.icon] || ICONS.plane;
       const col = TYPE_COLOR[sel.type] || "var(--blue)";
-      const logoHtml = selPass && selPass.logoImg ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
+      const logoHtml = selPass && selPass.logoImg && spec.mediaInfo && spec.mediaInfo.keepOrigLayout ? `<img src="${selPass.logoImg}" alt="${selPass.brandName}">` : "";
       const webIsBooking = sel.website && /預填|訂票|預約|booking|sp-send/i.test(`${sel.website.label} ${sel.website.url}`);
       rightHtml += `<div class="card">
-        ${selImg ? `<div class="insp-photo ${spec.cls}"${spec.ratioStyle} data-type="${sel.type}"${amAttrs(sel, selImg)}>
+        ${selImg ? `<div class="insp-photo ${spec.cls}"${spec.ratioStyle} data-type="${sel.type}"${amAttrs(sel, selImg, spec.mediaInfo)}>
           <img src="${selImg}" alt="${escHtml(sel.title)}" style="${spec.imgStyle}" onerror="window.__imgFallback(this,'${sel.type}',decodeURIComponent('${encodeURIComponent(sel.title)}'))">
           <div class="insp-tl-row">
             <span class="insp-badge">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""}</span>
             <button class="edit-time-pill" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button>
           </div>
+          <button class="swap-img-pill" type="button" title="輪替候選圖或關鍵詞換圖" onclick="window.__openSwapImg('${sel.id}', 'trip', event)">🔄 換圖</button>
           <button class="share-fab" data-tone="${sel.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${sel.id}', event)">${UI.share3d}</button>
           ${logoHtml ? `<div class="insp-logo">${logoHtml}</div>` : ""}
         </div>` : ""}
@@ -2831,7 +3361,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px${!selImg ? ";padding-right:40px" : ""}">
             <div class="c-ico-clean" style="color:${col}">${ic}</div>
             <div style="min-width:0">
-              ${!selImg ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px"><span class="card-time-hl tnum">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button></div>` : ""}
+              ${!selImg ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px"><span class="card-time-hl tnum">${sel.date.slice(5).replace("-","/")} ${sel.time ? "· " + sel.time : ""}${sel.endTime ? " – " + sel.endTime : ""} (${sel.tz})</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${sel.id}', event)">✏️ 修訂</button><button class="swap-img-pill inline" type="button" onclick="window.__openSwapImg('${sel.id}', 'trip', event)">🔄 換圖</button></div>` : ""}
               <div style="font-size:15.5px;font-weight:900">${sel.title}</div>
             </div>
           </div>
@@ -2900,7 +3430,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const scenicImg = spec.img;
     const webIsBooking = ev.website && /預填|訂票|預約|booking|sp-send/i.test(`${ev.website.label} ${ev.website.url}`);
     return `<div class="${scenicImg ? "p-det-glass" : ""}">
-      ${scenicImg ? `<div class="mob-photo ${spec.cls}"${spec.ratioStyle} data-type="${ev.type}"${amAttrs(ev, scenicImg)}><img src="${scenicImg}" alt="${escHtml(ev.title)}" style="${spec.imgStyle}" decoding="async" loading="lazy" onerror="window.__imgFallback(this,'${ev.type}',decodeURIComponent('${encodeURIComponent(ev.title)}'))"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
+      ${scenicImg ? `<div class="mob-photo ${spec.cls}"${spec.ratioStyle} data-type="${ev.type}"${amAttrs(ev, scenicImg, spec.mediaInfo)}><img src="${scenicImg}" alt="${escHtml(ev.title)}" style="${spec.imgStyle}" decoding="async" loading="lazy" onerror="window.__imgFallback(this,'${ev.type}',decodeURIComponent('${encodeURIComponent(ev.title)}'))"><div class="insp-tl-row"><span class="insp-badge tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button></div><button class="swap-img-pill" type="button" title="輪替候選圖或關鍵詞換圖" onclick="window.__openSwapImg('${ev.id}', 'trip', event)">🔄 換圖</button><button class="share-fab" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button></div>` : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;padding-right:40px;flex-wrap:wrap"><span class="card-time-hl tnum">${ev.date.slice(5).replace("-","/")} ${ev.time ? "· " + ev.time : ""}${ev.endTime ? " – " + ev.endTime : ""}</span><button class="edit-time-pill inline" type="button" onclick="window.__openEditTime('${ev.id}', event)">✏️ 修訂</button><button class="swap-img-pill inline" type="button" onclick="window.__openSwapImg('${ev.id}', 'trip', event)">🔄 換圖</button></div><button class="share-fab is-sm" style="top:4px;right:4px" data-tone="${ev.type}" type="button" title="分享行程與注意事項" aria-label="分享行程與注意事項" onclick="window.__shareEv('${ev.id}', event)">${UI.share3d}</button>`}
       ${ev.location ? `<div class="det-loc"${!scenicImg ? ' style="padding-right:40px"' : ""}>${UI.pin}<span>${ev.location}</span></div>` : ""}
       ${renderMadaraoWxInlineHtml(ev)}
       ${pass && pass.details ? `<div style="margin-top:7px;display:grid;gap:4px;font-size:12px">${pass.details.map(([k, v]) => `<div><span style="color:var(--muted)">${k}：</span><b>${v}</b></div>`).join("")}</div>` : ""}
@@ -2969,21 +3499,30 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         const ic = ICONS[ev.icon] || ICONS.plane;
         const col = TYPE_COLOR[ev.type] || "var(--blue)";
         const pass = ev.passId ? D.passes.find((p) => p.id === ev.passId) : null;
-        const scenicImg = (pass && pass.bgImg) || ev.sceneImg || "";
-        const dedicatedRowImg = ev.rowImg || (pass && pass.rowImg) || "";
-        const rowBanner = dedicatedRowImg || scenicImg || resolveAutoImg(ev);
-        const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
-        const isEva = rStyle === "eva";
-        const isVan = rStyle === "van";
-        const isBungalow = rStyle === "bungalow";
-        const isSign = rStyle === "sign";
-        const isBlend = ev.sceneBlend === "multiply" && !isVan;
-        const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
+        const mInfo = resolveEventMediaInfo(ev, pass);
+        const rowBanner = mInfo.rowImg || "";
+        const cleanRowImg = String(rowBanner).split("?")[0];
         const isOpen = state.openCards.has(ev.id);
         const isActive = state.selectedEvId === ev.id;
         const isOpt = ev.status === "optional";
-        const bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 58%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 50%");
-        const rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : dedicatedRowImg ? "is-right is-row-banner" : "is-cover";
+        let rowCls = "is-cover";
+        let bgPos = "center 50%";
+        if (mInfo.keepOrigLayout) {
+          const dedicatedRowImg = ev.rowImg || (pass && pass.rowImg) || "";
+          const rStyle = ev.rowStyle || (pass && pass.rowStyle) || "";
+          const isEva = rStyle === "eva";
+          const isVan = rStyle === "van";
+          const isBungalow = rStyle === "bungalow";
+          const isSign = rStyle === "sign";
+          const isBlend = ev.sceneBlend === "multiply" && !isVan;
+          const isContain = ev.sceneFit === "contain" && !isVan && !isBlend;
+          bgPos = ev.scenePos || (pass && pass.bgPos) || (pass && pass.brand === "eva" ? "center 50%" : pass && pass.brand === "jr" ? "center 58%" : pass && pass.brand === "citysuites" ? "center 54%" : "center 50%");
+          rowCls = isEva ? "is-right is-eva-banner" : isVan ? "is-right is-van-banner" : isBungalow ? "is-right is-bungalow-banner" : isSign ? "is-right is-sign-banner" : isBlend ? "is-right is-blend-banner" : isContain ? "is-right is-contain-bg" : dedicatedRowImg ? "is-right is-row-banner" : "is-cover";
+        } else if (cleanRowImg === "img/scene-van.jpg") {
+          rowCls = "is-right is-van-banner";
+        } else if (CUTOUT_CONTAIN_IMGS.has(cleanRowImg)) {
+          rowCls = "is-right is-contain-bg";
+        }
         const bgDiv = rowBanner ? `<img class="p-bg-img ${rowCls}" src="${rowBanner}" alt="" loading="lazy" decoding="async"${rowCls === "is-cover" ? ` style="object-position:${bgPos}"` : ""} onerror="window.__imgFallback(this,'${ev.type}','')">` : "";
 
         leftHtml += `<div class="p-node ${rowBanner ? "has-scenic" : ""} ${isOpt ? "is-opt" : ""} ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}" data-evid="${ev.id}" data-type="${ev.type}" onclick="window.__selectEv('${ev.id}', event)">${bgDiv}
@@ -3205,10 +3744,12 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
   };
 
   function buildExploreDetHtml(x) {
-    const curated = x.img || x.sceneImg || "";
+    const expPref = getMediaPref("exp_" + x.id);
+    const curated = (expPref && expPref.preferred) || x.img || x.sceneImg || "";
+    const swapBtnHtml = `<button class="swap-img-pill" type="button" title="輪替候選圖或關鍵詞換圖" onclick="window.__openSwapImg('exp_${x.id}', 'explore', event)">🔄 換圖</button>`;
     const photoHtml = curated
-      ? `<div class="exp-photo"><img src="${curated}" alt="${escHtml(x.name)}" loading="lazy" decoding="async" onerror="window.__imgFallback(this,'dining',decodeURIComponent('${encodeURIComponent(x.name)}'))"></div>`
-      : `<div class="exp-photo" data-am-kind="explore" data-am-title="${escHtml(String(x.name).replace(/^\d+｜/, ""))}" data-am-loc="${escHtml(x.address || "")}" data-am-type="${escHtml(x.cat || "")}" data-am-url="${escHtml(x.url || "")}"></div>`;
+      ? `<div class="exp-photo"><img src="${curated}" alt="${escHtml(x.name)}" loading="lazy" decoding="async" onerror="window.__imgFallback(this,'dining',decodeURIComponent('${encodeURIComponent(x.name)}'))">${swapBtnHtml}</div>`
+      : `<div class="exp-photo" data-am-kind="explore" data-am-title="${escHtml(String(x.name).replace(/^\d+｜/, ""))}" data-am-loc="${escHtml(x.address || "")}" data-am-type="${escHtml(x.cat || "")}" data-am-url="${escHtml(x.url || "")}">${swapBtnHtml}</div>`;
     return `${photoHtml}<button class="share-fab is-sm" data-tone="${x.cat}" type="button" title="分享餐廳與資訊" aria-label="分享餐廳與資訊" onclick="window.__shareExplore('${x.id}', event)">${UI.share3d}</button>
       <div style="font-size:13.5px;line-height:1.5;padding-right:40px">${x.desc}</div>
       ${x.route ? `<div class="det-tips" style="margin-top:7px"><div><b>🚇 從 MIMARU 出發：</b>${x.route}</div></div>` : ""}
@@ -3452,7 +3993,21 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 })();
 </script>
 <script type="module">
-import { resolveLiveMediaUrl, hydrateSmartMedia, isLowDataOrOffline } from "./core/auto-media.js";
+import {
+  resolveLiveMediaUrl,
+  resolveLiveMediaCandidates,
+  translateMediaKeywords,
+  hydrateSmartMedia,
+  isLowDataOrOffline
+} from "./core/auto-media.js";
+
+window.TravelKitAutoMedia = {
+  resolveLiveMediaUrl,
+  resolveLiveMediaCandidates,
+  translateMediaKeywords,
+  hydrateSmartMedia,
+  isLowDataOrOffline
+};
 
 /* Auto-media: zero-traffic gradient when saveData/offline; keyless Wikimedia/brand icon when online. */
 async function upgrade(el) {

@@ -33,5 +33,14 @@
     ],
     "prefer": ["afternoon tea", "pastry", "pastries", "cake", "teapot", "tiered", "tea"],
     "avoid": ["exterior", "building", "skyline", "tower", "beach"]
+  },
+  "kanda-ski-gear": {
+    "queries": [
+      "ski shop snowboards jackets winter sports gear store",
+      "ski equipment shop skis boots helmets retail display",
+      "snowboard shop winter apparel jackets gear"
+    ],
+    "prefer": ["ski", "snowboard", "shop", "store", "gear", "equipment", "jacket", "jackets", "boots", "goggles", "helmet", "retail", "winter"],
+    "avoid": ["mountain peak", "aerial", "beach", "hotel room", "bed", "bedroom", "food", "temple"]
   }
 }

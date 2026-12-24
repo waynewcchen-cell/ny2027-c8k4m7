@@ -34,5 +34,13 @@
     "link": "https://unsplash.com/photos/afternoon-tea-service-with-sandwiches-and-pastries-sS4vWi86xTs",
     "description": "A tiered serving tray with sandwiches and pastries beside a floral teapot and tea cups",
     "query": "afternoon tea cake pastries tea set close up"
+  },
+  "kanda-ski-gear": {
+    "path": "img/auto/kanda-ski-gear.jpg",
+    "query": "ski shop snowboards jackets winter sports gear store",
+    "source": "unsplash",
+    "author": "Alex Lange",
+    "link": "https://unsplash.com/photos/person-in-red-jacket-and-black-pants-riding-on-snow-board-during-daytime-KXZPJRkBZPQ",
+    "description": "person in red jacket and black pants riding on snow board during daytime"
   }
 }

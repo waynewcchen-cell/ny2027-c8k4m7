@@ -1,5 +1,5 @@
 importScripts('./core/sw-cache-template.js');
-const CACHE_NAME = 'holiday-2027-v51';
+const CACHE_NAME = 'holiday-2027-v52';
 const ASSETS = [
   './',
   './index.html',
@@ -17,9 +17,13 @@ const ASSETS = [
   './img/mask-hero-skiers.png',
   './img/willer-ticket.png',
   './img/logo-citysuites.png',
+  './img/default-family.jpg',
+  './img/default-visit.jpg',
+  './img/default-business.jpg',
   './img/pass-eva.jpg',
   './img/banner-eva.jpg',
   './img/pass-kaohsiung.jpg',
+  './img/pass-madarao.jpg',
   './img/pass-willer.jpg',
   './img/banner-willer.jpg',
   './img/pass-mimaru.jpg',
@@ -41,6 +45,11 @@ const ASSETS = [
   './img/scene-niulaoda.jpg',
   './img/scene-tsuiyuan.png',
   './img/scene-dentist.png',
+  './img/scene-clinic.jpg',
+  './img/scene-dining-jp.jpg',
+  './img/scene-dining-tw.jpg',
+  './img/scene-family.jpg',
+  './img/scene-zhubei.jpg',
   './img/scene-bungalow.jpg',
   './img/banner-bungalow.jpg',
   './img/scene-pediatric.png',
@@ -54,6 +63,7 @@ const ASSETS = [
   './img/auto/ev-1224-errand.jpg',
   './img/auto/costco-hsinchu.jpg',
   './img/auto/hotel-royal-hsinchu.jpg',
+  './img/auto/kanda-ski-gear.jpg',
   './docs/map-changi-t3.html',
   './docs/map-tpe-t2.html',
   './docs/map-nrt-t1.html',

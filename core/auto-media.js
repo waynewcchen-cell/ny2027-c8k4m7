@@ -175,6 +175,114 @@ export function optimizeExistingImages(root = document, selector = 'img') {
 }
 
 const LIVE_MEDIA_CACHE = new Map();
+const LIVE_CANDIDATES_CACHE = new Map();
+
+/**
+ * 零 AI 額度常用旅遊／雪具／餐飲／景點中轉英對照表（長度優先比對）。
+ */
+export const ZH_EN_MEDIA_DICT = [
+  ['神田雪具街', 'Kanda ski gear shop street Tokyo'],
+  ['御茶之水', 'Ochanomizu ski shop Tokyo'],
+  ['買雪衣', 'ski jacket winter sportswear shop'],
+  ['買雪具', 'ski gear snowboard equipment shop'],
+  ['雪具街', 'ski gear shop street'],
+  ['雪具店', 'ski equipment snowboard shop'],
+  ['雪具', 'ski gear snowboard equipment shop'],
+  ['雪衣', 'ski jacket winter sportswear'],
+  ['雪褲', 'ski pants winter sportswear'],
+  ['雪鏡', 'ski goggles winter sports'],
+  ['雪板', 'snowboard ski gear'],
+  ['雪鞋', 'ski boots snowboard boots'],
+  ['雪靴', 'winter snow boots'],
+  ['滑雪場', 'ski resort snow mountain'],
+  ['雪場', 'ski resort snow slope'],
+  ['滑雪', 'skiing snow slope mountain'],
+  ['斑尾', 'Madarao Kogen ski resort'],
+  ['露天風呂', 'japanese outdoor onsen hot spring'],
+  ['溫泉', 'japanese onsen hot spring bath'],
+  ['泡湯', 'japanese onsen hot spring'],
+  ['拉麵', 'japanese ramen noodles bowl'],
+  ['壽喜燒', 'japanese sukiyaki beef hotpot'],
+  ['涮涮鍋', 'shabu shabu japanese hotpot'],
+  ['火鍋', 'asian hot pot dining'],
+  ['燒肉', 'japanese yakiniku grilled beef'],
+  ['和牛', 'wagyu beef yakiniku'],
+  ['壽司', 'japanese sushi nigiri'],
+  ['生魚片', 'japanese sashimi seafood'],
+  ['居酒屋', 'japanese izakaya restaurant'],
+  ['天婦羅', 'japanese tempura'],
+  ['炸豬排', 'japanese tonkatsu pork cutlet'],
+  ['豬排', 'tonkatsu cutlet'],
+  ['鰻魚飯', 'unagi grilled eel rice'],
+  ['咖哩', 'japanese curry rice'],
+  ['下午茶', 'afternoon tea cake pastry'],
+  ['甜點', 'dessert pastry cake cafe'],
+  ['咖啡廳', 'coffee shop cafe interior'],
+  ['咖啡', 'coffee cafe latte'],
+  ['藥妝', 'japanese drugstore cosmetics shopping'],
+  ['免稅店', 'duty free shop airport'],
+  ['免稅', 'duty free shopping'],
+  ['百貨', 'department store shopping'],
+  ['購物', 'retail shopping store japan'],
+  ['逛街', 'tokyo shopping street retail'],
+  ['採買', 'retail store shopping'],
+  ['好市多', 'Costco Wholesale store'],
+  ['新竹老爺', 'afternoon tea pastry set'],
+  ['監理所', 'scooter license street taiwan'],
+  ['長榮', 'EVA Air passenger aircraft'],
+  ['新幹線', 'shinkansen bullet train japan'],
+  ['成田特快', 'Narita Express train'],
+  ['高鐵', 'Taiwan High Speed Rail train'],
+  ['巴士', 'highway coach bus'],
+  ['接機', 'airport transfer passenger van'],
+  ['送機', 'airport transfer passenger van'],
+  ['機場', 'international airport terminal'],
+  ['神社', 'shinto shrine torii japan'],
+  ['淺草', 'Asakusa Sensoji Tokyo'],
+  ['銀座', 'Ginza Tokyo shopping street'],
+  ['池袋', 'Ikebukuro Tokyo street'],
+  ['新宿', 'Shinjuku Tokyo street'],
+  ['澀谷', 'Shibuya Tokyo street'],
+  ['美術館', 'modern art museum exhibition'],
+  ['夜景', 'Tokyo night city skyline'],
+];
+
+/**
+ * 將中／英文關鍵詞轉為適合圖庫檢索的英文＋原詞組合（零 AI 額度）。
+ * @param {string} rawInput
+ * @returns {{ query: string, enTerms: string[], matchedZh: string[] }}
+ */
+export function translateMediaKeywords(rawInput = '') {
+  const raw = String(rawInput || '').trim();
+  if (!raw) return { query: '', enTerms: [], matchedZh: [] };
+
+  let working = raw;
+  const enTerms = [];
+  const matchedZh = [];
+
+  for (const [zh, en] of ZH_EN_MEDIA_DICT) {
+    if (working.includes(zh)) {
+      matchedZh.push(zh);
+      enTerms.push(en);
+      working = working.split(zh).join(' ');
+    }
+  }
+
+  // 保留使用者輸入中的英文／數字品牌詞（如 Victoria, Alpen, Costco, ramen）
+  const asciiWords = (raw.match(/[A-Za-z0-9][A-Za-z0-9'_-]*/g) || []).join(' ');
+  const leftover = working.replace(/[^\w\u4e00-\u9fff\u3040-\u30ff]+/g, ' ').trim();
+
+  const parts = [...enTerms];
+  if (asciiWords) parts.push(asciiWords);
+  if (!parts.length && leftover) parts.push(leftover);
+
+  const deduped = [...new Set(parts.join(' ').split(/\s+/).filter(Boolean))].join(' ');
+  return {
+    query: deduped || raw,
+    enTerms,
+    matchedZh,
+  };
+}
 
 /**
  * 依行程／探索項目關鍵字產生適合 Wikimedia Commons 搜尋的查詢詞。
@@ -182,10 +290,19 @@ const LIVE_MEDIA_CACHE = new Map();
  * @returns {string}
  */
 export function buildMediaSearchQuery(item = {}) {
+  if (item.customQuery) {
+    return translateMediaKeywords(item.customQuery).query;
+  }
   const title = String(item.title || item.name || '').replace(/^\d+｜/, '').trim();
   const loc = String(item.location || item.address || '').trim();
   const hay = `${title} ${loc} ${item.type || ''} ${item.cat || ''}`.toLowerCase();
 
+  if (/買雪衣|雪衣|雪褲|雪具|雪鏡|雪板|victoria|御茶之水|神田/.test(hay)) {
+    return 'ski shop snowboards winter sportswear gear';
+  }
+  if (/購物|🛍|逛街|採買|藥妝|百貨|免稅/.test(hay)) {
+    return translateMediaKeywords(`${title} ${loc}`).query || 'Tokyo retail shopping store';
+  }
   if (/送機|接機|機場接送|limousine|利木津|skyliner|haruka|n'ex/.test(hay)) {
     return `${loc || title} airport terminal`.trim();
   }
@@ -194,9 +311,92 @@ export function buildMediaSearchQuery(item = {}) {
     return `${dest} city skyline`.trim();
   }
   if (/巴士|bus|高鐵|新幹線|shinkansen|willer|鐵道|電車/.test(hay)) {
-    return `${title} train bus`.trim();
+    return `${translateMediaKeywords(title).query || title} train bus`.trim();
   }
+  const tr = translateMediaKeywords(`${title} ${loc}`);
+  if (tr.matchedZh.length) return tr.query;
   return (title || loc).trim();
+}
+
+/**
+ * 免金鑰查詢多張橫幅候選縮圖（供「🔄 換圖」輪替與關鍵詞搜圖使用）。
+ * 若處於 Save-Data 或離線狀態，直接回傳空陣列以維持零流量。
+ * @param {Object|string} itemOrQuery
+ * @param {Object} [options]
+ * @param {number} [options.limit=6]
+ * @param {number} [options.thumbWidth=640]
+ * @returns {Promise<string[]>}
+ */
+export async function resolveLiveMediaCandidates(
+  itemOrQuery = {},
+  { limit = 6, thumbWidth = 640 } = {}
+) {
+  if (isLowDataOrOffline()) return [];
+
+  const item = typeof itemOrQuery === 'string' ? { customQuery: itemOrQuery } : (itemOrQuery || {});
+  const query = buildMediaSearchQuery(item);
+  const officialUrl = item.officialUrl || item.url || item.website?.url || '';
+  const cacheKey = `${query}|${officialUrl}|${limit}`;
+
+  if (LIVE_CANDIDATES_CACHE.has(cacheKey)) {
+    return LIVE_CANDIDATES_CACHE.get(cacheKey);
+  }
+
+  const landscapeUrls = [];
+  const otherUrls = [];
+
+  if (query && typeof fetch === 'function') {
+    try {
+      const params = new URLSearchParams({
+        action: 'query',
+        format: 'json',
+        origin: '*',
+        generator: 'search',
+        gsrsearch: `${query} filetype:bitmap`,
+        gsrnamespace: '6',
+        gsrlimit: String(Math.max(10, limit * 2)),
+        prop: 'imageinfo',
+        iiprop: 'url|mime|size',
+        iiurlwidth: String(thumbWidth),
+      });
+      const resp = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
+      if (resp.ok) {
+        const data = await resp.json();
+        const pages = Object.values(data?.query?.pages || {});
+        for (const p of pages) {
+          const info = p?.imageinfo?.[0];
+          const mime = info?.mime || '';
+          if (mime.startsWith('image/') && !mime.includes('svg')) {
+            const url = info.thumburl || info.url;
+            if (!url) continue;
+            if ((info.width || 0) >= (info.height || 0)) {
+              landscapeUrls.push(url);
+            } else {
+              otherUrls.push(url);
+            }
+          }
+        }
+      }
+    } catch {
+      // 忽略網路或 CORS 錯誤
+    }
+  }
+
+  const merged = [...new Set([...landscapeUrls, ...otherUrls])].slice(0, limit);
+
+  if (!merged.length && officialUrl && /^https?:\/\//i.test(officialUrl)) {
+    try {
+      const domain = new URL(officialUrl).hostname;
+      if (domain) {
+        merged.push(`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=256`);
+      }
+    } catch {
+      // 忽略無效網址
+    }
+  }
+
+  LIVE_CANDIDATES_CACHE.set(cacheKey, merged);
+  return merged;
 }
 
 /**
@@ -218,58 +418,10 @@ export async function resolveLiveMediaUrl(item = {}, { thumbWidth = 640 } = {}) 
     return LIVE_MEDIA_CACHE.get(cacheKey);
   }
 
-  // 1. 嘗試 Wikimedia Commons 免金鑰 CORS 端點
-  if (query && typeof fetch === 'function') {
-    try {
-      const params = new URLSearchParams({
-        action: 'query',
-        format: 'json',
-        origin: '*',
-        generator: 'search',
-        gsrsearch: `${query} filetype:bitmap`,
-        gsrnamespace: '6',
-        gsrlimit: '4',
-        prop: 'imageinfo',
-        iiprop: 'url|mime',
-        iiurlwidth: String(thumbWidth),
-      });
-      const resp = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
-      if (resp.ok) {
-        const data = await resp.json();
-        const pages = Object.values(data?.query?.pages || {});
-        for (const p of pages) {
-          const info = p?.imageinfo?.[0];
-          const mime = info?.mime || '';
-          if (mime.startsWith('image/') && !mime.includes('svg')) {
-            const url = info.thumburl || info.url;
-            if (url) {
-              LIVE_MEDIA_CACHE.set(cacheKey, url);
-              return url;
-            }
-          }
-        }
-      }
-    } catch {
-      // 忽略網路或 CORS 錯誤，繼續嘗試品牌圖示或退回漸層
-    }
-  }
-
-  // 2. 退而求其次：若有官網網址，使用品牌高解析圖示端點
-  if (officialUrl && /^https?:\/\//i.test(officialUrl)) {
-    try {
-      const domain = new URL(officialUrl).hostname;
-      if (domain) {
-        const iconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=256`;
-        LIVE_MEDIA_CACHE.set(cacheKey, iconUrl);
-        return iconUrl;
-      }
-    } catch {
-      // 忽略無效網址
-    }
-  }
-
-  LIVE_MEDIA_CACHE.set(cacheKey, null);
-  return null;
+  const candidates = await resolveLiveMediaCandidates(item, { limit: 4, thumbWidth });
+  const best = candidates[0] || null;
+  LIVE_MEDIA_CACHE.set(cacheKey, best);
+  return best;
 }
 
 /**

@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-20（旅遊 App 快取版本 `holiday-2027-v49`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-24（旅遊 App 快取版本 `holiday-2027-v52`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v49`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v52`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,17 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v52 嚴格 3 層選圖、地點即時編輯與 🔄 換圖（2026-12-24）
+- **旅遊 App v52（`ny2027-c8k4m7`）**：
+  - **版本與快取**：`sw.js` 升至 `holiday-2027-v52`、`index.html` 頁尾標示升至 `v52`；`dynamic-media-cache` 維持上限 **25 張**；納入既有 `img/default-family.jpg`、`img/default-visit.jpg`、`img/default-business.jpg`（不覆蓋）及 `img/auto/kanda-ski-gear.jpg` 至預快取；`japan-coupons` 維持 `v100` 不動。
+  - **修訂／新增地點即時重跑選圖**：`✏️ 修訂`（`#edLoc`）與 `＋ 新增`（`#addLoc`）皆支援編輯 `location`（含 `出發地 → 目的地`），儲存後免重整立即重跑 3 層選圖並更新單／雙地圖導航按鈕。
+  - **「🔄 換圖」按鈕（零 AI 額度）**：卡片圖片區加入 `🔄 換圖`，支援輪替下一張候選圖或輸入中／英文關鍵詞重比對本地圖庫與 `core/auto-media.js`（內建雪具、雪衣、拉麵、溫泉等常用中轉英字典），偏好與排除清單存於 `localStorage`（`trip_media_prefs`，附一鍵還原預設）。
+  - **嚴格 3 層選圖順序**：① 地點／機構（含 `好市多`、`新竹老爺`、`監理所`、`長榮`、`斑尾`、`Victoria`、`御茶之水`、`神田雪具街`）→ ② 活動主題（`🛍️購物`／`買雪衣`／`雪具` 對應購物雪具圖，嚴禁東京購物退回飯店房型圖）→ ③ 通用兜底（僅純通用社交／拜訪事件套用 `default-family.jpg`、`default-visit.jpg`、`default-business.jpg`）。
+  - **隔離推送**：透過 `%TEMP%` 隔離 clone 推送至 `main` 後立即清理暫存目錄。
+
+### v50 / v51 近期穩定性與同步修復（2026-12-21 – 2026-12-24）
+- **旅遊 App v50 / v51**：強化雲端筆記與自訂行程同步穩定度、修正滾動與展開細節，並維持 `dynamic-media-cache` 上限 **25 張** 與 `%TEMP%` 隔離推送流程。
 
 ### v49 / v100 系統穩定度與雙向回流修復（2026-12-20）
 - **旅遊 App v49（`ny2027-c8k4m7`）**：

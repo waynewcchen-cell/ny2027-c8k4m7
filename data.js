@@ -19,7 +19,9 @@ window.TRIP_DATA = {
 
   autoImages: [
     { match: "好市多|costco", img: "img/auto/costco-hsinchu.jpg" },
-    { match: "新竹老爺|hotel royal|le caf[eé]", img: "img/auto/hotel-royal-hsinchu.jpg" }
+    { match: "新竹老爺|hotel royal|le caf[eé]", img: "img/auto/hotel-royal-hsinchu.jpg" },
+    { match: "監理所|監理站", img: "img/auto/ev-1224-errand.jpg" },
+    { match: "victoria|ヴィクトリア|ビクトリア|御茶之水|御茶ノ水|お茶の水|御茶水|ochanomizu|神田雪具|神田小川町|神田スポーツ|神田|kanda|alpen|石井スポーツ", img: "img/auto/kanda-ski-gear.jpg" }
   ],
 
   mapAnchors: [
