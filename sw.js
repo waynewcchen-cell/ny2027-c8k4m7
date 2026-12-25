@@ -1,5 +1,5 @@
 importScripts('./core/sw-cache-template.js');
-const CACHE_NAME = 'holiday-2027-v54';
+const CACHE_NAME = 'holiday-2027-v55';
 const ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,7 @@ const ASSETS = [
   './img/bg-wave-mob.jpg',
   './img/mask-hero-land.png',
   './img/mask-hero-skiers.png',
-  './img/willer-ticket.png',
+  './assets/wk8207-qr.png',
   './img/logo-citysuites.png',
   './img/default-family.jpg',
   './img/default-visit.jpg',

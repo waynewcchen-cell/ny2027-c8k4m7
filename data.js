@@ -146,7 +146,7 @@ window.TRIP_DATA = {
       bgImg: "img/pass-willer.jpg?v=19", rowImg: "img/banner-willer.jpg", bgPos: "center 52%",
       title: "WK8207 成田 T1 → 池袋西口", subtitle: "12/30 (三) 15:40 – 17:20 JST · 預約 45188422",
       summary: "3 位大人 · 每人 1 件行李 · 已付 ¥5,700",
-      qrImage: "img/willer-ticket.png",
+      qrImage: "./assets/wk8207-qr.png",
       details: [
         ["乘車地點", "成田機場第 1 候機樓 1F 3 號巴士站"],
         ["下車地點", "池袋車站西出口 (7)"],
