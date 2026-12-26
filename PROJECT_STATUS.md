@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-24（旅遊 App 快取版本 `holiday-2027-v53`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-26（旅遊 App 快取版本 `holiday-2027-v57`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v53`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v57`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,12 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v57 斑尾滑雪教練費收據歸檔與掛載（2026-12-26）
+- **旅遊 App v57（`ny2027-c8k4m7`）**：
+  - **斑尾高原（1/3–1/8）滑雪課程收據掛載**：自 Gmail 下載 `Madarao Ski Lesson Payment_20261226.pdf` 並依慣例命名為 `docs/snowsports-lesson-payment-02113.pdf`。
+  - **卡片標註與憑證按鈕**：於 `data.js` 的 `ev-ski-lodge` 與 `stay-ski` 票證卡標註「教練費已付清（¥63,000 / Invoice #02113，原價 ¥70,000 享 9 折）」並掛載 `📄 教練費收據 PDF (#02113)` 連結。
+  - **專案規範與快取**：新增 `GEMINI.md`（任務分級用模與 `%TEMP%` 隔離推送鐵律）；`sw.js` 升版至 `holiday-2027-v57`，頁尾標示升至 `v57`。
 
 ### v53 輕量批次更新（2026-12-24）
 - **旅遊 App v53（`ny2027-c8k4m7`）**：

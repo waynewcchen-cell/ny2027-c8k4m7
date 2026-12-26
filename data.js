@@ -59,7 +59,7 @@ window.TRIP_DATA = {
     { id: "ev-0102-kuroneko", date: "2027-01-02", time: "", tz: "JST", title: "黑貓宅急便寄送大行李", type: "option", icon: "box", status: "optional", region: "tokyo", location: "ヤマト運輸 豊島池袋営業所（池袋西口）", mapQuery: "ヤマト運輸 豊島池袋営業所", website: { label: "🌐 黑貓宅急便官網", url: "https://www.kuronekoyamato.co.jp/ytc/en/" }, sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", tips: ["若不寄送，1/3 早上建議直接搭 Uber XL 前往東京站"] },
     { id: "ev-0103-to-tokyo-stn", date: "2027-01-03", time: "09:15", endTime: "10:05", tz: "JST", title: "MIMARU 池袋 → 東京站（Uber / 電車）", type: "option", icon: "car", status: "optional", region: "madarao", location: "MIMARU 東京池袋 → 東京站", mapQuery: "Tokyo Station", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["【方案 A · 帶大行李推薦】09:15 飯店叫 Uber XL 直達東京站（約 25–35 分，約 ¥3,500–¥4,800）", "【方案 B · 輕裝】09:10 步行至池袋站搭丸之內線（16分）或 JR 山手線（24分）至東京站（¥210）", "目標最晚 10:05 前抵達東京站北陸新幹線閘口"] },
     { id: "ev-hakutaka-559", date: "2027-01-03", time: "10:33", endTime: "12:17", tz: "JST", title: "北陸新幹線 Hakutaka 559：東京 → 飯山", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 飯山站", mapQuery: "Iiyama Station", seatPill: "10車 4A/4B/4C", passId: "shinkansen-559", tips: ["重要：新幹線電子票，上車前需先將 IC 卡綁定到每個座位", "12:17 抵達飯山站後由 Japan Snowsports 接駁"] },
-    { id: "ev-ski-lodge", date: "2027-01-03", time: "12:30", endTime: "1/8", tz: "JST", title: "斑尾滑雪：Japan Snowsports", type: "ski", icon: "ski", status: "confirmed", region: "madarao", location: "1101-59 Tarumoto, Myoko, Niigata 949-2223", mapQuery: "Japan Snowsports Madarao", phone: "+81-80-8123-4131", passId: "stay-ski", tips: ["Deluxe 3 Persons（5 晚）＋ 2 堂 4 小時滑雪課程 ＋ 飯山來回接駁"] },
+    { id: "ev-ski-lodge", date: "2027-01-03", time: "12:30", endTime: "1/8", tz: "JST", title: "斑尾滑雪：Japan Snowsports", type: "ski", icon: "ski", status: "confirmed", region: "madarao", location: "1101-59 Tarumoto, Myoko, Niigata 949-2223", mapQuery: "Japan Snowsports Madarao", phone: "+81-80-8123-4131", passId: "stay-ski", tips: ["Deluxe 3 Persons（5 晚）＋ 2 堂 4 小時滑雪課程 ＋ 飯山來回接駁", "教練費已付清（¥63,000 / Invoice #02113，原價 ¥70,000 享 5 晚以上住宿 9 折）"] },
     { id: "ev-hakutaka-560", date: "2027-01-08", time: "12:13", endTime: "13:52", tz: "JST", title: "北陸新幹線 Hakutaka 560：飯山 → 東京", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "飯山站 → 東京站（由 Japan Snowsports 接駁至飯山站）", mapQuery: "Tokyo Station", seatPill: "5車 15A/15B/15C", passId: "shinkansen-560", tips: ["新幹線電子票，上車前需確認 IC 卡已綁定至 5 車 15A/B/C"] },
     { id: "ev-nex-return", date: "2027-01-08", time: "14:30", endTime: "16:30", tz: "JST", title: "N'EX 成田特快：東京站 → 成田機場 T1", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 成田機場第1航廈", mapQuery: "Narita International Airport Terminal 1", website: { label: "🌐 JR N'EX 官網", url: "https://www.jreast.co.jp/multi/zh-CHT/nex/" }, sceneImg: "img/scene-nex.jpg", scenePos: "center 48%", tips: ["車程約 60–70 分鐘，建議 16:30–17:00 前抵達成田 T1"] },
     { id: "ev-br195", date: "2027-01-08", time: "20:20", endTime: "23:25", tz: "JST→TPE", title: "長榮 BR195 東京成田 T1 → 桃園 T2", type: "flight", icon: "plane", status: "confirmed", region: "madarao", location: "成田機場 T1 → 桃園機場 T2（23:25 TPE 抵達）", mapQuery: "Taoyuan International Airport Terminal 2", phone: "+886-2-2501-1999", seatPill: "21J / 21K / 22G", passId: "flight-br195", tips: ["😷 上飛機請記得戴（帶）口罩", "銀卡 3 件託運 / 一般 2 件"] },
@@ -224,7 +224,7 @@ window.TRIP_DATA = {
       id: "stay-ski", step: "07", date: "2027-01-03", dateLabel: "01/03 – 01/08",
       category: "stay", brand: "snowsports", brandName: "JAPAN SNOWSPORTS", badge: "斑尾滑雪 5晚",
       bgImg: "img/bg-ski.jpg", bgRatio: "2.35/1", bgPos: "74% 46%",
-      title: "Stay & Learn（含 2 堂滑雪課）", subtitle: "1/3 – 1/8 · Invoice #01936",
+      title: "Stay & Learn（含 2 堂滑雪課）", subtitle: "1/3 – 1/8 · Invoice #01936 / #02113",
       summary: "Deluxe 3人房 + 2×4hr 滑雪課 + 飯山來回接駁",
       bigCard: {
         role: "🚕 司機 / ⛷️ 雪場旅宿大字卡（中・日・英）",
@@ -235,16 +235,18 @@ window.TRIP_DATA = {
         jpAddress: "〒949-2223 新潟県妙高市樽本 1101-59",
         enAddress: "1101-59 Tarumoto, Myoko, Niigata 949-2223",
         tel: "080-8123-4131",
-        refLine: "Invoice #01936 · Chen Wayne (1/3–1/8 · 3 Guests)"
+        refLine: "Invoice #01936 & #02113 · Chen Wayne (1/3–1/8 · 3 Guests)"
       },
       details: [
         ["住宿與課程", "Deluxe 3 Persons × 5 晚、4 Hour Ski Lesson × 2"],
-        ["接駁與金額", "Shuttle Iiyama Return × 1 · 已付清 ¥335,000"],
+        ["住宿與接駁", "Shuttle Iiyama Return × 1 · 已付清 ¥335,000（#01936）"],
+        ["全天滑雪教練費", "教練費已付清（¥63,000 / Invoice #02113，原價 ¥70,000 享 9 折）"],
         ["聯絡電話", "+81-80-8123-4131"],
         ["地址", "〒949-2223 新潟県妙高市樽本 1101-59"]
       ],
       links: [
         { label: "📄 付款收據 PDF (#01936)", url: "docs/snowsports-invoice-01936.pdf", primary: true },
+        { label: "📄 教練費收據 PDF (#02113)", url: "docs/snowsports-lesson-payment-02113.pdf", primary: true },
         { label: "🌨️ Snow-Forecast 斑尾雪況預報", url: "https://www.snow-forecast.com/resorts/Madarao-Kogen/6day/mid", snow: true },
         { label: "❄️ 斑尾雪況官網", url: "https://www.madarao.jp/ski", snow: true },
         { label: "🌐 Japan Snowsports 官網", url: "https://www.japansnowsports.com/" }
