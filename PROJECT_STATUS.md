@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-27（旅遊 App 快取版本 `holiday-2027-v58`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-27（旅遊 App 快取版本 `holiday-2027-v59`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v58`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v59`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,11 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v59 iOS 表單欄位對齊修復（2026-12-27）
+- **旅遊 App v59（`ny2027-c8k4m7`）**：
+  - 修正「✏️ 修訂行程」與「＋ 新增行程」在 iPhone Safari 上 `日期` 與 `類別` 並排時因 `<input type="date">` 最小寬度撐出欄位及右側標籤換行造成之錯位／重疊問題（`.f-row2` 改為 `minmax(0, 1fr)`、統一 `40px` 高度與 `-webkit-appearance: none`、精簡右側標籤為單行並將說明移至下方提示列）。
+  - `sw.js` 升版至 `holiday-2027-v59`，頁尾標示升至 `v59`。
 
 ### v58 旅程卡片事後更換類別（2026-12-27）
 - **旅遊 App v58（`ny2027-c8k4m7`）**：
