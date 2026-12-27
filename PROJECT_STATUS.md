@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-26（旅遊 App 快取版本 `holiday-2027-v57`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-27（旅遊 App 快取版本 `holiday-2027-v58`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v57`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v58`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,13 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v58 旅程卡片事後更換類別（2026-12-27）
+- **旅遊 App v58（`ny2027-c8k4m7`）**：
+  - **所有旅程卡片皆可更換類別**：於「✏️ 修訂行程（類別／時間／地點）」視窗新增「類別」下拉選單，支援 9 大內建類別（餐飲、交通／接送、航班、滑雪、家庭／拜訪、住宿、醫療、公務／證件、其他／彈性）與自訂新類別（`＋ 自訂新類別...`），同時適用於手動新增與既定行程卡片。
+  - **同步更新卡片視覺與 3 層選圖**：更換類別後立即更新卡片色彩漸層、類別圖示、自動清除舊換圖快取並依新類別重跑 3 層選圖。
+  - **跨裝置雲端＋離線同步**：比照地點覆寫機制建立 `trip_type_overrides` 本機快取與雲端 `__type_overrides__` 筆記同步，線上與離線環境皆即時生效且重整不遺失。
+  - **快取與版本**：`sw.js` 升版至 `holiday-2027-v58`，頁尾標示升至 `v58`。
 
 ### v57 斑尾滑雪教練費收據歸檔與掛載（2026-12-26）
 - **旅遊 App v57（`ny2027-c8k4m7`）**：

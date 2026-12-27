@@ -753,7 +753,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
 </header>
 
 <main class="wrap" id="appMain"></main>
-<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v57 · 2026-12-26 10:42</footer><!--APP_VERSION_END-->
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v58 · 2026-12-27 11:55</footer><!--APP_VERSION_END-->
 
 <button class="fab-add-ev" id="fabAddEv" type="button" onclick="window.__openAddEvent()" aria-label="新增事件"><span>＋</span><span>新增事件</span></button>
 
@@ -888,6 +888,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     fx: JSON.parse(localStorage.getItem("trip_fx_cache") || '{"TWD":0.212,"SGD":0.0088,"ts":0}'),
     cloud: JSON.parse(localStorage.getItem("trip_cloud_cache") || '{"events":[],"hidden":[],"notes":{},"overrides":{}}'),
     locOverrides: JSON.parse(localStorage.getItem("trip_loc_overrides") || "{}"),
+    typeOverrides: JSON.parse(localStorage.getItem("trip_type_overrides") || "{}"),
     mediaPrefs: JSON.parse(localStorage.getItem("trip_media_prefs") || "{}")
   };
 
@@ -957,18 +958,65 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     state.locOverrides[id] = { loc: String(locStr || "").trim(), ts: Date.now() };
     localStorage.setItem("trip_loc_overrides", JSON.stringify(state.locOverrides));
   }
+  function getCloudTypeOverrides() {
+    try {
+      const raw = (state.cloud.notes || {})["__type_overrides__"];
+      if (raw && raw.text) return JSON.parse(raw.text) || {};
+    } catch (_) {}
+    return {};
+  }
+  function getEffectiveType(id, cloudOvObj) {
+    const tLocal = state.typeOverrides && state.typeOverrides[id];
+    const tCloudNote = getCloudTypeOverrides()[id];
+    let picked = null;
+    if (tLocal && typeof tLocal === "object" && tCloudNote && typeof tCloudNote === "object") {
+      picked = (tLocal.ts || 0) >= (tCloudNote.ts || 0) ? tLocal.type : tCloudNote.type;
+    } else if (tLocal !== undefined) {
+      picked = typeof tLocal === "object" ? tLocal.type : tLocal;
+    } else if (tCloudNote !== undefined) {
+      picked = typeof tCloudNote === "object" ? tCloudNote.type : tCloudNote;
+    } else if (cloudOvObj && cloudOvObj.type !== undefined) {
+      picked = cloudOvObj.type;
+    }
+    return picked !== null && picked !== undefined && String(picked).trim() ? String(picked).trim() : null;
+  }
+  function saveTypeOverrideLocal(id, typeStr) {
+    state.typeOverrides = state.typeOverrides || {};
+    state.typeOverrides[id] = { type: String(typeStr || "").trim(), ts: Date.now() };
+    localStorage.setItem("trip_type_overrides", JSON.stringify(state.typeOverrides));
+  }
+  function buildEvTypeOptionsHtml(selectedType) {
+    const cur = selectedType || "option";
+    const builtIn = [
+      ["dining", "🍽️ 餐飲"],
+      ["transfer", "🚗 交通／接送"],
+      ["flight", "✈️ 航班"],
+      ["ski", "⛷️ 滑雪"],
+      ["family", "👨‍👩‍👦 家庭／拜訪"],
+      ["stay", "🏨 住宿"],
+      ["medical", "🏥 醫療"],
+      ["civic", "🏛️ 公務／證件"],
+      ["option", "📌 其他／彈性"]
+    ];
+    return builtIn.map(([val, lbl]) => `<option value="${val}"${cur === val ? " selected" : ""}>${lbl}</option>`).join("") +
+      getCustomCats().ev.map((c) => `<option value="${c.id}"${cur === c.id ? " selected" : ""}>🏷️ ${escHtml(c.label)}</option>`).join("") +
+      `<option value="__new__">＋ 自訂新類別...</option>`;
+  }
   function getActiveTimeline() {
     const hid = new Set(state.cloud.hidden || []);
     const ov = state.cloud.overrides || {};
     const base = D.timeline.filter((e) => !hid.has(e.id)).map((e) => {
       const o = ov[e.id];
       const effLoc = getEffectiveLoc(e.id, o);
+      const effType = getEffectiveType(e.id, o);
       const locEdited = effLoc !== null && effLoc !== String(e.location || "");
-      if (!o && effLoc === null) return e;
+      const typeEdited = effType !== null && effType !== String(e.type || "");
+      if (!o && effLoc === null && effType === null) return e;
       const nd = (o && normDateStr(o.date)) || e.date;
       const nt = (o && o.time !== undefined) ? normTimeStr(o.time) : e.time;
       const ne = (o && o.endTime !== undefined) ? normTimeStr(o.endTime) : e.endTime;
       const nextLoc = effLoc !== null ? effLoc : e.location;
+      const nextType = effType !== null ? effType : e.type;
       const next = {
         ...e,
         date: nd,
@@ -977,7 +1025,9 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         tz: (o && o.tz) || e.tz,
         region: regionForDate(nd),
         origDate: e.date,
-        location: nextLoc
+        location: nextLoc,
+        type: nextType,
+        icon: typeEdited ? (TYPE_ICON_MAP[nextType] || "visit") : e.icon
       };
       if (locEdited) {
         next._locEdited = true;
@@ -985,22 +1035,28 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
         delete next.originMapQuery;
         delete next.destMapQuery;
       }
+      if (typeEdited) {
+        next._typeEdited = true;
+      }
       return next;
     });
     const custom = (state.cloud.events || []).map((c) => {
       const o = ov[c.id];
       const effLoc = getEffectiveLoc(c.id, o);
+      const effType = getEffectiveType(c.id, o);
       const nd = normDateStr((o && o.date) || c.date);
       const nt = (o && o.time !== undefined) ? normTimeStr(o.time) : normTimeStr(c.time);
       const ne = (o && o.endTime !== undefined) ? normTimeStr(o.endTime) : normTimeStr(c.endTime);
       const finalLoc = effLoc !== null ? effLoc : (c.location || "");
+      const finalType = effType !== null ? effType : (c.type || "option");
       return {
         id: c.id, date: nd, time: nt, endTime: ne,
         tz: (o && o.tz) || c.tz || ((nd >= "2026-12-30" && nd <= "2027-01-08") ? "JST" : "TPE"),
-        title: c.title, type: c.type || "option", icon: TYPE_ICON_MAP[c.type] || "visit",
+        title: c.title, type: finalType, icon: TYPE_ICON_MAP[finalType] || "visit",
         status: "confirmed", region: regionForDate(nd),
         location: finalLoc, mapQuery: finalLoc,
-        tips: Array.isArray(c.tips) ? c.tips : [], calEventId: c.calEventId || "", isCustom: true
+        tips: Array.isArray(c.tips) ? c.tips : [], calEventId: c.calEventId || "", isCustom: true,
+        _typeEdited: effType !== null && effType !== String(c.type || "")
       };
     }).filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date));
     return [...base, ...custom].sort((a, b) => (a.date + " " + (a.time || "99:99")).localeCompare(b.date + " " + (b.time || "99:99")));
@@ -1232,8 +1288,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const id = (kind === "ev" ? "uc-" : "uxc-") + Date.now();
     list.push({ id, label: clean });
     cats[kind] = list;
-    const ok = await postCloud({ action: "saveNote", itemId: "__custom_cats__", text: JSON.stringify(cats), date: "", title: "" });
-    return ok ? id : null;
+    try {
+      const ok = await postCloud({ action: "saveNote", itemId: "__custom_cats__", text: JSON.stringify(cats), date: "", title: "" });
+      return ok ? id : null;
+    } catch (_) {
+      state.cloud.notes = state.cloud.notes || {};
+      state.cloud.notes["__custom_cats__"] = { text: JSON.stringify(cats) };
+      localStorage.setItem("trip_cloud_cache", JSON.stringify(state.cloud));
+      return id;
+    }
   }
   window.__toggleCustomCatIn = (selId, inId) => {
     const s = document.getElementById(selId), inp = document.getElementById(inId);
@@ -1591,15 +1654,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       <div class="f-row2">
         <div><label class="f-lbl">日期 *</label><input class="f-in" type="date" id="addDt" value="${defDate}" min="2026-12-18" max="2027-01-11" onchange="window.__updateAddTzHint()"></div>
         <div><label class="f-lbl">類別</label><select class="f-in" id="addType" onchange="window.__toggleCustomCatIn('addType','addCustomType')">
-          <option value="dining"${defType === "dining" ? " selected" : ""}>🍽️ 餐飲</option>
-          <option value="transfer"${defType === "transfer" ? " selected" : ""}>🚗 交通／接送</option>
-          <option value="ski"${defType === "ski" ? " selected" : ""}>⛷️ 滑雪</option>
-          <option value="family"${defType === "family" ? " selected" : ""}>👨‍👩‍👦 家庭／拜訪</option>
-          <option value="stay"${defType === "stay" ? " selected" : ""}>🏨 住宿</option>
-          <option value="medical"${defType === "medical" ? " selected" : ""}>🏥 醫療</option>
-          <option value="option"${defType === "option" ? " selected" : ""}>📌 其他／彈性</option>
-          ${getCustomCats().ev.map((c) => `<option value="${c.id}"${defType === c.id ? " selected" : ""}>🏷️ ${escHtml(c.label)}</option>`).join("")}
-          <option value="__new__">＋ 自訂新類別...</option>
+          ${buildEvTypeOptionsHtml(defType)}
         </select><input class="f-in hidden" type="text" id="addCustomType" placeholder="輸入新類別（如：購物、咖啡）" style="margin-top:6px"></div>
       </div>
       ${buildWheelShellHtml("時長快捷：")}
@@ -1672,7 +1727,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     btn.disabled = false; btn.textContent = "☁️ 儲存並同步行事曆";
   };
 
-  /* Edit Event Date, Time & Location Modal (Top-Left ✏️ 修訂) */
+  /* Edit Event Category, Date, Time & Location Modal (Top-Left ✏️ 修訂) */
   window.__openEditTime = (id, ev) => {
     if (ev) ev.stopPropagation();
     const item = getActiveTimeline().find((x) => x.id === id);
@@ -1681,10 +1736,15 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const stInit = /^\d{2}:\d{2}$/.test(item.time || "") ? item.time : "";
     const enInit = /^\d{2}:\d{2}$/.test(item.endTime || "") ? item.endTime : "";
     tpState = { target: "start", start: stInit, end: enInit, dur: 60, autoEnd: !enInit, prevStart: stInit, prevEnd: enInit, prevAutoEnd: !enInit };
-    $("#vTitle").textContent = "✏️ 修訂時間與地點";
+    $("#vTitle").textContent = "✏️ 修訂行程（類別／時間／地點）";
     $("#vBody").innerHTML = `<div class="f-grid">
       <div style="padding:9px 12px;border-radius:11px;background:var(--grey-soft);border:1px solid var(--line-strong);font-weight:900;font-size:14.5px">${escHtml(item.title)}</div>
-      <div><label class="f-lbl">日期 *</label><input class="f-in" type="date" id="edDt" value="${item.date}" min="2026-12-18" max="2027-01-11" onchange="const s=document.getElementById('edTz');if(s)s.value=(this.value>='2026-12-30'&&this.value<='2027-01-08')?'JST':'TPE'"></div>
+      <div class="f-row2">
+        <div><label class="f-lbl">日期 *</label><input class="f-in" type="date" id="edDt" value="${item.date}" min="2026-12-18" max="2027-01-11" onchange="const s=document.getElementById('edTz');if(s)s.value=(this.value>='2026-12-30'&&this.value<='2027-01-08')?'JST':'TPE'"></div>
+        <div><label class="f-lbl">類別（更換後自動更新色彩、圖示與配圖）</label><select class="f-in" id="edType" onchange="window.__toggleCustomCatIn('edType','edCustomType')">
+          ${buildEvTypeOptionsHtml(item.type || "option")}
+        </select><input class="f-in hidden" type="text" id="edCustomType" placeholder="輸入新類別（如：購物、咖啡）" style="margin-top:6px"></div>
+      </div>
       ${buildWheelShellHtml("時長快捷：")}
       <div>
         <label class="f-lbl">時區</label>
@@ -1716,16 +1776,25 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     const locChanged = newLoc !== String(item.location || "").trim();
     const btn = $("#edSaveBtn");
     btn.disabled = true; btn.textContent = "☁️ 同步中...";
+    let newType = $("#edType") ? $("#edType").value : (item.type || "option");
+    if (newType === "__new__") {
+      const cl = ($("#edCustomType") ? $("#edCustomType").value : "").trim();
+      if (!cl) { btn.disabled = false; btn.textContent = "☁️ 儲存修訂並同步行事曆"; return showToast("請輸入自訂類別名稱"); }
+      newType = await ensureCustomCat("ev", cl);
+      if (!newType) { btn.disabled = false; btn.textContent = "☁️ 儲存修訂並同步行事曆"; return; }
+    }
+    const typeChanged = newType !== String(item.type || "");
     const calT = CAL_TITLE_MAP[item.id] || item.title;
     const applyLocalLocAndMediaReset = () => {
-      saveLocOverrideLocal(item.id, newLoc);
-      if (locChanged && state.mediaPrefs && state.mediaPrefs[item.id]) {
+      if (locChanged) saveLocOverrideLocal(item.id, newLoc);
+      if (typeChanged) saveTypeOverrideLocal(item.id, newType);
+      if ((locChanged || typeChanged) && state.mediaPrefs && state.mediaPrefs[item.id]) {
         delete state.mediaPrefs[item.id];
         localStorage.setItem("trip_media_prefs", JSON.stringify(state.mediaPrefs));
       }
       if (item.isCustom && Array.isArray(state.cloud.events)) {
         const ce = state.cloud.events.find((x) => x.id === item.id);
-        if (ce) { ce.date = nd; ce.time = tpState.start || ""; ce.endTime = tpState.end || ""; ce.tz = tz; ce.location = newLoc; }
+        if (ce) { ce.date = nd; ce.time = tpState.start || ""; ce.endTime = tpState.end || ""; ce.tz = tz; ce.location = newLoc; ce.type = newType; }
         localStorage.setItem("trip_cloud_cache", JSON.stringify(state.cloud));
       }
     };
@@ -1733,26 +1802,37 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
       const ok = await postCloud({
         action: "updateEvent",
         id: item.id, date: nd, time: tpState.start || "", endTime: tpState.end || "", tz,
-        location: newLoc,
+        location: newLoc, type: newType,
         oldDate: item.origDate || item.date, title: calT, calEventId: item.calEventId || ""
       });
       if (ok) {
         applyLocalLocAndMediaReset();
         if (locChanged) {
           const mergedLocNotes = { ...getCloudLocOverrides(), [item.id]: state.locOverrides[item.id] };
-          postCloud({ action: "saveNote", itemId: "__loc_overrides__", text: JSON.stringify(mergedLocNotes), date: "", title: "" }).catch(() => {});
+          await postCloud({ action: "saveNote", itemId: "__loc_overrides__", text: JSON.stringify(mergedLocNotes), date: "", title: "" }).catch(() => {});
+        }
+        if (typeChanged) {
+          const mergedTypeNotes = { ...getCloudTypeOverrides(), [item.id]: state.typeOverrides[item.id] };
+          await postCloud({ action: "saveNote", itemId: "__type_overrides__", text: JSON.stringify(mergedTypeNotes), date: "", title: "" }).catch(() => {});
         }
         $("#viewer").classList.remove("open");
-        showToast(locChanged ? "✅ 已修訂地點、重跑 3 層選圖並更新地圖導航" : "✅ 已修訂日期時間並同步 Google 行事曆");
+        const msg = (typeChanged && locChanged)
+          ? "✅ 已更換類別與地點、重跑 3 層選圖並同步"
+          : typeChanged
+            ? "✅ 已更換類別、更新卡片樣式與 3 層選圖並同步"
+            : locChanged
+              ? "✅ 已修訂地點、重跑 3 層選圖並更新地圖導航"
+              : "✅ 已修訂日期時間並同步 Google 行事曆";
+        showToast(msg);
         render();
       }
     } catch (_) {
       state.cloud.overrides = state.cloud.overrides || {};
-      state.cloud.overrides[item.id] = { ...(state.cloud.overrides[item.id] || {}), date: nd, time: tpState.start || "", endTime: tpState.end || "", tz, location: newLoc };
+      state.cloud.overrides[item.id] = { ...(state.cloud.overrides[item.id] || {}), date: nd, time: tpState.start || "", endTime: tpState.end || "", tz, location: newLoc, type: newType };
       localStorage.setItem("trip_cloud_cache", JSON.stringify(state.cloud));
       applyLocalLocAndMediaReset();
       $("#viewer").classList.remove("open");
-      showToast("📴 離線中：已於本機更新地點、3 層選圖與地圖按鈕");
+      showToast(typeChanged ? "📴 離線中：已於本機更換類別、更新樣式與 3 層選圖" : "📴 離線中：已於本機更新地點、3 層選圖與地圖按鈕");
       render();
     }
     btn.disabled = false; btn.textContent = "☁️ 儲存修訂並同步行事曆";
@@ -2176,6 +2256,44 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     }
 
     /* === 第 2 順位：活動主題（嚴禁東京購物退回飯店房型圖） === */
+    if (ev._typeEdited && ev.type) {
+      const explicitType = ev.type;
+      if (explicitType === "flight") {
+        const hit = pick(["img/pass-eva.jpg"], 2, "第 2 順位・手動更換類別（航班）");
+        if (hit) return hit;
+      } else if (explicitType === "transfer") {
+        const trImgs = /新幹線|shinkansen/i.test(themeHay) ? ["img/pass-shinkansen.jpg", "img/scene-nex.jpg"]
+          : /高鐵|\bhsr\b/i.test(themeHay) ? ["img/scene-thsr.jpg", "img/scene-van.jpg"]
+          : /巴士|客運|\bbus\b/i.test(themeHay) ? ["img/pass-willer.jpg", "img/scene-van.jpg"]
+          : ["img/scene-van.jpg", "img/scene-nex.jpg"];
+        const hit = pick(trImgs, 2, "第 2 順位・手動更換類別（交通）");
+        if (hit) return hit;
+      } else if (explicitType === "stay") {
+        const hit = pick(isJp ? ["img/pass-mimaru.jpg"] : ["img/pass-kaohsiung.jpg"], 2, "第 2 順位・手動更換類別（住宿）");
+        if (hit) return hit;
+      } else if (explicitType === "dining") {
+        const dineImgs = /下午茶|甜點|蛋糕|咖啡|cafe|pastry/.test(themeHay)
+          ? ["img/auto/hotel-royal-hsinchu.jpg", "img/scene-dining-jp.jpg", "img/scene-dining-tw.jpg"]
+          : isJp
+            ? ["img/scene-dining-jp.jpg", "img/scene-shabutsu.jpg", "img/scene-hokuto.jpg"]
+            : ["img/scene-dining-tw.jpg", "img/scene-niulaoda.jpg", "img/auto/hotel-royal-hsinchu.jpg"];
+        const hit = pick(dineImgs, 2, "第 2 順位・手動更換類別（餐飲）");
+        if (hit) return hit;
+      } else if (explicitType === "ski") {
+        const hit = pick(["img/pass-madarao.jpg", "img/bg-ski.jpg"], 2, "第 2 順位・手動更換類別（滑雪）");
+        if (hit) return hit;
+      } else if (explicitType === "medical") {
+        const medImgs = /牙醫|看牙|dentist/i.test(themeHay) ? ["img/scene-dentist.png", "img/scene-clinic.jpg"] : ["img/scene-clinic.jpg", "img/scene-pediatric.png"];
+        const hit = pick(medImgs, 2, "第 2 順位・手動更換類別（醫療）");
+        if (hit) return hit;
+      } else if (explicitType === "civic") {
+        const hit = pick(["img/auto/ev-kh-household.jpg", "img/scene-notary.jpg"], 2, "第 2 順位・手動更換類別（公務）");
+        if (hit) return hit;
+      } else if (explicitType === "family") {
+        const hit = pick(["img/default-family.jpg", "img/default-visit.jpg"], 2, "第 2 順位・手動更換類別（家庭）");
+        if (hit) return hit;
+      }
+    }
     if (/買雪衣|雪衣|雪褲|雪具|雪鏡|雪板|雪鞋|雪靴|裝備|スポーツ|🛍|購物|逛街|採買|買東西|百貨|商場|免稅|duty\s*free|藥妝|outlet|伴手禮|唐吉訶德|don\s*quijote|bic\s*camera|松本清|大丸|三越|伊勢丹|東武|西武|高島屋|uniqlo|mont-?bell|shopping/i.test(themeHay)) {
       const hit = pick(["img/auto/kanda-ski-gear.jpg", "img/auto/costco-hsinchu.jpg"], 2, "第 2 順位・活動主題（購物／雪具）");
       if (hit) return hit;
@@ -2269,7 +2387,7 @@ html[data-sky="night"] .card .dur-chip.is-on{background:#0e4c7a;border-color:#0e
     if (pref && pref.preferred && !excluded.has(pref.preferred)) {
       return { img: pref.preferred, rowImg: pref.preferred, tierLabel: pref.query ? `自訂關鍵詞：${pref.query}` : "手動換圖偏好", isCustomPref: true, allowLiveUpgrade: false };
     }
-    if (!ev._locEdited) {
+    if (!ev._locEdited && !ev._typeEdited) {
       const staticImg = (pass && pass.bgImg) || ev.sceneImg || "";
       if (staticImg && !excluded.has(staticImg)) {
         const staticRow = ev.rowImg || (pass && pass.rowImg) || staticImg;
