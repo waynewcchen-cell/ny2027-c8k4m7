@@ -94,7 +94,7 @@ window.TRIP_DATA = {
     { id: "ev-1228-clinic", date: "2026-12-28", time: "14:00", endTime: "15:00", tz: "TPE", title: "寶吉成長科門診", type: "medical", icon: "hospital", status: "optional", region: "tw", location: "陪你長大小兒科診所（竹北光明六路東二段341號）", mapQuery: "陪你長大小兒科診所 竹北", phone: "03-658-9764", sceneImg: "img/scene-pediatric.png", sceneFit: "contain" },
     { id: "ev-dropoff-1230", date: "2026-12-30", time: "06:30", endTime: "07:30", tz: "TPE", title: "送機 BR198：竹北家 → 桃園 T2", type: "transfer", icon: "car", status: "confirmed", region: "tokyo", location: "新竹縣竹北市光明六路東二段460號（捷寶新世紀）→ 桃園機場第2航站", mapQuery: "Taoyuan International Airport Terminal 2", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["出門前檢查：護照、Visit Japan Web QR、Suica/PASMO、保暖衣物"] },
     { id: "ev-br198", date: "2026-12-30", time: "08:50", endTime: "12:55", tz: "TPE→JST", title: "長榮 BR198 台北 → 東京成田 T1", type: "flight", icon: "plane", status: "confirmed", region: "tokyo", location: "桃園機場 T2 → 成田機場 T1（12:55 JST 抵達）", mapQuery: "Narita International Airport Terminal 1", phone: "+886-2-2501-1999", seatPill: "21H / 21J / 21K", passId: "flight-br198", entryUrl: { label: "🇯🇵 填寫 Visit Japan Web", url: "https://vjw-lp.digital.go.jp/zh-hant/" }, tips: ["😷 上飛機請記得戴（帶）口罩", "【入境提醒】抵達日本前請完成 Visit Japan Web（入境審查＋海關申報 QR）", "【行李與橘標】B/Y 艙基本 6 件＋Tammy SQ*G +1＋Wayne/Linus 長榮銀卡各 +1（23kg／豪經 28kg）＝ 全家共 9 件免費托運，Priority 橘標掛 594PWM", "【報到與登機】桃園 T2 全家合併走 15 號星盟金卡櫃台辦理 594PWM + DL9GSQ（18 號銀卡櫃台備援），Zone 1 登機", "【貴賓室分工】Tammy＋Linus 進 The STAR（04:30–23:30，帶 1 人）；Wayne 進 The CLUB（05:30–10:00 / 16:00–21:30，準時不廣播）", "注意：後續 WILLER 巴士每人限帶 1 件大行李箱"] },
-    { id: "ev-kuroneko-1230", date: "2026-12-30", time: "13:50", endTime: "14:30", tz: "JST", title: "黑貓滑雪宅急便寄送（成田 T1 → 斑尾高原）", type: "transfer", icon: "package", status: "confirmed", region: "tokyo", location: "成田機場第 1 航廈 1F 入境大廳（黑貓寄件櫃檯，安檢前）", mapQuery: "Narita International Airport Terminal 1", sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", website: { label: "📦 黑貓預填託運單", url: "https://sp-send.kuronekoyamato.co.jp/" }, tips: ["【動線導引】① 12:55 BR198 抵 T1 出關領行李後留在 1F 入境大廳（北翼／南翼皆有黑貓櫃檯）；② 認明 1F 安檢前「発送（寄件）」櫃檯（⚠️ 4F 為領取處勿上樓）；③ 寄完保留追蹤單據，同層步行至 1F 3 號巴士站搭 15:40 WK8207 往池袋。", "【寄件建議】出發前先與 Japan Snowsports 確認代收；雪板須裝專用雪具袋／硬殼箱（三邊總和 200cm、30kg 以內，雪鞋雪衣可併袋寄送）；袋內禁放行動電源、鋰電池與噴霧式雪蠟；現場可索取英文託運單或手機預填列印。", "【託運單範本（英文即可）】預填入口：https://sp-send.kuronekoyamato.co.jp/（QR Code 待補掛）｜TO：Japan Snowsports (Attn: Front Desk) / 〒389-2257 / 1101-59 Madarao Kogen, Iiyama-shi, Nagano / Tel: 080-8123-4131（日文：長野県飯山市斑尾高原1101-59）｜FROM：CHEN WEI CHUNG (Wayne) / MIMARU Tokyo Ikebukuro, 2-61-1 Ikebukuro, Toshima-ku, Tokyo (〒171-0014) / Tel: 03-5927-8877（+886-975-537-357）｜送達：2027/01/02 或 2027/01/03 午前中｜品名：Ski Gear, Boots & Wear (No Battery / No Spray)｜記事：Guest: Chen Wayne, Check-in Jan 3 (3 pax)。"] },
+    { id: "ev-kuroneko-1230", date: "2026-12-30", time: "13:50", endTime: "14:30", tz: "JST", title: "黑貓滑雪宅急便寄送（成田 T1 → 斑尾高原）", type: "transfer", icon: "package", status: "confirmed", region: "tokyo", location: "成田機場第 1 航廈 1F 入境大廳（黑貓寄件櫃檯，安檢前）", mapQuery: "Narita International Airport Terminal 1", passId: "kuroneko-1230", sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", website: { label: "📦 黑貓預填託運單", url: "https://sp-send.kuronekoyamato.co.jp/" }, tips: ["【動線導引】① 12:55 BR198 抵 T1 出關領行李後留在 1F 入境大廳（北翼／南翼皆有黑貓櫃檯）；② 認明 1F 安檢前「発送（寄件）」櫃檯（⚠️ 4F 為領取處勿上樓）；③ 寄完保留追蹤單據，同層步行至 1F 3 號巴士站搭 15:40 WK8207 往池袋。", "【寄件建議】出發前先與 Japan Snowsports 確認代收；雪板須裝專用雪具袋／硬殼箱（三邊總和 200cm、30kg 以內，雪鞋雪衣可併袋寄送）；袋內禁放行動電源、鋰電池與噴霧式雪蠟；現場可索取英文託運單或直接出示下方預填 QR Code。", "【託運單範本（英文即可）】預填入口：https://sp-send.kuronekoyamato.co.jp/（✅ 已內嵌離線 QR Code，有效期限：2027年1月23日（土））｜TO：Japan Snowsports (Attn: Front Desk) / 〒389-2257 / 1101-59 Madarao Kogen, Iiyama-shi, Nagano / Tel: 080-8123-4131（日文：長野県飯山市斑尾高原1101-59）｜FROM：CHEN WEI CHUNG (Wayne) / MIMARU Tokyo Ikebukuro, 2-61-1 Ikebukuro, Toshima-ku, Tokyo (〒171-0014) / Tel: 03-5927-8877（+886-975-537-357）｜送達：2027/01/02 或 2027/01/03 午前中｜品名：Ski Gear, Boots & Wear (No Battery / No Spray)｜記事：Guest: Chen Wayne, Check-in Jan 3 (3 pax)。"] },
     { id: "ev-willer", date: "2026-12-30", time: "15:40", endTime: "17:20", tz: "JST", title: "WILLER 巴士 WK8207：成田 T1 → 池袋西口", type: "transfer", icon: "bus", status: "confirmed", region: "tokyo", location: "成田機場第1航廈 1F 3號巴士站 → 池袋車站西出口 (7)", mapQuery: "Narita Airport Terminal 1 Bus Stop 3", passId: "bus-willer", tips: ["車上無洗手間，上車前務必先去廁所", "上車時請將手機螢幕調至最亮，向司機出示乘車 QR Code", "每人限 1 件大行李箱；逾時未搭自動取消並全額退費"] },
     { id: "ev-mimaru", date: "2026-12-30", time: "16:30", endTime: "1/3", tz: "JST", title: "入住：MIMARU 東京池袋", type: "stay", icon: "hotel", status: "confirmed", region: "tokyo", location: "東京都豊島区池袋 2-61-1（西口步行約 600m / 10分鐘）", mapQuery: "MIMARU Tokyo Ikebukuro", phone: "+81-3-5927-8877", passId: "stay-mimaru", tips: ["One-Bedroom Japanese Apartment（3人）· Check-in 15:00 / Out 11:00", "訂位代號 T84DDD460DA5D · 電話 03-5927-8877 · 入住前請核對住客規範 PDF"] },
     { id: "ev-1231-dinner", date: "2026-12-31", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with John's：銀座しゃぶ通", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-9-15 鳥繁ビル B1（Ginza Shabu-tsu）", mapQuery: "Ginza Shabu-tsu 6-9-15 Ginza", phone: "+81-3-3573-1657", website: { label: "🌐 銀座しゃぶ通官網", url: "https://shabutsu.com/" }, sceneImg: "img/scene-shabutsu.jpg", rowImg: "img/banner-shabutsu.jpg", rowStyle: "sign", scenePos: "center 50%", tips: ["跨年夜交通人潮多，建議從池袋搭丸之內線至銀座站提早出發"] },
@@ -183,6 +183,25 @@ window.TRIP_DATA = {
         { label: "📄 Linus 機票 PDF", url: "docs/eva-eticket-linus-DL9GSQ.pdf" },
         { label: "📄 Tammy 機票 PDF", url: "docs/eva-eticket-tammy-594PWM.pdf" },
         { label: "🌐 長榮官網", url: "https://www.evaair.com/zh-tw/index.html" }
+      ]
+    },
+    {
+      id: "kuroneko-1230", step: "03B", date: "2026-12-30", dateLabel: "12/30 (三) 13:50",
+      category: "transport", brand: "kuroneko", brandName: "YAMATO 黑貓宅急便", badge: "寄件 QR 碼",
+      bgImg: "img/scene-kuroneko.png", bgPos: "center 50%",
+      title: "黑貓滑雪宅急便：成田 T1 → 斑尾高原", subtitle: "12/30 (三) 13:50 – 14:30 JST · 有效至 2027/01/23",
+      summary: "1F 入境大廳「発送」櫃檯出示預填 QR Code",
+      qrImage: "./assets/kuroneko-1230-qr.jpg",
+      details: [
+        ["QR Code 有效期限", "2027年1月23日（土）｜已預快取可離線出示"],
+        ["寄件櫃檯", "成田 T1 1F 入境大廳「発送（寄件）」櫃檯（安檢前；⚠️ 4F 為領取處）"],
+        ["收件處 (TO)", "Japan Snowsports (Attn: Front Desk) · 〒389-2257 長野県飯山市斑尾高原 1101-59 · Tel: 080-8123-4131"],
+        ["寄件處 (FROM)", "CHEN WEI CHUNG (Wayne) · MIMARU Tokyo Ikebukuro 〒171-0014 · Tel: 03-5927-8877"],
+        ["品名與送達日", "Ski Gear, Boots & Wear (No Battery / No Spray) · 送達：2027/01/02 或 01/03 午前中"]
+      ],
+      links: [
+        { label: "📄 黑貓 QR Code 截圖", url: "assets/kuroneko-1230-qr.jpg", primary: true, top: true },
+        { label: "📦 黑貓預填網站", url: "https://sp-send.kuronekoyamato.co.jp/" }
       ]
     },
     {

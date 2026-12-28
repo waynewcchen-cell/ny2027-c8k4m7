@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v60`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v61`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v59`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/；本機預覽 `v60` 尚未推送 GitHub） |
+| 旅遊 App 線上版本 | `v61`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -18,8 +18,14 @@
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
 
-### v60 航班四層權益、全家航空會員卡夾與單據提醒核對（2026-12-29・僅本機預覽）
-- **旅遊 App v60（`2027新年假期`／本機 `http://localhost:8081`，未推送 GitHub）**：
+### v61 黑貓宅急便預填 QR Code 離線憑證整合與 Google Calendar 同步（2026-12-29）
+- **旅遊 App v61（`ny2027-c8k4m7`）**：
+  - **QR Code 離線憑證掛載**：將黑貓預填寄件 QR Code 截圖存為 `assets/kuroneko-1230-qr.jpg`（有效期限 `2027年1月23日（土）`），加入 `sw.js` `ASSETS` 預快取（不佔用 `dynamic-media-cache` 25 張上限）。
+  - **卡片互動與票證**：於 `data.js` 新增 `kuroneko-1230` 票證並綁定至 `ev-kuroneko-1230`，行程卡片顯示 `QR 寄件碼` 標籤並支援點擊「全螢幕亮碼」或「📄 黑貓 QR Code 截圖」直接離線開啟檢視。
+  - **Google Calendar（`family`）已同步並去重**：已將 `2026-12-30 13:50–14:30 JST`「黑貓滑雪宅急便寄送（成田 T1 → 斑尾高原）」寫入 `family` 日曆（ID: `n28q4g05sl3ctpml2ehm006q84`，保留收據號碼 `5231324066`、有效期限 `2027/01/23`、託運單範本與 `assets/kuroneko-1230-qr.jpg` 離線檢視說明），並刪除 Personal 日曆上的重複全天事件（ID: `9sk7kauumrtigeu1c9ggsqr0cc`）。
+
+### v60 航班四層權益、全家航空會員卡夾與單據提醒核對（2026-12-29）
+- **旅遊 App v60（`ny2027-c8k4m7`）**：
   - **航班四層權益補齊（`12/30 BR198`、`01/08 BR195`、`01/10 BR215`）**：補齊 PNR／票號／卡號（`594PWM` Tammy `695 2466751926` `SQ*G`、`DL9GSQ` Wayne `695 2466533483` / Linus `695 2466533484` 長榮銀卡）、行李上限 **全家共 9 件免費托運**（`Priority` 橘標掛 `594PWM`）、桃園 T2 15 號星盟金卡櫃台合併辦理（18 號備援、`Zone 1`）／成田 T1 南翼星盟金卡櫃台＋`Gold Track`、貴賓室分工（`The STAR` / `The CLUB`、`United Club` / `ANA Lounge`）與完整長榮銀卡權益摘要（額外 +1 件免費托運、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程；桃園 T2 本人免費進 `The CLUB` 不可攜伴、外站成田 T1 無銀卡貴賓室）。
   - **新增「全家航空會員卡夾」（唯讀、一鍵複製卡號）**：新增 Tammy、Wayne、Linus 航空會員卡號至 `data.js` (`meta.airlineWallet`)，於主頁篩選列新增 `💳 航空卡夾` 彈窗及「只看票證與住宿」上方內嵌卡夾（嚴禁放入任何護照號碼或密碼）。
   - **新幹線與單據提醒核對**：補齊 JR-EAST Eki-net `411598833` 與「⚠️ IC 卡尚未綁定（Unregistered），上車前務必綁定 3 張交通 IC 卡」警示；保留 WILLER `45188422`（`15:40` 發車、QR 確認單）、MIMARU `T84DDD460DA5D`（池袋 2-61-1、`03-5927-8877`、住客規範 PDF 提醒）、發票 `#01936` / `#02113` 並補註 Square `#02126`（`2026/12/30` 期限與付款連結核對）。
