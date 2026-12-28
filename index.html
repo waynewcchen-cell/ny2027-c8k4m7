@@ -683,6 +683,43 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
   .sky-btn{padding:0 9px;font-size:11.5px;height:33px}
   .wx-switch{padding:4px 8px;font-size:11px}
 }
+/* ====== Family Airline Card Wallet (Read-Only, One-Click Copy) ====== */
+.ffp-card{padding:12px 14px;margin-bottom:10px}
+.ffp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ffp-title{font-weight:900;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.ffp-bag-note{font-size:12px;color:var(--ink-2);background:rgba(14,165,233,.09);border:1px solid rgba(14,165,233,.22);border-radius:10px;padding:7px 10px;margin:6px 0 9px;line-height:1.45}
+.ffp-safe-note{font-size:11px;color:var(--muted);margin-top:7px}
+.ffp-members{display:grid;gap:8px}
+@media(min-width:900px){.ffp-members{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ffp-member{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:rgba(255,255,255,.55)}
+.ffp-m-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.ffp-m-name{font-weight:900;font-size:13.5px}
+.ffp-m-badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(2,132,199,.14);color:#0369a1;white-space:nowrap}
+.ffp-m-badge.gold{background:rgba(245,158,11,.18);color:#b45309}
+.ffp-grid{display:grid;gap:5px}
+.ffp-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink);border-radius:9px;padding:6px 9px;font-size:12px;cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease}
+.ffp-chip:hover{border-color:#38bdf8;background:#fff}
+.ffp-chip:active{transform:scale(.98)}
+.ffp-air{font-weight:700;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.ffp-num{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;font-size:12px;color:var(--ink);display:flex;align-items:center;gap:4px}
+.ffp-note{font-size:10px;font-weight:800;color:#0284c7;background:rgba(14,165,233,.12);padding:1px 5px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.ffp-note.gold{color:#b45309;background:rgba(245,158,11,.18)}
+.ffp-num{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;font-size:12px;color:var(--ink);display:flex;align-items:center;gap:4px;white-space:nowrap}
+html[data-sky="night"] .ffp-card{background:rgba(16,30,58,.9);border-color:rgba(168,204,255,.28);color:#f1f5f9}
+html[data-sky="night"] .ffp-title,html[data-sky="night"] .ffp-m-name{color:#f8fafc}
+html[data-sky="night"] .ffp-safe-note{color:#b8cae8}
+html[data-sky="night"] .ffp-card .mpill.blue{background:rgba(56,189,248,.22);border:1px solid rgba(125,211,252,.36);color:#e0f2fe}
+html[data-sky="night"] .ffp-card .mpill.green{background:rgba(34,197,94,.22);border:1px solid rgba(134,239,172,.36);color:#dcfce7}
+html[data-sky="night"] .ffp-bag-note{background:rgba(56,189,248,.14);border-color:rgba(125,211,252,.3);color:#e2eeff}
+html[data-sky="night"] .ffp-member{background:rgba(10,22,46,.72);border-color:rgba(168,204,255,.24)}
+html[data-sky="night"] .ffp-m-badge{background:rgba(56,189,248,.22);color:#7dd3fc}
+html[data-sky="night"] .ffp-m-badge.gold{background:rgba(251,191,36,.24);color:#fde68a}
+html[data-sky="night"] .ffp-chip{background:rgba(20,38,72,.86);border-color:rgba(168,204,255,.24);color:#f1f5f9}
+html[data-sky="night"] .ffp-chip:hover{background:rgba(30,56,102,.96);border-color:#7dd3fc}
+html[data-sky="night"] .ffp-air{color:#cbd5e1}
+html[data-sky="night"] .ffp-num{color:#f8fafc}
+html[data-sky="night"] .ffp-note{color:#7dd3fc;background:rgba(56,189,248,.2)}
+html[data-sky="night"] .ffp-note.gold{color:#fde68a;background:rgba(251,191,36,.24)}
 </style>
 </head>
 <body>
@@ -757,7 +794,7 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
 </header>
 
 <main class="wrap" id="appMain"></main>
-<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v59 · 2026-12-27 12:48</footer><!--APP_VERSION_END-->
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v60 · 2026-12-29 00:50</footer><!--APP_VERSION_END-->
 
 <button class="fab-add-ev" id="fabAddEv" type="button" onclick="window.__openAddEvent()" aria-label="新增事件"><span>＋</span><span>新增事件</span></button>
 
@@ -3357,10 +3394,10 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
     "2026-12-23": ["Tammy 高鐵車票／T-EX App（13:30–14:30 電話會議）"],
     "2026-12-24": ["現金 NT$13,000（Wayne 河堤小樹牙醫）"],
     "2026-12-28": ["禮物（LEGO · 找董董 Walter）"],
-    "2026-12-30": ["護照（3人）、😷 機上口罩、保暖衣物", "Visit Japan Web QR、WILLER 巴士 QR、Suica／PASMO"],
-    "2027-01-03": ["已綁定新幹線電子票之 3 張 Suica／PASMO 西瓜卡", "滑雪裝備、雪鏡手套與保暖衣物"],
-    "2027-01-08": ["已綁定新幹線電子票之 3 張 Suica／PASMO 西瓜卡", "護照（3人）、😷 機上口罩"],
-    "2027-01-10": ["護照（3人）、😷 機上口罩", "SG Arrival Card 電子入境卡（出發前 3 天內填妥）"]
+    "2026-12-30": ["護照（3人）、😷 機上口罩、保暖衣物", "托運上限：全家共 9 件免費托運（Priority 橘標掛 594PWM）", "Visit Japan Web QR、WILLER 巴士 QR、Suica／PASMO"],
+    "2027-01-03": ["⚠️ 新幹線 E06409 IC 卡尚未綁定，上車前務必綁定 3 張 Suica／PASMO", "滑雪裝備、雪鏡手套與保暖衣物"],
+    "2027-01-08": ["⚠️ 新幹線 E66043 IC 卡尚未綁定，上車前務必綁定 3 張 Suica／PASMO", "托運上限：全家共 9 件免費托運（Priority 橘標掛 594PWM）、護照（3人）、😷 機上口罩"],
+    "2027-01-10": ["護照（3人）、😷 機上口罩、托運上限：全家共 9 件免費托運（Priority 橘標掛 594PWM）", "SG Arrival Card 電子入境卡（出發前 3 天內填妥）"]
   };
   function addDaysStr(iso, n) {
     const d = new Date(iso + "T12:00:00");
@@ -3652,6 +3689,9 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
     const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
     let leftHtml = "";
+    if (state.passesOnly) {
+      leftHtml += buildAirlineWalletHtml(true);
+    }
     const trashCount = getRecoverableCount();
     if (trashCount > 0) {
       leftHtml += `<div class="trash-bar" onclick="window.__openTrashBin()"><span>♻️ 回收桶有 ${trashCount} 筆已刪除／隱藏的行程事件（自動保留）</span><span>檢視與還原 ▸</span></div>`;
@@ -3713,7 +3753,7 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
               </div>
               <div class="c-pills">
                 ${ev.seatPill ? `<span class="mpill blue tnum">💺 ${ev.seatPill}</span>` : ""}
-                ${ev.type === "flight" ? `<span class="mpill green">🧳 銀卡3件 / 2件</span>` : ""}
+                ${ev.type === "flight" ? `<span class="mpill green">🧳 全家9件托運</span>` : ""}
                 ${ev.entryUrl ? `<span class="mpill amber">🛂 需填入境卡</span>` : ""}
                 ${ev.passId === "bus-willer" ? `<span class="mpill ice">QR 乘車碼</span>` : ""}
                 ${ev.passId && ev.passId.startsWith("shinkansen") ? `<span class="mpill amber">需綁IC卡</span>` : ""}
@@ -3833,13 +3873,48 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
     });
   }
 
+  /* Family Frequent Flyer Wallet (Read-Only, One-Click Copy, Zero Passwords/Passports) */
+  function buildAirlineWalletHtml(compact = false) {
+    const wallet = (D.meta && D.meta.airlineWallet) || [];
+    const bagText = (D.meta && D.meta.baggageSummary) || "全家共 9 件免費托運（23kg／豪經 28kg）· Priority 橘標掛 594PWM";
+    const pnrChips = (D.meta.travelers || []).map((t) =>
+      `<button class="mpill blue" type="button" onclick="window.__copy('${t.ref}')" style="cursor:pointer;border:0"><b>${escHtml(t.name)}</b> · ${escHtml(t.ref)} · ${escHtml(t.bags)}</button>`
+    ).join("");
+    const memberHtml = wallet.map((m) => {
+      const isGold = /SQ\*G|金卡/i.test(m.badge || "");
+      const chips = (m.cards || []).map((c) => {
+        const noteCls = /SQ\*G/i.test(c.note || "") ? "ffp-note gold" : "ffp-note";
+        return `<button class="ffp-chip" type="button" onclick="window.__copy('${escHtml(c.number)}')" title="點擊複製 ${escHtml(m.name)} ${escHtml(c.airline)} 卡號">
+          <span class="ffp-air">${escHtml(c.airline)}</span>
+          <span class="ffp-num">${c.note ? `<span class="${noteCls}">${escHtml(c.note)}</span>` : ""}<span>${escHtml(c.number)}</span></span>
+        </button>`;
+      }).join("");
+      return `<div class="ffp-member">
+        <div class="ffp-m-hd"><span class="ffp-m-name">${escHtml(m.name)}</span><span class="ffp-m-badge ${isGold ? "gold" : ""}">${escHtml(m.badge || "")}</span></div>
+        <div class="ffp-grid">${chips}</div>
+      </div>`;
+    }).join("");
+    return `<div class="${compact ? "card ffp-card" : "ffp-card"}" style="${compact ? "" : "padding:2px 0;margin-bottom:0"}">
+      <div class="ffp-head">
+        <div class="ffp-title">💳 全家航空會員卡夾（唯讀 · 點卡號一鍵複製）</div>
+        <span class="mpill green">🧳 上限 9 件托運</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${pnrChips}</div>
+      <div class="ffp-bag-note">🧳 <b>行李與橘標：</b>${escHtml(bagText)}<br>💳 <b>長榮銀卡權益（Wayne BR 3320520361／Linus BR 3330261712）：</b>搭乘長榮營運航班享額外 +1 件免費托運（全家共 9 件）、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程。<br>🛋️ <b>貴賓室與報到：</b>桃園 T2 本人可免費進長榮 The CLUB（不可攜伴）；外站成田 T1 無銀卡貴賓室。與 Tammy（SQ*G / 594PWM）合併走星盟金卡櫃台辦理，Priority 橘標掛 594PWM。</div>
+      <div class="ffp-members">${memberHtml}</div>
+      <div class="ffp-safe-note">🔒 唯讀查詢 · 僅供會員卡號與 PNR 複製，不含任何護照號碼或密碼。</div>
+    </div>`;
+  }
+  window.__openAirlineWallet = () => {
+    $("#vTitle").textContent = "💳 全家航空會員卡夾（唯讀）";
+    $("#vBody").innerHTML = buildAirlineWalletHtml(false);
+    $("#viewer").classList.add("open");
+  };
+
   /* 2. Chronological Apple-Wallet Branded Passes */
   function renderPasses() {
     const items = D.passes.filter((p) => state.passCat === "all" || p.category === state.passCat);
-    let html = `<div class="card" style="margin-top:10px;padding:11px 14px">
-      <div style="font-weight:800;font-size:13.5px;margin-bottom:5px">👨‍👩‍👦 旅客與長榮託運行李（點代號複製）</div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px">${D.meta.travelers.map((t) => `<span class="mpill blue" onclick="window.__copy('${t.ref}')" style="cursor:pointer"><b>${t.name}</b> · ${t.ref} · ${t.bags}</span>`).join("")}</div>
-    </div><div class="pass-timeline">`;
+    let html = `<div style="margin-top:10px">${buildAirlineWalletHtml(true)}</div><div class="pass-timeline">`;
 
     items.forEach((p) => {
       const cid = "p_" + p.id;
@@ -4067,6 +4142,7 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
         + `<span class="chip-sep"></span>`
         + regs.map(([k, l]) => `<button class="chip" data-reg="${k}" aria-pressed="${state.region === k && !state.passesOnly}">${l}</button>`).join("")
         + `<span class="chip-sep"></span><button class="chip spot" id="passOnlyBtn" aria-pressed="${state.passesOnly}">🎫 只看票證與住宿</button>`
+        + `<button class="chip spot" id="walletBtn" type="button">💳 航空卡夾</button>`
         + `<button class="chip trash-chip ${trashCnt ? "has-items" : ""}" id="trashEntryBtn" type="button">♻️ 已刪除${trashCnt ? ` (${trashCnt})` : ""}</button>`;
       $$("[data-reg]", chips).forEach((b) => b.onclick = () => {
         state.region = b.dataset.reg;
@@ -4081,6 +4157,7 @@ select.f-in{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg x
         render();
       });
       $("#passOnlyBtn").onclick = () => { state.passesOnly = !state.passesOnly; render(); };
+      $("#walletBtn").onclick = () => window.__openAirlineWallet();
       $("#addEvBtn").onclick = () => window.__openAddEvent(state.region === "tokyo" ? { date: "2026-12-31" } : state.region === "madarao" ? { date: "2027-01-04", type: "ski" } : {});
       $("#trashEntryBtn").onclick = () => window.__openTrashBin();
     } else if (state.tab === "explore") {
