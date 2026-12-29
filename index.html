@@ -794,7 +794,7 @@ html[data-sky="night"] .ffp-note.gold{color:#fde68a;background:rgba(251,191,36,.
 </header>
 
 <main class="wrap" id="appMain"></main>
-<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v61 · 2026-12-29 02:02</footer><!--APP_VERSION_END-->
+<!--APP_VERSION_START--><footer class="app-ver" id="appVer">v62 · 2026-12-29 10:05</footer><!--APP_VERSION_END-->
 
 <button class="fab-add-ev" id="fabAddEv" type="button" onclick="window.__openAddEvent()" aria-label="新增事件"><span>＋</span><span>新增事件</span></button>
 
@@ -3877,7 +3877,7 @@ html[data-sky="night"] .ffp-note.gold{color:#fde68a;background:rgba(251,191,36,.
   /* Family Frequent Flyer Wallet (Read-Only, One-Click Copy, Zero Passwords/Passports) */
   function buildAirlineWalletHtml(compact = false) {
     const wallet = (D.meta && D.meta.airlineWallet) || [];
-    const bagText = (D.meta && D.meta.baggageSummary) || "全家共 9 件免費托運（23kg／豪經 28kg）· Priority 橘標掛 594PWM";
+    const bagText = (D.meta && D.meta.baggageSummary) || "全家理論共 9 件免費托運（B/Y 基本 6 件 ＋ SQ*G 1 件 ＋ 長榮銀卡 2 件；單件 23kg）· Priority 橘標掛 594PWM";
     const pnrChips = (D.meta.travelers || []).map((t) =>
       `<button class="mpill blue" type="button" onclick="window.__copy('${t.ref}')" style="cursor:pointer;border:0"><b>${escHtml(t.name)}</b> · ${escHtml(t.ref)} · ${escHtml(t.bags)}</button>`
     ).join("");

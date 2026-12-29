@@ -8,7 +8,7 @@ window.TRIP_DATA = {
       { id: "wayne", name: "Wayne", fullName: "CHEN WEI CHUNG", ref: "DL9GSQ", ticket: "695 2466533483", tier: "長榮銀卡", ffp: "BR 3320520361", bags: "3件（2+1 銀卡）" },
       { id: "linus", name: "Linus", fullName: "CHEN HSIN", ref: "DL9GSQ", ticket: "695 2466533484", tier: "長榮銀卡", ffp: "BR 3330261712", bags: "3件（2+1 銀卡）" }
     ],
-    baggageSummary: "全家共 9 件免費托運（B/Y 艙基本 6 件 ＋ SQ*G 1 件 ＋ 長榮銀卡 2 件；23kg／豪經 28kg）· Priority 橘標掛 594PWM",
+    baggageSummary: "全家理論共 9 件免費托運（B/Y 經濟艙基本各 2 件＝6 件 ＋ Tammy SQ*G +1 ＋ Wayne/Linus 長榮銀卡各 +1；單件上限 23kg）· Priority 橘標掛 594PWM（跨 PNR 併辦與 SQ*G 資格請報到時出示卡號核驗）",
     airlineWallet: [
       {
         id: "tammy",
@@ -74,7 +74,7 @@ window.TRIP_DATA = {
   ],
 
   timeline: [
-    { id: "ev-br226", date: "2026-12-19", time: "13:15", endTime: "17:50", tz: "SIN→TPE", title: "長榮 BR226 新加坡 → 台北", type: "flight", icon: "plane", status: "confirmed", region: "tw", location: "新加坡樟宜機場 T3 → 桃園機場 T2", mapQuery: "Taoyuan International Airport Terminal 2", phone: "+65-3138-9732", seatPill: "67H / 67J / 67K", passId: "flight-br226", tips: ["😷 上飛機請記得戴（帶）口罩", "Wayne & Linus（DL9GSQ）銀卡享每人 3 件託運；Tammy（594PWM）2 件"] },
+    { id: "ev-br226", date: "2026-12-19", time: "13:15", endTime: "17:50", tz: "SIN→TPE", title: "長榮 BR226 新加坡 → 台北", type: "flight", icon: "plane", status: "confirmed", region: "tw", location: "新加坡樟宜機場 T3 → 桃園機場 T2", mapQuery: "Taoyuan International Airport Terminal 2", phone: "+65-3138-9732", seatPill: "67J / 46J / 46K", passId: "flight-br226", tips: ["😷 上飛機請記得戴口罩", "【跨 PNR 座位提醒】Tammy（594PWM · Y 艙）67J｜Wayne（DL9GSQ · B 艙）46J｜Linus（DL9GSQ · B 艙）46K（兩筆 PNR 座位未相鄰，報到時可詢問調整）", "【行李計算】B/Y 基本 6 件（各 2 件）＋ Tammy SQ*G +1（報到須出示卡號 8845818357）＋ Wayne/Linus 長榮銀卡各 +1 ＝ 理論共 9 件免費托運（單件 23kg）；PDF 票面僅列基本 2PC", "【貴賓室待確認】樟宜 T3 跨 PNR 攜伴及長榮銀卡資格建議出發前向櫃台核驗"] },
     { id: "ev-pickup-1219", date: "2026-12-19", time: "17:50", endTime: "19:00", tz: "TPE", title: "接機 BR226 → 竹北家", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "桃園機場 T2 → 新竹縣竹北市光明六路東二段460號（捷寶新世紀）", mapQuery: "新竹縣竹北市光明六路東二段460號", phone: "0953-100134", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["司機：劉騰驤（0953-100134）", "車號：RFT-1981（黑色賓士 VITO）", "抵達 T2 領完行李後與接機司機聯繫"] },
     { id: "ev-kh-goose", date: "2026-12-21", time: "12:00", endTime: "13:30", tz: "TPE", title: "嘉義民雄鵝肉亭", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "嘉義縣民雄鄉和平路33號", mapQuery: "嘉義民雄鵝肉亭", phone: "+886-5-206-1602", sceneImg: "img/scene-goose.jpg", rowImg: "img/banner-goose.jpg", rowStyle: "sign", sceneFit: "wide", scenePos: "center 50%" },
     { id: "ev-kh-mutton", date: "2026-12-21", time: "17:00", endTime: "18:30", tz: "TPE", title: "岡山德昌羊肉", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "高雄市岡山區柳橋西路70號", mapQuery: "岡山德昌羊肉", phone: "07-625-7070", website: { label: "🌐 德昌羊肉官網", url: "https://dechangmutton.wixsite.com/dechang" }, sceneImg: "img/scene-mutton.jpg", rowImg: "img/banner-mutton.jpg", rowStyle: "sign", sceneFit: "wide", scenePos: "center 50%", tips: ["如需點烤羊排建議提前備註預留"] },
@@ -88,27 +88,27 @@ window.TRIP_DATA = {
     { id: "ev-1224-errand", date: "2026-12-24", time: "", tz: "TPE", title: "日本駕照、機車報廢", type: "option", icon: "license", status: "optional", region: "tw", location: "新竹監理所", mapQuery: "新竹區監理所", tips: ["依當日空檔前往新竹監理所辦理"], sceneImg: "img/auto/ev-1224-errand.jpg" },
     { id: "ev-1224-dentist", date: "2026-12-24", time: "14:30", endTime: "15:30", tz: "TPE", title: "Wayne 看牙醫", type: "medical", icon: "tooth", status: "confirmed", region: "tw", location: "河堤小樹牙醫診所（新竹縣竹北市嘉豐六路二段172號1、2樓）", mapQuery: "河堤小樹牙醫診所 竹北", phone: "03-668-2977", website: { label: "🌐 河堤小樹官網", url: "https://www.littletreeclinic.com.tw/" }, sceneImg: "img/scene-dentist.png", sceneFit: "contain", tips: ["必帶：現金 NT$13,000"] },
     { id: "ev-1224-dinner", date: "2026-12-24", time: "18:00", endTime: "21:00", tz: "TPE", title: "晚上聚會：Dinner w/ 相撲、王麗堯", type: "dining", icon: "dining", status: "confirmed", region: "tw", location: "新竹", sceneImg: "img/scene-home-cello.jpg", scenePos: "center 55%" },
-    { id: "ev-1225-guest", date: "2026-12-25", time: "全天", tz: "TPE", title: "慧娣阿姨來訪新竹", type: "family", icon: "visit", status: "confirmed", region: "tw", location: "竹北家／竹東／北埔", sceneImg: "img/scene-thsr.jpg", rowImg: "img/banner-thsr.jpg", scenePos: "center 62%" },
+    { id: "ev-1225-guest", date: "2026-12-25", time: "全天", tz: "TPE", title: "慧娣阿姨來訪新竹", type: "family", icon: "visit", status: "confirmed", region: "tw", location: "竹北家／竹東／北埔" },
     { id: "ev-1227-family", date: "2026-12-27", time: "全天", tz: "TPE", title: "大溫馨家族聚會", type: "family", icon: "family", status: "confirmed", region: "tw", location: "北埔／南埔", sceneImg: "img/scene-bungalow.jpg", rowImg: "img/banner-bungalow.jpg", rowStyle: "bungalow", sceneRatio: "2.11/1", scenePos: "center 48%" },
     { id: "ev-1228-walter", date: "2026-12-28", time: "", tz: "TPE", title: "Wayne：找董董 Walter", type: "option", icon: "visit", status: "optional", region: "tw", location: "兆豐銀行（10424台灣臺北市中山區中原里吉林路100號）", mapQuery: "兆豐銀行 台北市中山區吉林路100號", sceneImg: "img/scene-megabank.png", sceneFit: "contain", tips: ["必帶：禮物（LEGO）"] },
     { id: "ev-1228-clinic", date: "2026-12-28", time: "14:00", endTime: "15:00", tz: "TPE", title: "寶吉成長科門診", type: "medical", icon: "hospital", status: "optional", region: "tw", location: "陪你長大小兒科診所（竹北光明六路東二段341號）", mapQuery: "陪你長大小兒科診所 竹北", phone: "03-658-9764", sceneImg: "img/scene-pediatric.png", sceneFit: "contain" },
     { id: "ev-dropoff-1230", date: "2026-12-30", time: "06:30", endTime: "07:30", tz: "TPE", title: "送機 BR198：竹北家 → 桃園 T2", type: "transfer", icon: "car", status: "confirmed", region: "tokyo", location: "新竹縣竹北市光明六路東二段460號（捷寶新世紀）→ 桃園機場第2航站", mapQuery: "Taoyuan International Airport Terminal 2", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["出門前檢查：護照、Visit Japan Web QR、Suica/PASMO、保暖衣物"] },
-    { id: "ev-br198", date: "2026-12-30", time: "08:50", endTime: "12:55", tz: "TPE→JST", title: "長榮 BR198 台北 → 東京成田 T1", type: "flight", icon: "plane", status: "confirmed", region: "tokyo", location: "桃園機場 T2 → 成田機場 T1（12:55 JST 抵達）", mapQuery: "Narita International Airport Terminal 1", phone: "+886-2-2501-1999", seatPill: "21H / 21J / 21K", passId: "flight-br198", entryUrl: { label: "🇯🇵 填寫 Visit Japan Web", url: "https://vjw-lp.digital.go.jp/zh-hant/" }, tips: ["😷 上飛機請記得戴（帶）口罩", "【入境提醒】抵達日本前請完成 Visit Japan Web（入境審查＋海關申報 QR）", "【行李與橘標】B/Y 艙基本 6 件＋Tammy SQ*G +1＋Wayne/Linus 長榮銀卡各 +1（23kg／豪經 28kg）＝ 全家共 9 件免費托運，Priority 橘標掛 594PWM", "【報到與登機】桃園 T2 全家合併走 15 號星盟金卡櫃台辦理 594PWM + DL9GSQ（18 號銀卡櫃台備援），Zone 1 登機", "【貴賓室分工】Tammy＋Linus 進 The STAR（04:30–23:30，帶 1 人）；Wayne 進 The CLUB（05:30–10:00 / 16:00–21:30，準時不廣播）", "注意：後續 WILLER 巴士每人限帶 1 件大行李箱"] },
-    { id: "ev-kuroneko-1230", date: "2026-12-30", time: "13:50", endTime: "14:30", tz: "JST", title: "黑貓滑雪宅急便寄送（成田 T1 → 斑尾高原）", type: "transfer", icon: "package", status: "confirmed", region: "tokyo", location: "成田機場第 1 航廈 1F 入境大廳（黑貓寄件櫃檯，安檢前）", mapQuery: "Narita International Airport Terminal 1", passId: "kuroneko-1230", sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", website: { label: "📦 黑貓預填託運單", url: "https://sp-send.kuronekoyamato.co.jp/" }, tips: ["【動線導引】① 12:55 BR198 抵 T1 出關領行李後留在 1F 入境大廳（北翼／南翼皆有黑貓櫃檯）；② 認明 1F 安檢前「発送（寄件）」櫃檯（⚠️ 4F 為領取處勿上樓）；③ 寄完保留追蹤單據，同層步行至 1F 3 號巴士站搭 15:40 WK8207 往池袋。", "【寄件建議】出發前先與 Japan Snowsports 確認代收；雪板須裝專用雪具袋／硬殼箱（三邊總和 200cm、30kg 以內，雪鞋雪衣可併袋寄送）；袋內禁放行動電源、鋰電池與噴霧式雪蠟；現場可索取英文託運單或直接出示下方預填 QR Code。", "【託運單範本（英文即可）】預填入口：https://sp-send.kuronekoyamato.co.jp/（✅ 已內嵌離線 QR Code，有效期限：2027年1月23日（土））｜TO：Japan Snowsports (Attn: Front Desk) / 〒389-2257 / 1101-59 Madarao Kogen, Iiyama-shi, Nagano / Tel: 080-8123-4131（日文：長野県飯山市斑尾高原1101-59）｜FROM：CHEN WEI CHUNG (Wayne) / MIMARU Tokyo Ikebukuro, 2-61-1 Ikebukuro, Toshima-ku, Tokyo (〒171-0014) / Tel: 03-5927-8877（+886-975-537-357）｜送達：2027/01/02 或 2027/01/03 午前中｜品名：Ski Gear, Boots & Wear (No Battery / No Spray)｜記事：Guest: Chen Wayne, Check-in Jan 3 (3 pax)。"] },
-    { id: "ev-willer", date: "2026-12-30", time: "15:40", endTime: "17:20", tz: "JST", title: "WILLER 巴士 WK8207：成田 T1 → 池袋西口", type: "transfer", icon: "bus", status: "confirmed", region: "tokyo", location: "成田機場第1航廈 1F 3號巴士站 → 池袋車站西出口 (7)", mapQuery: "Narita Airport Terminal 1 Bus Stop 3", passId: "bus-willer", tips: ["車上無洗手間，上車前務必先去廁所", "上車時請將手機螢幕調至最亮，向司機出示乘車 QR Code", "每人限 1 件大行李箱；逾時未搭自動取消並全額退費"] },
-    { id: "ev-mimaru", date: "2026-12-30", time: "16:30", endTime: "1/3", tz: "JST", title: "入住：MIMARU 東京池袋", type: "stay", icon: "hotel", status: "confirmed", region: "tokyo", location: "東京都豊島区池袋 2-61-1（西口步行約 600m / 10分鐘）", mapQuery: "MIMARU Tokyo Ikebukuro", phone: "+81-3-5927-8877", passId: "stay-mimaru", tips: ["One-Bedroom Japanese Apartment（3人）· Check-in 15:00 / Out 11:00", "訂位代號 T84DDD460DA5D · 電話 03-5927-8877 · 入住前請核對住客規範 PDF"] },
+    { id: "ev-br198", date: "2026-12-30", time: "08:50", endTime: "12:55", tz: "TPE→JST", title: "長榮 BR198 台北 → 東京成田 T1", type: "flight", icon: "plane", status: "confirmed", region: "tokyo", location: "桃園機場 T2 → 成田機場 T1（12:55 JST 抵達）", mapQuery: "Narita International Airport Terminal 1", phone: "+886-2-2501-1999", seatPill: "21J（另2位待確認）", passId: "flight-br198", entryUrl: { label: "🇯🇵 填寫 Visit Japan Web", url: "https://vjw-lp.digital.go.jp/zh-hant/" }, tips: ["😷 上飛機請記得戴口罩", "【入境提醒】抵達日本前請完成 Visit Japan Web（入境審查＋海關申報 QR）", "【跨 PNR 座位提醒】2026/11/07 e-ticket PDF 僅列 Tammy（594PWM · Y 艙）21J；Wayne / Linus（DL9GSQ · B 艙）PDF 未列座位（舊筆記為 21H/21K），請於報到或 App 再確認", "【行李與橘標】B/Y 基本 6 件（各 2 件）＋ Tammy SQ*G +1 ＋ Wayne/Linus 長榮銀卡各 +1 ＝ 理論共 9 件免費托運（單件 23kg），Priority 橘標掛 594PWM", "【報到與登機】桃園 T2 15 號星盟金卡櫃台（18 號銀卡櫃台備援），跨 PNR 併辦與 Zone 1 依現場核驗", "【貴賓室參考】Tammy SQ*G 依星盟規則可攜 1 名同航班同行者進 The STAR（04:30–23:30）；Wayne/Linus 長榮銀卡本人可進 The CLUB（05:30–10:00 / 16:00–21:30，不可攜伴）；實際攜伴規定請以現場為準", "注意：後續 WILLER 巴士每人限帶 1 件大行李箱"] },
+    { id: "ev-kuroneko-1230", date: "2026-12-30", time: "13:50", endTime: "14:30", tz: "JST", title: "黑貓滑雪宅急便寄送（成田 T1 → 斑尾高原）", type: "transfer", icon: "package", status: "confirmed", region: "tokyo", location: "成田機場第 1 航廈 1F 入境大廳（黑貓寄件櫃檯，安檢前）", mapQuery: "Narita International Airport Terminal 1", passId: "kuroneko-1230", sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", website: { label: "📦 黑貓預填託運單", url: "https://sp-send.kuronekoyamato.co.jp/" }, tips: ["【收據號碼】5231324066｜離線預填 QR 有效期限：2027年1月23日（土）", "【動線導引】① 12:55 BR198 抵 T1 出關領行李後留在 1F 入境大廳（北翼／南翼皆有黑貓櫃檯）；② 認明 1F 安檢前「発送（寄件）」櫃檯（⚠️ 4F 為領取處勿上樓）；③ 寄完保留追蹤單據，同層步行至 1F 3 號巴士站搭 15:40 WK8207 往池袋。", "【寄件建議】出發前先與 Japan Snowsports 確認代收；雪板須裝專用雪具袋／硬殼箱（三邊總和 200cm、30kg 以內，雪鞋雪衣可併袋寄送）；袋內禁放行動電源、鋰電池與噴霧式雪蠟；現場可索取英文託運單或直接出示下方預填 QR Code。", "【託運單範本（地址待再確認）】⚠️ 收據 PDF 列「〒949-2223 新潟県妙高市樽本 1101-59」，寄件範本列「〒389-2257 長野県飯山市斑尾高原 1101-59」，請寄件前與 Japan Snowsports 確認宅配郵遞區號｜TO：Japan Snowsports (Attn: Front Desk) / 〒389-2257 / 1101-59 Madarao Kogen, Iiyama-shi, Nagano / Tel: 080-8123-4131｜FROM：CHEN WEI CHUNG (Wayne) / MIMARU Tokyo Ikebukuro, 2-61-1 Ikebukuro, Toshima-ku, Tokyo (〒171-0014) / Tel: 03-5927-8877（+886-975-537-357）｜送達：2027/01/02 或 2027/01/03 午前中｜品名：Ski Gear, Boots & Wear (No Battery / No Spray)｜記事：Guest: Chen Wayne, Check-in Jan 3 (3 pax)。"] },
+    { id: "ev-willer", date: "2026-12-30", time: "15:40", endTime: "17:20", tz: "JST", title: "WILLER 巴士 WK8207：成田 T1 → 池袋西口", type: "transfer", icon: "bus", status: "confirmed", region: "tokyo", location: "成田機場第1航廈 1F 3號巴士站 → 池袋車站西出口 (7)", mapQuery: "Narita Airport Terminal 1 Bus Stop 3", passId: "bus-willer", tips: ["車上無洗手間，上車前務必先去廁所", "上車時請將手機螢幕調至最亮，向司機出示乘車 QR Code", "每人限 1 件大行李箱；逾時未搭自動取消並全額退費（僅限 WILLER 官網預約）", "⚠️ 確認書記載「大人：男性 3 人」，出發前請確認是否需於 My Page 更正乘客性別"] },
+    { id: "ev-mimaru", date: "2026-12-30", time: "17:30", endTime: "1/3", tz: "JST", title: "入住：MIMARU 東京池袋", type: "stay", icon: "hotel", status: "confirmed", region: "tokyo", location: "東京都豊島区池袋 2-61-1（西口步行約 600m / 10分鐘）", mapQuery: "MIMARU Tokyo Ikebukuro", phone: "+81-3-5927-8877", passId: "stay-mimaru", tips: ["One-Bedroom Japanese Apartment（3人）· 飯店 Check-in 15:00 起（依 WK8207 17:20 抵池袋預估 17:30 抵達）/ Out 11:00", "訂位代號 T84DDD460DA5D · 電話 03-5927-8877 · 入住前請核對住客規範 PDF"] },
     { id: "ev-1231-dinner", date: "2026-12-31", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with John's：銀座しゃぶ通", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-9-15 鳥繁ビル B1（Ginza Shabu-tsu）", mapQuery: "Ginza Shabu-tsu 6-9-15 Ginza", phone: "+81-3-3573-1657", website: { label: "🌐 銀座しゃぶ通官網", url: "https://shabutsu.com/" }, sceneImg: "img/scene-shabutsu.jpg", rowImg: "img/banner-shabutsu.jpg", rowStyle: "sign", scenePos: "center 50%", tips: ["跨年夜交通人潮多，建議從池袋搭丸之內線至銀座站提早出發"] },
     { id: "ev-0101-dinner", date: "2027-01-01", time: "18:30", endTime: "20:30", tz: "JST", title: "Dinner with Madarao group：大衆すき焼き 北斗", type: "dining", icon: "dining", status: "confirmed", region: "tokyo", location: "東京都中央区銀座 6-2 2F（銀座コリドー店）", mapQuery: "Taishu Sukiyaki Hokuto Ginza Korido", phone: "+81-3-6274-6220", website: { label: "🌐 北斗品牌官網", url: "https://alwayssaisei.co.jp/" }, sceneImg: "img/scene-hokuto.jpg?v=19", rowImg: "img/banner-hokuto.jpg?v=19", rowStyle: "sign", scenePos: "center 28%", tips: ["元旦交通與餐廳營業請預留緩衝時間"] },
     { id: "ev-0102-kuroneko", date: "2027-01-02", time: "", tz: "JST", title: "黑貓宅急便寄送大行李", type: "option", icon: "box", status: "optional", region: "tokyo", location: "ヤマト運輸 豊島池袋営業所（池袋西口）", mapQuery: "ヤマト運輸 豊島池袋営業所", website: { label: "🌐 黑貓宅急便官網", url: "https://www.kuronekoyamato.co.jp/ytc/en/" }, sceneImg: "img/scene-kuroneko.png", sceneFit: "contain", tips: ["若不寄送，1/3 早上建議直接搭 Uber XL 前往東京站"] },
     { id: "ev-0103-to-tokyo-stn", date: "2027-01-03", time: "09:15", endTime: "10:05", tz: "JST", title: "MIMARU 池袋 → 東京站（Uber / 電車）", type: "option", icon: "car", status: "optional", region: "madarao", location: "MIMARU 東京池袋 → 東京站", mapQuery: "Tokyo Station", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain", tips: ["【方案 A · 帶大行李推薦】09:15 飯店叫 Uber XL 直達東京站（約 25–35 分，約 ¥3,500–¥4,800）", "【方案 B · 輕裝】09:10 步行至池袋站搭丸之內線（16分）或 JR 山手線（24分）至東京站（¥210）", "目標最晚 10:05 前抵達東京站北陸新幹線閘口"] },
     { id: "ev-hakutaka-559", date: "2027-01-03", time: "10:33", endTime: "12:17", tz: "JST", title: "北陸新幹線 Hakutaka 559：東京 → 飯山", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 飯山站", mapQuery: "Iiyama Station", seatPill: "10車 4A/4B/4C", passId: "shinkansen-559", tips: ["⚠️ IC 卡尚未綁定（Unregistered），上車前務必綁定 3 張交通 IC 卡", "JR-EAST Eki-net 會員號：411598833 · 預約編號：E06409（10號車 4-A/B/C）", "12:17 抵達飯山站後由 Japan Snowsports 接駁"] },
-    { id: "ev-ski-lodge", date: "2027-01-03", time: "12:30", endTime: "1/8", tz: "JST", title: "斑尾滑雪：Japan Snowsports", type: "ski", icon: "ski", status: "confirmed", region: "madarao", location: "1101-59 Tarumoto, Myoko, Niigata 949-2223", mapQuery: "Japan Snowsports Madarao", phone: "+81-80-8123-4131", passId: "stay-ski", tips: ["Deluxe 3 Persons（5 晚）＋ 2 堂 4 小時滑雪課程 ＋ 飯山來回接駁", "教練費已付清（¥63,000 / Invoice #02113，原價 ¥70,000 享 5 晚以上住宿 9 折）", "單據核對：發票 #01936（住宿接駁已付清）、#02113（教練費已付清）、Square #02126（⚠️ 請確認 2026/12/30 期限與付款連結狀態）"] },
+    { id: "ev-ski-lodge", date: "2027-01-03", time: "12:30", endTime: "1/8", tz: "JST", title: "斑尾滑雪：Japan Snowsports", type: "ski", icon: "ski", status: "confirmed", region: "madarao", location: "1101-59 Tarumoto, Myoko, Niigata 949-2223", mapQuery: "Japan Snowsports Madarao", phone: "+81-80-8123-4131", passId: "stay-ski", tips: ["Deluxe 3 Persons（5 晚）＋ 2 堂 4 小時滑雪課 ＋ 飯山來回接駁（#01936 已付清 ¥335,000）", "加購全天滑雪課 Full Day Ski Lesson × 1（#02113 已付清 ¥63,000，原價 ¥70,000 享 9 折）", "單據核對：#01936（已付清）、#02113（已付清）、Square #02126（⚠️ 本機無收據檔，請人工確認 Gmail / Square 付款連結與期限狀態）"] },
     { id: "ev-hakutaka-560", date: "2027-01-08", time: "12:13", endTime: "13:52", tz: "JST", title: "北陸新幹線 Hakutaka 560：飯山 → 東京", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "飯山站 → 東京站（由 Japan Snowsports 接駁至飯山站）", mapQuery: "Tokyo Station", seatPill: "5車 15A/15B/15C", passId: "shinkansen-560", tips: ["⚠️ IC 卡尚未綁定（Unregistered），上車前務必綁定 3 張交通 IC 卡", "JR-EAST Eki-net 會員號：411598833 · 預約編號：E66043（5號車 15-A/B/C）"] },
     { id: "ev-nex-return", date: "2027-01-08", time: "14:30", endTime: "16:30", tz: "JST", title: "N'EX 成田特快：東京站 → 成田機場 T1", type: "transfer", icon: "shinkansen", status: "confirmed", region: "madarao", location: "東京站 → 成田機場第1航廈", mapQuery: "Narita International Airport Terminal 1", website: { label: "🌐 JR N'EX 官網", url: "https://www.jreast.co.jp/multi/zh-CHT/nex/" }, sceneImg: "img/scene-nex.jpg", scenePos: "center 48%", tips: ["車程約 60–70 分鐘，建議 16:30–17:00 前抵達成田 T1"] },
-    { id: "ev-br195", date: "2027-01-08", time: "20:20", endTime: "23:25", tz: "JST→TPE", title: "長榮 BR195 東京成田 T1 → 桃園 T2", type: "flight", icon: "plane", status: "confirmed", region: "madarao", location: "成田機場 T1 → 桃園機場 T2（23:25 TPE 抵達）", mapQuery: "Taoyuan International Airport Terminal 2", phone: "+886-2-2501-1999", seatPill: "21J / 21K / 22G", passId: "flight-br195", tips: ["😷 上飛機請記得戴（帶）口罩", "【行李與橘標】全家共 9 件免費托運（23kg／豪經 28kg），Priority 橘標掛 594PWM", "【報到與安檢】成田 T1 全家合併走南翼星盟金卡櫃台 ＋ Star Alliance Gold Track 優先安檢通道", "【貴賓室分工】Tammy＋Linus 進 United Club（3F 31 號門旁）或 ANA Lounge（第 5 衛星樓 4F 51 號門旁）；外站成田 T1 無銀卡貴賓室"] },
+    { id: "ev-br195", date: "2027-01-08", time: "20:20", endTime: "23:25", tz: "JST→TPE", title: "長榮 BR195 東京成田 T1 → 桃園 T2", type: "flight", icon: "plane", status: "confirmed", region: "madarao", location: "成田機場 T1 → 桃園機場 T2（23:25 TPE 抵達）", mapQuery: "Taoyuan International Airport Terminal 2", phone: "+886-2-2501-1999", seatPill: "22G / 21J / 21K", passId: "flight-br195", tips: ["😷 上飛機請記得戴口罩", "【跨 PNR 座位提醒】Tammy（594PWM · B 艙）22G｜Wayne（DL9GSQ · B 艙）21J｜Linus（DL9GSQ · B 艙）21K", "【行李與橘標】B 艙基本 6 件（各 2 件）＋ Tammy SQ*G +1 ＋ Wayne/Linus 長榮銀卡各 +1 ＝ 理論共 9 件免費托運（單件 23kg），Priority 橘標掛 594PWM", "【報到與安檢】成田 T1 南翼星盟金卡櫃台 ＋ Gold Track（跨 PNR 併辦與攜伴依現場核驗）", "【貴賓室參考】Tammy SQ*G 依星盟規則可攜 1 名同航班同行者進 United Club（3F 31 號門旁）或 ANA Lounge（第 5 衛星樓 4F 51 號門旁）；外站成田 T1 無長榮銀卡貴賓室"] },
     { id: "ev-pickup-0108", date: "2027-01-08", time: "23:25", endTime: "00:30", tz: "TPE", title: "接機 BR195：桃園 T2 → 竹北家", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "桃園機場 T2 → 竹北市光明六路東二段460號（捷寶新世紀）", mapQuery: "新竹縣竹北市光明六路東二段460號", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain" },
     { id: "ev-dropoff-0110", date: "2027-01-10", time: "07:00", endTime: "08:00", tz: "TPE", title: "送機 BR215：竹北家 → 桃園 T2", type: "transfer", icon: "car", status: "confirmed", region: "tw", location: "竹北市光明六路東二段460號（捷寶新世紀）→ 桃園機場第2航站", mapQuery: "Taoyuan International Airport Terminal 2", sceneImg: "img/scene-van.jpg", rowImg: "img/banner-van.jpg", rowStyle: "van", sceneFit: "contain" },
-    { id: "ev-br215", date: "2027-01-10", time: "09:35", endTime: "14:30", tz: "TPE→SIN", title: "長榮 BR215 台北 → 新加坡", type: "flight", icon: "plane", status: "confirmed", region: "tw", location: "桃園機場 T2 → 新加坡樟宜機場 T3", mapQuery: "Singapore Changi Airport Terminal 3", phone: "+886-2-2501-1999", seatPill: "46H / 46J / 46K", passId: "flight-br215", entryUrl: { label: "🇸🇬 填寫 SG Arrival Card", url: "https://eservices.ica.gov.sg/sgarrivalcard/" }, tips: ["😷 上飛機請記得戴（帶）口罩", "【入境提醒】請於抵達新加坡前 3 天內（1/8–1/10）填寫 SG Arrival Card 電子入境卡", "【行李與橘標】全家共 9 件免費托運（B/Y 基本 6＋SQ*G 1＋長榮銀卡 2；23kg／豪經 28kg），Priority 橘標掛 594PWM", "【報到與貴賓室】桃園 T2 15 號星盟金卡櫃台合併辦理（18 號銀卡備援），Zone 1 登機；Tammy＋Linus 進 The STAR、Wayne 進 The CLUB"] }
+    { id: "ev-br215", date: "2027-01-10", time: "09:35", endTime: "14:30", tz: "TPE→SIN", title: "長榮 BR215 台北 → 新加坡", type: "flight", icon: "plane", status: "confirmed", region: "tw", location: "桃園機場 T2 → 新加坡樟宜機場 T3", mapQuery: "Singapore Changi Airport Terminal 3", phone: "+886-2-2501-1999", seatPill: "46H / 46J / 46K", passId: "flight-br215", entryUrl: { label: "🇸🇬 填寫 SG Arrival Card", url: "https://eservices.ica.gov.sg/sgarrivalcard/" }, tips: ["😷 上飛機請記得戴口罩", "【入境提醒】請於抵達新加坡前 3 天內（1/8–1/10）填寫 SG Arrival Card 電子入境卡", "【跨 PNR 座位】Tammy（594PWM · B 艙）46H｜Wayne（DL9GSQ · B 艙）46J｜Linus（DL9GSQ · B 艙）46K", "【行李與橘標】B 艙基本 6 件（各 2 件）＋ Tammy SQ*G +1 ＋ Wayne/Linus 長榮銀卡各 +1 ＝ 理論共 9 件免費托運（單件 23kg），Priority 橘標掛 594PWM", "【報到與貴賓室】桃園 T2 15 號星盟金卡櫃台（18 號銀卡備援）；Tammy SQ*G 依規則可攜 1 名同航班同行者進 The STAR、Wayne/Linus 銀卡本人可進 The CLUB（不可攜伴）；實際攜伴與 Zone 1 登機依現場核驗"] }
   ],
 
   passes: [
@@ -117,12 +117,13 @@ window.TRIP_DATA = {
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR226",
       bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva", bgRatio: "2.33/1", bgPos: "center 50%",
       title: "新加坡 T3 → 桃園 T2", subtitle: "12/19 (六) 13:15 – 17:50 · 4h35m",
-      summary: "座位 67H / 67J / 67K · 銀卡 3 件 / 2 件",
+      summary: "座位 67J / 46J / 46K · 理論共 9 件托運 · 跨 PNR",
       details: [
         ["✈️ 報到櫃台", "新加坡樟宜 T3 · 2F 出境大廳 Row 8（起飛前約 2.5 小時開櫃）"],
-        ["Wayne（DL9GSQ）", "座位 67J · 票號 695 2466533483 · 3 件託運（銀卡）"],
-        ["Linus（DL9GSQ）", "座位 67K · 票號 695 2466533484 · 3 件託運（銀卡）"],
-        ["Tammy（594PWM）", "座位 67H · 票號 695 2466751926 · 2 件託運"],
+        ["🎫 跨 PNR・Tammy（594PWM）", "Y 艙（YSGW）· 座位 67J · 票號 695 2466751926 · PDF 基本 2PC（FFP: 3309852140；報到須出示 SQ*G 8845818357）"],
+        ["🎫 跨 PNR・Wayne（DL9GSQ）", "B 艙（BSG）· 座位 46J · 票號 695 2466533483 · PDF 基本 2PC（長榮銀卡 3320520361 +1）"],
+        ["🎫 跨 PNR・Linus（DL9GSQ）", "B 艙（BSG）· 座位 46K · 票號 695 2466533484 · PDF 基本 2PC（長榮銀卡 3330261712 +1）"],
+        ["🧳 行李件數計算式", "B/Y 基本 6 件（各 2 件）＋ SQ*G 1 件 ＋ 長榮銀卡 2 件 ＝ 理論共 9 件免費托運（單件 23kg；實際併辦與攜伴依現場核驗）"],
         ["接機資訊", "17:50 桃園 T2 接機 → 竹北家（司機劉騰驤 0953-100134 · 車號 RFT-1981 黑賓士 VITO）"]
       ],
       copyRefs: [
@@ -163,14 +164,15 @@ window.TRIP_DATA = {
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR198",
       bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva", bgRatio: "2.33/1", bgPos: "center 50%",
       title: "桃園 T2 → 東京成田 T1", subtitle: "12/30 (三) 08:50 – 12:55 JST · 3h05m",
-      summary: "座位 21H / 21J / 21K · 全家 9 件托運 · Zone 1",
+      summary: "座位 21J（另2位待確認）· 理論 9 件托運 · 跨 PNR",
       details: [
-        ["🎫 PNR 與票號（594PWM）", "Tammy · 票號 695 2466751926 · 新航金卡 SQ*G（KrisFlyer 8845818357 ／ BR 3309852140GC）· 座位 21J"],
-        ["🎫 PNR 與票號（DL9GSQ）", "Wayne · 票號 695 2466533483（BR 銀卡 3320520361）｜Linus · 票號 695 2466533484（BR 銀卡 3330261712）"],
-        ["🧳 行李與橘標", "B/Y 艙基本各 2 件（6 件）＋ Tammy SQ*G +1 ＋ Wayne 銀卡 +1 ＋ Linus 銀卡 +1（23kg／豪經 28kg）＝ 全家共 9 件免費托運，Priority 橘標掛 594PWM"],
-        ["✈️ 報到與通關", "桃園 T2 · 全家合併走 15 號星盟金卡櫃台辦理 594PWM + DL9GSQ（18 號銀卡櫃台備援），Zone 1 登機"],
-        ["🛋️ 貴賓室分工", "Tammy＋Linus 進 The STAR（04:30–23:30，帶 1 人）｜Wayne 進 The CLUB（05:30–10:00 / 16:00–21:30，準時不廣播）"],
-        ["💳 長榮銀卡註記", "Wayne（BR 3320520361）與 Linus（BR 3330261712）：搭乘長榮營運航班享額外 +1 件免費托運（全家共 9 件）、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程。貴賓室：桃園 T2 本人可免費進長榮 The CLUB（不可攜伴）；外站成田 T1 無銀卡貴賓室。報到與橘標：與 Tammy（SQ*G / 594PWM）合併走星盟金卡櫃台辦理，Priority 橘標掛 594PWM。"],
+        ["🎫 跨 PNR・Tammy（594PWM）", "Y 艙（YSGW）· 座位 21J · 票號 695 2466751926 · FFP 3309852140（SQ*G: 8845818357）· PDF 基本 2PC"],
+        ["🎫 跨 PNR・Wayne（DL9GSQ）", "B 艙（BSG）· 座位：PDF 未列（待確認）· 票號 695 2466533483 · BR 銀卡 3320520361 · PDF 基本 2PC"],
+        ["🎫 跨 PNR・Linus（DL9GSQ）", "B 艙（BSG）· 座位：PDF 未列（待確認）· 票號 695 2466533484 · BR 銀卡 3330261712 · PDF 基本 2PC"],
+        ["🧳 行李件數計算式", "B/Y 基本 6 件（各 2 件）＋ Tammy SQ*G +1 ＋ Wayne 銀卡 +1 ＋ Linus 銀卡 +1 ＝ 理論共 9 件免費托運（單件 23kg）；Priority 橘標掛 594PWM"],
+        ["✈️ 報到與通關", "桃園 T2 · 15 號星盟金卡櫃台（18 號銀卡櫃台備援）；跨 PNR 併辦與 Zone 1 登機依現場核驗"],
+        ["🛋️ 貴賓室參考", "Tammy SQ*G 依星盟規則可攜 1 名同航班同行者進 The STAR（04:30–23:30）｜Wayne/Linus 長榮銀卡本人限進 The CLUB（05:30–10:00 / 16:00–21:30，不可攜伴）；實際攜伴規定請以現場為準"],
+        ["💳 長榮銀卡註記", "Wayne（BR 3320520361）與 Linus（BR 3330261712）：搭乘長榮營運航班享額外 +1 件免費托運、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程。貴賓室：桃園 T2 本人可進長榮 The CLUB（不可攜伴）；外站成田 T1 無銀卡貴賓室。"],
         ["入境手續與送機", "06:30 AM 竹北家出發；抵達前填妥 Visit Japan Web（入境審查＋海關申報 QR）"]
       ],
       copyRefs: [
@@ -190,15 +192,17 @@ window.TRIP_DATA = {
       category: "transport", brand: "kuroneko", brandName: "YAMATO 黑貓宅急便", badge: "寄件 QR 碼",
       bgImg: "img/scene-kuroneko.png", bgPos: "center 50%",
       title: "黑貓滑雪宅急便：成田 T1 → 斑尾高原", subtitle: "12/30 (三) 13:50 – 14:30 JST · 有效至 2027/01/23",
-      summary: "1F 入境大廳「発送」櫃檯出示預填 QR Code",
+      summary: "1F 入境大廳「発送」櫃檯出示 QR · 收據 5231324066",
       qrImage: "./assets/kuroneko-1230-qr.jpg",
       details: [
+        ["收據號碼", "5231324066（寄件完成請保留追蹤單據）"],
         ["QR Code 有效期限", "2027年1月23日（土）｜已預快取可離線出示"],
         ["寄件櫃檯", "成田 T1 1F 入境大廳「発送（寄件）」櫃檯（安檢前；⚠️ 4F 為領取處）"],
-        ["收件處 (TO)", "Japan Snowsports (Attn: Front Desk) · 〒389-2257 長野県飯山市斑尾高原 1101-59 · Tel: 080-8123-4131"],
+        ["收件處 (TO)", "Japan Snowsports (Attn: Front Desk) · 〒389-2257 長野県飯山市斑尾高原 1101-59（⚠️ 收據 PDF 列新潟〒949-2223，寄件前請再確認）· Tel: 080-8123-4131"],
         ["寄件處 (FROM)", "CHEN WEI CHUNG (Wayne) · MIMARU Tokyo Ikebukuro 〒171-0014 · Tel: 03-5927-8877"],
         ["品名與送達日", "Ski Gear, Boots & Wear (No Battery / No Spray) · 送達：2027/01/02 或 01/03 午前中"]
       ],
+      copyRefs: [{ label: "5231324066", val: "5231324066" }],
       links: [
         { label: "📄 黑貓 QR Code 截圖", url: "assets/kuroneko-1230-qr.jpg", primary: true, top: true },
         { label: "📦 黑貓預填網站", url: "https://sp-send.kuronekoyamato.co.jp/" }
@@ -214,7 +218,8 @@ window.TRIP_DATA = {
       details: [
         ["乘車地點", "成田機場第 1 候機樓 1F 3 號巴士站"],
         ["下車地點", "池袋車站西出口 (7)"],
-        ["預約編號", "45188422（WEB 優惠方案）"],
+        ["預約編號", "45188422（WEB 優惠方案 · 12/20 變更後確認書）"],
+        ["性別核對提醒", "⚠️ 確認書記載「大人：男性 3 人」，出發前請確認是否需於 My Page 更正乘客性別"],
         ["重要提醒", "車上無洗手間，請先上廁所；出示 QR 請調最亮"]
       ],
       copyRefs: [{ label: "45188422", val: "45188422" }],
@@ -251,6 +256,7 @@ window.TRIP_DATA = {
       copyRefs: [{ label: "T84DDD460DA5D", val: "T84DDD460DA5D" }],
       links: [
         { label: "📄 訂房確認單 PDF", url: "docs/mimaru-confirmation-T84DDD460DA5D.pdf" },
+        { label: "📋 住客規範 PDF", url: "https://mimaruhotels.com/manual/usage_policy_new.pdf" },
         { label: "📄 官方預約確認頁", url: "https://booking.mimaruhotels.com/reservation/confirmation/T84DDD460DA5D?bypass_token=21f5fc02-2a30-4c4e-91e6-ce5ffa8fc8d5&code=c35d4f4d-560f-4743-a99d-c46ff446027d&hotel_id=3608&uri=https%3A%2F%2Fconcierge.tripla.ai" },
         { label: "🌐 MIMARU 官網", url: "https://mimaruhotels.com/jp/hotel/ikebukuro/" }
       ]
@@ -304,12 +310,11 @@ window.TRIP_DATA = {
         refLine: "Invoice #01936 & #02113 · Chen Wayne (1/3–1/8 · 3 Guests)"
       },
       details: [
-        ["住宿與課程", "Deluxe 3 Persons × 5 晚、4 Hour Ski Lesson × 2"],
-        ["住宿與接駁", "Shuttle Iiyama Return × 1 · 已付清 ¥335,000（#01936）"],
-        ["全天滑雪教練費", "教練費已付清（¥63,000 / Invoice #02113，原價 ¥70,000 享 9 折）"],
-        ["Square #02126 核對", "⚠️ 請確認 Square 發票 #02126（2026/12/30 期限與付款連結）"],
+        ["住宿與課程 (#01936)", "Deluxe 3 Persons × 5 晚、4 Hour Ski Lesson × 2、Shuttle Iiyama Return × 1 · 已付清 ¥335,000（2026/04/19 Visa 2302）"],
+        ["加購全天課 (#02113)", "Full Day Ski Lesson × 1 · 已付清 ¥63,000（原價 ¥70,000 享 9 折；2026/12/26 Visa 1503）"],
+        ["Square #02126 核對", "⚠️ 本機無 #02126 收據檔案，仍待人工確認 Gmail / Square 付款連結與期限狀態"],
         ["聯絡電話", "+81-80-8123-4131"],
-        ["地址", "〒949-2223 新潟県妙高市樽本 1101-59"]
+        ["地址（兩版待核）", "收據 PDF：〒949-2223 新潟県妙高市樽本 1101-59（黑貓範本列長野〒389-2257）"]
       ],
       links: [
         { label: "📄 付款收據 PDF (#01936)", url: "docs/snowsports-invoice-01936.pdf", primary: true },
@@ -355,14 +360,15 @@ window.TRIP_DATA = {
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR195",
       bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva", bgRatio: "2.33/1", bgPos: "center 50%",
       title: "東京成田 T1 → 桃園 T2", subtitle: "1/8 (五) 20:20 JST – 23:25 TPE · 4h05m",
-      summary: "座位 21J / 21K / 22G · 全家 9 件托運 · Gold Track",
+      summary: "座位 22G / 21J / 21K · 理論 9 件托運 · 跨 PNR",
       details: [
-        ["🎫 PNR 與票號（594PWM）", "Tammy · 票號 695 2466751926 · 新航金卡 SQ*G（KrisFlyer 8845818357 ／ BR 3309852140GC）· 座位 22G"],
-        ["🎫 PNR 與票號（DL9GSQ）", "Wayne · 票號 695 2466533483（BR 銀卡 3320520361）· 21J｜Linus · 票號 695 2466533484（BR 銀卡 3330261712）· 21K"],
-        ["🧳 行李與橘標", "B/Y 艙基本各 2 件（6 件）＋ Tammy SQ*G +1 ＋ Wayne 銀卡 +1 ＋ Linus 銀卡 +1（23kg／豪經 28kg）＝ 全家共 9 件免費托運，Priority 橘標掛 594PWM"],
-        ["✈️ 報到與通關", "成田 T1 · 全家合併走南翼星盟金卡櫃台 ＋ Star Alliance Gold Track 優先安檢通道（起飛前 60 分鐘 19:20 關櫃）"],
-        ["🛋️ 貴賓室分工", "Tammy＋Linus 進 United Club（3F 31 號門旁）或 ANA Lounge（第 5 衛星樓 4F 51 號門旁）；外站成田 T1 無長榮銀卡貴賓室"],
-        ["💳 長榮銀卡註記", "Wayne（BR 3320520361）與 Linus（BR 3330261712）：搭乘長榮營運航班享額外 +1 件免費托運（全家共 9 件）、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程。貴賓室：桃園 T2 本人可免費進長榮 The CLUB（不可攜伴）；外站成田 T1 無銀卡貴賓室。報到與橘標：與 Tammy（SQ*G / 594PWM）合併走星盟金卡櫃台辦理，Priority 橘標掛 594PWM。"],
+        ["🎫 跨 PNR・Tammy（594PWM）", "B 艙（BSGW）· 座位 22G · 票號 695 2466751926 · FFP 3309852140（SQ*G: 8845818357）· PDF 基本 2PC"],
+        ["🎫 跨 PNR・Wayne（DL9GSQ）", "B 艙（BSG）· 座位 21J · 票號 695 2466533483 · BR 銀卡 3320520361 · PDF 基本 2PC"],
+        ["🎫 跨 PNR・Linus（DL9GSQ）", "B 艙（BSG）· 座位 21K · 票號 695 2466533484 · BR 銀卡 3330261712 · PDF 基本 2PC"],
+        ["🧳 行李件數計算式", "B 艙基本 6 件（各 2 件）＋ Tammy SQ*G +1 ＋ Wayne 銀卡 +1 ＋ Linus 銀卡 +1 ＝ 理論共 9 件免費托運（單件 23kg）；Priority 橘標掛 594PWM"],
+        ["✈️ 報到與通關", "成田 T1 · 南翼星盟金卡櫃台 ＋ Star Alliance Gold Track 優先安檢通道（起飛前 60 分鐘 19:20 關櫃；跨 PNR 併辦與攜伴依現場核驗）"],
+        ["🛋️ 貴賓室參考", "Tammy SQ*G 依星盟規則可攜 1 名同航班同行者進 United Club（3F 31 號門旁）或 ANA Lounge（第 5 衛星樓 4F 51 號門旁）；外站成田 T1 無長榮銀卡貴賓室"],
+        ["💳 長榮銀卡註記", "Wayne（BR 3320520361）與 Linus（BR 3330261712）：搭乘長榮營運航班享額外 +1 件免費托運、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程。貴賓室：桃園 T2 本人可進長榮 The CLUB（不可攜伴）；外站成田 T1 無銀卡貴賓室。"],
         ["接機資訊", "23:25 桃園 T2 接機 → 竹北家"]
       ],
       copyRefs: [
@@ -382,14 +388,15 @@ window.TRIP_DATA = {
       category: "flight", brand: "eva", brandName: "EVA AIR 長榮航空", badge: "BR215",
       bgImg: "img/pass-eva.jpg?v=19", rowImg: "img/banner-eva.jpg?v=19", rowStyle: "eva", bgRatio: "2.33/1", bgPos: "center 50%",
       title: "桃園 T2 → 新加坡 T3", subtitle: "1/10 (日) 09:35 – 14:30 · 4h55m",
-      summary: "座位 46H / 46J / 46K · 全家 9 件托運 · Zone 1",
+      summary: "座位 46H / 46J / 46K · 理論 9 件托運 · 跨 PNR",
       details: [
-        ["🎫 PNR 與票號（594PWM）", "Tammy · 票號 695 2466751926 · 新航金卡 SQ*G（KrisFlyer 8845818357 ／ BR 3309852140GC）· 座位 46H"],
-        ["🎫 PNR 與票號（DL9GSQ）", "Wayne · 票號 695 2466533483（BR 銀卡 3320520361）· 46J｜Linus · 票號 695 2466533484（BR 銀卡 3330261712）· 46K"],
-        ["🧳 行李與橘標", "B/Y 艙基本各 2 件（6 件）＋ Tammy SQ*G +1 ＋ Wayne 銀卡 +1 ＋ Linus 銀卡 +1（23kg／豪經 28kg）＝ 全家共 9 件免費托運，Priority 橘標掛 594PWM"],
-        ["✈️ 報到與通關", "桃園 T2 · 全家合併走 15 號星盟金卡櫃台辦理 594PWM + DL9GSQ（18 號銀卡櫃台備援），Zone 1 登機"],
-        ["🛋️ 貴賓室分工", "Tammy＋Linus 進 The STAR（04:30–23:30，帶 1 人）｜Wayne 進 The CLUB（05:30–10:00 / 16:00–21:30，準時不廣播）"],
-        ["💳 長榮銀卡註記", "Wayne（BR 3320520361）與 Linus（BR 3330261712）：搭乘長榮營運航班享額外 +1 件免費托運（全家共 9 件）、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程。貴賓室：桃園 T2 本人可免費進長榮 The CLUB（不可攜伴）；外站成田 T1 無銀卡貴賓室。報到與橘標：與 Tammy（SQ*G / 594PWM）合併走星盟金卡櫃台辦理，Priority 橘標掛 594PWM。"],
+        ["🎫 跨 PNR・Tammy（594PWM）", "B 艙（BSGW）· 座位 46H · 票號 695 2466751926 · FFP 3309852140（SQ*G: 8845818357）· PDF 基本 2PC"],
+        ["🎫 跨 PNR・Wayne（DL9GSQ）", "B 艙（BSG）· 座位 46J · 票號 695 2466533483 · BR 銀卡 3320520361 · PDF 基本 2PC"],
+        ["🎫 跨 PNR・Linus（DL9GSQ）", "B 艙（BSG）· 座位 46K · 票號 695 2466533484 · BR 銀卡 3330261712 · PDF 基本 2PC"],
+        ["🧳 行李件數計算式", "B 艙基本 6 件（各 2 件）＋ Tammy SQ*G +1 ＋ Wayne 銀卡 +1 ＋ Linus 銀卡 +1 ＝ 理論共 9 件免費托運（單件 23kg）；Priority 橘標掛 594PWM"],
+        ["✈️ 報到與通關", "桃園 T2 · 15 號星盟金卡櫃台（18 號銀卡櫃台備援）；跨 PNR 併辦與 Zone 1 登機依現場核驗"],
+        ["🛋️ 貴賓室參考", "Tammy SQ*G 依星盟規則可攜 1 名同航班同行者進 The STAR（04:30–23:30）｜Wayne/Linus 長榮銀卡本人限進 The CLUB（05:30–10:00 / 16:00–21:30，不可攜伴）；實際攜伴規定請以現場為準"],
+        ["💳 長榮銀卡註記", "Wayne（BR 3320520361）與 Linus（BR 3330261712）：搭乘長榮營運航班享額外 +1 件免費托運、優先登機、訂位優先候補、起飛前 48 小時免費選取部分特選座位、額外 25% 獎勵哩程。貴賓室：桃園 T2 本人可進長榮 The CLUB（不可攜伴）；外站成田 T1 無銀卡貴賓室。"],
         ["入境手續與送機", "07:00 AM 竹北家出發；抵達新加坡前 3 天內填寫 SG Arrival Card"]
       ],
       copyRefs: [

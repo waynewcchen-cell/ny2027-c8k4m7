@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v61`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v62`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v61`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v62`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,21 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v62 全航班與全旅程卡片稽核修正（2026-12-29）
+- **旅遊 App v62（`ny2027-c8k4m7`）**：
+  - **四段航班對照 `docs/eva-eticket-*.pdf`（2026/11/07 開票）全檢與修正**：
+    - `BR226`：修正座位由誤植 `67H/67J/67K` 為實際 PDF 記載 `67J`（Tammy Y 艙 `594PWM`）／`46J`（Wayne B 艙 `DL9GSQ`）／`46K`（Linus B 艙 `DL9GSQ`），補註跨 PNR 未相鄰提醒與理論 9 件計算式。
+    - `BR198`：PDF 僅列 Tammy `21J`（Y 艙），Wayne/Linus 座位空白（標註待確認）；統一 `seatPill` 為 `21J（另2位待確認）`。
+    - `BR195`（`22G / 21J / 21K`，皆 B 艙）與 `BR215`（`46H / 46J / 46K`，皆 B 艙）補齊艙等與跨 PNR 標示。
+    - 全數移除誤植「`準時不廣播`」、贅字「`戴（帶）口罩`」及混淆字樣「`／豪經 28kg`」；行李計算式統一為 `B/Y 基本 6 + SQ*G 1 + 長榮銀卡 2 = 理論 9 件（單件 23kg）`；貴賓室攜伴改為中性說明（不寫死未確認例外）。
+  - **旅程卡片全檢修正**：
+    - 黑貓 `kuroneko-1230` / `ev-kuroneko-1230` 補入收據號碼 `5231324066`（含 `copyRefs`），並註記長野 `〒389-2257` 與收據新潟 `〒949-2223` 地址差異待確認。
+    - WILLER `45188422` 補入「大人：男性 3 人」性別核對提醒（源自 2026/12/20 確認書 PDF）。
+    - `ev-mimaru` 入住時間由 `16:30` 修正為 `17:30`（對齊 WK8207 `17:20` 抵池袋），並於 `stay-mimaru` 補掛官方住客規範 PDF 連結。
+    - `ev-ski-lodge` / `stay-ski` 釐清 `#01936`（住宿 5 晚＋2×4hr 課＋接駁，`¥335,000` 已付清）與 `#02113`（加購 `Full Day Ski Lesson × 1`，`¥63,000` 已付清）；`#02126` 註記本機無收據檔待人工確認。
+    - **3 層選圖錯配修正**：移除 `ev-1225-guest`（慧娣阿姨來訪新竹）誤綁的高鐵靜態圖 `scene-thsr.jpg` / `banner-thsr.jpg`，交由 3 層選圖落入 `default-visit.jpg`。
+  - **快取與版本**：`sw.js` 升版至 `holiday-2027-v62`，`index.html` 頁尾標示升至 `v62`。
 
 ### v61 黑貓宅急便預填 QR Code 離線憑證整合與 Google Calendar 同步（2026-12-29）
 - **旅遊 App v61（`ny2027-c8k4m7`）**：
