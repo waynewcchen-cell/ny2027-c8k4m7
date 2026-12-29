@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v63`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v64`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v63`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v64`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,11 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v64 新增 1/9 寶吉成長科門診行程（2026-12-29）
+- **旅遊 App v64（`ny2027-c8k4m7`）**：
+  - 依 `family` 行事曆（ID：`8vv0ast1m8ru3qelroimrnkmro`）於 `data.js` 新增 `ev-0109-clinic`（`2027-01-09` 全天，陪你長大小兒科診所，竹北光明六路東二段 341 號，`03-658-9764`，備註「可能施打抑制針」）。
+  - **快取與版本**：`sw.js` 升版至 `holiday-2027-v64`，`index.html` 頁尾標示升至 `v64`。
 
 ### v63 WILLER／黑貓地址定案與斑尾住宿官方行前重點（2026-12-29）
 - **旅遊 App v63（`ny2027-c8k4m7`）**：
