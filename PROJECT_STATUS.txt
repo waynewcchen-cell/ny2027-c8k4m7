@@ -1,6 +1,6 @@
 # PROJECT_STATUS — 2027新年假期（家族旅遊 App）
 
-> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v62`；折價券 App `japan-coupons-shell-v100`）
+> 最後更新：2026-12-29（旅遊 App 本機預覽快取版本 `holiday-2027-v63`；折價券 App `japan-coupons-shell-v100`）
 > 本文件透過 Synology DS923+ 自動同步至 Google Drive，供手機／iPad 隨身檢視開發進度與規劃下一輪迭代。
 
 ---
@@ -9,7 +9,7 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| 旅遊 App 線上版本 | `v62`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
+| 旅遊 App 線上版本 | `v63`（https://waynewcchen-cell.github.io/ny2027-c8k4m7/） |
 | 折價券 App 線上版本 | `v100`（https://waynewcchen-cell.github.io/japan-coupons/） |
 | Unsplash API 串接 | ✅ 完成（`.env` 已設定 `UNSPLASH_ACCESS_KEY`；已實際抓圖 2 張至 `img/auto/` 並回填 `data.js`） |
 | Pexels API | ⏸ 未設定（選用備援） |
@@ -17,6 +17,13 @@
 | GitHub Pages 自動部署 | ✅ 兩個 Repo 皆為 GitHub Actions（`build_type=workflow`），push 至 `main` 即自動上線 |
 | 本機開發工具 | ✅ Git 2.56 / GitHub CLI 2.108 / Python 3.12 已安裝 |
 | 推送方式 | 以隔離暫存 clone 推送（避免 SynologyDrive 內產生大量 `.git` 小檔） |
+
+### v63 WILLER／黑貓地址定案與斑尾住宿官方行前重點（2026-12-29）
+- **旅遊 App v63（`ny2027-c8k4m7`）**：
+  - **WILLER（`bus-willer` / `ev-willer`）**：移除「性別標註為男性 3 人／性別不符無法搭乘」誤報提醒（池袋線無分男女席）。
+  - **黑貓（`kuroneko-1230` / `ev-kuroneko-1230`）**：確認收件地址為「`〒389-2257 長野県飯山市斑尾高原 1101-59 Japan Snowsports（TEL: +81-80-8123-4131）`」，移除地址跨縣市待核警示。
+  - **斑尾住宿卡（`stay-ski` / `ev-ski-lodge`）**：補入 Check-in `14:00`（飯山站接駁 `¥4,500` 單程／`¥7,500` 來回）、早餐 `07:00–09:00`、雪場免費接駁班次（每班 7 人需大廳登記，步行約 9 分鐘）、無超商與 ATM／優惠雪票須付現金（住滿 5 晚課程／嚮導／晚餐 9 折）、雪具租借連結 `https://www.chill.ski/bookings`、公用冰箱／微波爐／烤麵包機與開瓶費規定（`¥1,000`/人/日 或 `¥1,500`/瓶，6 道式晚餐禁用）。
+  - **快取與版本**：`sw.js` 升版至 `holiday-2027-v63`，`index.html` 頁尾標示升至 `v63`。
 
 ### v62 全航班與全旅程卡片稽核修正（2026-12-29）
 - **旅遊 App v62（`ny2027-c8k4m7`）**：
